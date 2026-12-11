@@ -12,7 +12,7 @@ const baseSchema: MinecraftJsonSchema = {
             description: "La version du format à utiliser.",
             type: "string",
             enum: [
-                "1.26.60"
+                "1.26.60", "1.26.70"
             ]
         },
         pools: {

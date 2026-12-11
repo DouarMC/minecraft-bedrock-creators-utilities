@@ -11,7 +11,7 @@ const baseSchema: MinecraftJsonSchema = {
         format_version: {
             description: "La version du format de fichier.",
             type: "string",
-            enum: ["1.26.40", "1.26.50", "1.26.60"]
+            enum: ["1.26.40", "1.26.50", "1.26.60", "1.26.70"]
         },
         "minecraft:poi_tag": {
             description: "Contient la définition du tag de POI.",
