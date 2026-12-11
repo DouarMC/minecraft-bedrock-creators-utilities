@@ -6,7 +6,6 @@ import * as vscode from "vscode";
 export class VscodeUtils {
     /**
      * Le contexte de l'extension, initialisé dans la fonction activate de l'extension. Permet d'accéder à des fonctionnalités de VSCode comme les commandes, les événements, etc.
-     * @verified
      */
     private static context: vscode.ExtensionContext | undefined;
 
@@ -27,6 +26,7 @@ export class VscodeUtils {
      * Récupère le contexte de l'extension
      * @returns
      * @throws {Error} Si le contexte n'a pas été initialisé
+     * @verified
      */
     public static getContext(): vscode.ExtensionContext {
         if (! this.context) {
@@ -39,7 +39,7 @@ export class VscodeUtils {
      * Vérifie si un URI est un dossier
      * @throws {Error} Lève une erreur si le dossier ne peut pas être vérifié.
      * @param uri L'URI à vérifier. Peut être une chaîne de caractères ou un vscode.Uri.
-     * @returns 
+     * @verified
      */
     public static async isDirectory(uri: vscode.Uri | string): Promise<boolean> {
         const uriObj = typeof uri === "string" ? vscode.Uri.file(uri) : uri;
@@ -47,7 +47,7 @@ export class VscodeUtils {
         try {
             const stat = await vscode.workspace.fs.stat(uriObj);
             return stat.type === vscode.FileType.Directory;
-        } catch(error: any) {
+        } catch(error) {
             if (error instanceof vscode.FileSystemError) {
                 if (error.code === "FileNotFound") {
                     return false;
@@ -66,10 +66,12 @@ export class VscodeUtils {
 
     /**
      * Vérifie si un dossier est vide
-     * @throws {Error} Lève une erreur si le dossier ne peut pas être vérifié ou n'est pas un dossier.
      * @param folderUri 
+     * @throws {Error} Lève une erreur si le dossier ne peut pas être vérifié ou n'est pas un dossier.
+     * @verified
      */
     public static async isDirectoryEmpty(folderUri: vscode.Uri): Promise<boolean> {
+        // Vérifie d'abord si l'URI est bien un dossier
         if (! await this.isDirectory(folderUri)) {
             throw new Error(`L'URI spécifié n'est pas un dossier : ${folderUri.fsPath}`);
         }
@@ -82,7 +84,6 @@ export class VscodeUtils {
      * Vérifie si un URI est un fichier
      * @param uri L'URI à vérifier
      * @throws {Error} Lève une erreur si le fichier ne peut pas être vérifié.
-     * @returns
      * @verified
      */
     public static async isFile(uri: vscode.Uri): Promise<boolean> {
@@ -119,13 +120,13 @@ export class VscodeUtils {
      * Vérifie si un chemin existe
      * @param uri L'URI à vérifier
      * @throws {Error} Lève une erreur si le chemin ne peut pas être vérifié.
-     * @returns 
+     * @verified
      */
     public static async pathExists(uri: vscode.Uri): Promise<boolean> {
         try {
             await vscode.workspace.fs.stat(uri);
             return true;
-        } catch(error: any) {
+        } catch(error) {
             if (error instanceof vscode.FileSystemError) {
                 if (error.code === "FileNotFound") {
                     return false;
@@ -147,15 +148,16 @@ export class VscodeUtils {
     }
 
     /**
-     * Écrit du contenu dans un fichier à un URI donné
-     * @param uri L'URI du fichier
-     * @param content Le contenu à écrire
-     * @throws {Error} Lève une erreur si le chemin parent du fichier n'existe pas
+     * Écrit du contenu UTF-8 dans un fichier à un URI donné.
+     * @param uri L'URI du fichier à écrire.
+     * @param content Le contenu textuel à écrire.
+     * @throws {Error} Si le dossier parent est absent ou si l'écriture échoue.
+     * @verified
      */
     public static async writeFile(uri: vscode.Uri, content: string): Promise<void> {
-        const parentPath = vscode.Uri.joinPath(uri, '..');
-        if (! await this.pathExists(parentPath)) {
-            throw vscode.FileSystemError.FileNotFound(`Le dossier parent n'existe pas : ${parentPath.fsPath}`);
+        const parentUri = vscode.Uri.joinPath(uri, '..');
+        if (! await this.isDirectory(parentUri)) {
+            throw new Error(`Le chemin parent n'existe pas ou n'est pas un dossier : ${parentUri.fsPath}`);
         }
 
         const contentEncoded = await vscode.workspace.encode(content, {

@@ -10,7 +10,7 @@ export class AddonMinecraftProject extends MinecraftProject {
      * @returns 
      */
     public getAddonPath(): string {
-        return path.join(this.folder, "addon");
+        return path.join(this.folderPath, "addon");
     }
 
     /**

@@ -29,6 +29,10 @@ export class MinecraftFileResolverService {
         return Object.values(minecraftFileRegistry);
     }
 
+    public static invalidatePackCache(manifestUri: vscode.Uri): void {
+        this.packCache.delete(manifestUri.toString());
+    }
+
     /**
      * Trouve le pack Minecraft associé à un fichier donné en remontant l'arborescence des dossiers.
      * @param fileUri 
@@ -93,7 +97,7 @@ export class MinecraftFileResolverService {
      * @param fileUri L'URI du fichier à analyser.
      */
     public static async resolveFileType(fileUri: vscode.Uri): Promise<MinecraftFileType | undefined> {
-        if (! VscodeUtils.isFile(fileUri)) {
+        if (! await VscodeUtils.isFile(fileUri)) {
             console.log("L'URI fourni ne correspond pas à un fichier.", fileUri.fsPath);
             return undefined;
         }
@@ -109,7 +113,7 @@ export class MinecraftFileResolverService {
             type => type.packType === pack.packType
         );
 
-        const relativePath = vscode.workspace.asRelativePath(fileUri, false);
+        const relativePath = vscode.workspace.asRelativePath(fileUri, false).replace(/\\/g, "/");
 
         for (const fileType of candidateTypes) {
             for (const pattern of fileType.patterns) {

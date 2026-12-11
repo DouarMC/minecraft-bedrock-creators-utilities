@@ -14,6 +14,7 @@ export interface FolderPickItem extends vscode.QuickPickItem {
 export class PromptItems {
     /**
      * Contient les différents types de pack d'addons.
+     * @verified
      */
     public static readonly ADDON_PACK_TYPE_ITEMS: vscode.QuickPickItem[] = [
         {
@@ -29,6 +30,11 @@ export class PromptItems {
             alwaysShow: true
         }
     ];
+
+    /**
+     * Contient les différents produits Minecraft que l'utilisateur peut choisir lors de l'initialisation d'un projet.
+     * @verified
+     */
     public static readonly MINECRAFT_PRODUCT_ITEMS: vscode.QuickPickItem[] = [
         {
             label: "stable",

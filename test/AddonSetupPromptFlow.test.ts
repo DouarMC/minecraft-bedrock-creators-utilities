@@ -21,7 +21,21 @@ describe("collectAddonSetupOptions", () => {
             }
         }));
 
-        assert.deepEqual(result, { status: "cancelled", reason: "pack-types" });
+        assert.deepEqual(result, { status: "no-selection", reason: "pack-types" });
+        assert.equal(askedForBehaviorPackModules, false);
+    });
+
+    it("stops silently when pack type selection is cancelled", async () => {
+        let askedForBehaviorPackModules = false;
+        const result = await collectAddonSetupOptions("stable", createPrompts({
+            askAddonPackTypes: async () => undefined,
+            askBehaviorPackModuleTypes: async () => {
+                askedForBehaviorPackModules = true;
+                return ["data"];
+            }
+        }));
+
+        assert.deepEqual(result, { status: "cancelled" });
         assert.equal(askedForBehaviorPackModules, false);
     });
 
@@ -35,7 +49,22 @@ describe("collectAddonSetupOptions", () => {
             }
         }));
 
-        assert.deepEqual(result, { status: "cancelled", reason: "behavior-pack-module-types" });
+        assert.deepEqual(result, { status: "no-selection", reason: "behavior-pack-module-types" });
+        assert.equal(askedForScriptApiModules, false);
+    });
+
+    it("stops silently when behavior pack module selection is cancelled", async () => {
+        let askedForScriptApiModules = false;
+        const result = await collectAddonSetupOptions("stable", createPrompts({
+            askAddonPackTypes: async () => ["behavior_pack"],
+            askBehaviorPackModuleTypes: async () => undefined,
+            askScriptApiModules: async () => {
+                askedForScriptApiModules = true;
+                return undefined;
+            }
+        }));
+
+        assert.deepEqual(result, { status: "cancelled" });
         assert.equal(askedForScriptApiModules, false);
     });
 

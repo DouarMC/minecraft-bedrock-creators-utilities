@@ -2,7 +2,8 @@ import * as vscode from "vscode";
 import { ExtensionConfig } from "../../core/ExtensionConfig";
 import { FolderPickItem, PromptItems } from "./PromptItems";
 import { MinecraftAddonPackType, MinecraftProduct } from "../../core/minecraft/models/MinecraftTypes";
-import { ProjectMetadata } from "../../types/projectConfig";
+import { MinecraftProjectMetadata } from "../../types/projectConfig";
+import { AddonScriptApiModules } from "../../types/addonProjectSetup";
 
 /**
  * Classe de service responsable de l'affichage des différentes boîtes de dialogue (prompts) pour interagir avec l'utilisateur et récupérer les informations nécessaires à la création et la configuration des projets Minecraft Bedrock. Cette classe utilise les éléments de sélection rapide (Quick Pick) définis dans la classe PromptItems pour afficher les différentes options à l'utilisateur.
@@ -10,9 +11,9 @@ import { ProjectMetadata } from "../../types/projectConfig";
 export class PromptService {
     /**
      * Affiche une boîte de dialogue pour sélectionner les types de packs d'un addon à créer.
-     * @returns 
+     * @returns Les types de packs sélectionnés, ou undefined si l'utilisateur annule la sélection.
      */
-    public static async askAddonPackTypes(): Promise<MinecraftAddonPackType[]> {
+    public static async askAddonPackTypes(): Promise<MinecraftAddonPackType[] | undefined> {
         const packAddonItems = await vscode.window.showQuickPick(
             PromptItems.ADDON_PACK_TYPE_ITEMS,
             {
@@ -23,14 +24,15 @@ export class PromptService {
             }
         );
 
-        return packAddonItems?.map(item => item.label as MinecraftAddonPackType) ?? [];
+        return packAddonItems?.map(item => item.label as MinecraftAddonPackType);
     }
 
     /**
      * Affiche une série de boîtes de dialogue pour récupérer les métadonnées du projet.
      * @returns Renvoie un objet contenant les métadonnées du projet ou undefined si l'utilisateur a annulé la saisie.
+     * @verified
      */
-    public static async askProjectMetadata(): Promise<ProjectMetadata | undefined> {
+    public static async askProjectMetadata(): Promise<MinecraftProjectMetadata | undefined> {
         // Demande de l'ID du projet avec validation pour n'accepter que les caractères valides (lettres minuscules, chiffres, tirets, underscores)
         // Anlève les espaces inutiles et convertit en minuscules pour éviter les erreurs de format
         const id = (await vscode.window.showInputBox({
@@ -40,11 +42,11 @@ export class PromptService {
             ignoreFocusOut: true,
             validateInput: (value: string) => {
                 const trimmed = value.trim(); // Enlève les espaces inutiles
-                if (!/^[a-z0-9-_]+$/.test(trimmed)) { // Vérifie que l'ID ne contient que des caractères valides
-                    return "⚠️ L'ID ne peut contenir que des lettres minuscules, des chiffres, des tirets (-) et des underscores (_).";
-                }
                 if (trimmed.length === 0) { // Vérifie que l'ID n'est pas vide après avoir enlevé les espaces
-                    return "⚠️ L'ID ne peut pas être vide.";
+                    return "L'ID ne peut pas être vide.";
+                }
+                if (!/^[a-zA-Z0-9_-]+$/.test(trimmed)) { // Vérifie que l'ID ne contient que des caractères valides
+                    return "L'ID ne peut contenir que des lettres minuscules, des chiffres, des tirets (-) et des underscores (_).";
                 }
                 return undefined; // Retourne undefined si l'ID est valide
             }
@@ -55,20 +57,28 @@ export class PromptService {
         }
 
         // Demande du nom d'affichage du projet (optionnel, fallback à l'ID si vide)
-        const displayName = (await vscode.window.showInputBox({
+        const displayNameInput = await vscode.window.showInputBox({
             title: "Nom d'affichage du projet",
             prompt: "Entrez le nom d'affichage du projet",
             placeHolder: id,
             ignoreFocusOut: true
-        }))?.trim() || id; // fallback à l'id si vide
+        });
+        if (displayNameInput === undefined) {
+            return;
+        }
+        const displayName = displayNameInput.trim() || id;
 
         // Demande de l'auteur du projet (optionnel, fallback à "Unknown Author" si vide)
-        const author = (await vscode.window.showInputBox({
+        const authorInput = await vscode.window.showInputBox({
             title: "Auteur du projet",
             prompt: "Entrez l'auteur du projet",
             placeHolder: "Mon Nom",
             ignoreFocusOut: true
-        }))?.trim() || "Unknown Author"; // fallback à "Unknown Author" si vide
+        });
+        if (authorInput === undefined) {
+            return;
+        }
+        const author = authorInput.trim() || "Unknown Author";
 
         // Selection du produit Minecraft ciblé (Stable ou Preview)
         const selectedMinecraftProductItem = await vscode.window.showQuickPick(
@@ -100,7 +110,7 @@ export class PromptService {
      * @throws {Error} Si aucun projet Minecraft n'est chargé, ou si la récupération des modules de l'API Script depuis le serveur échoue, ou si la création de la structure de l'API Script dans le projet échoue.
      * @returns 
      */
-    public static async askScriptApiModules(minecraftProduct: MinecraftProduct): Promise<Record<string, { version: string, npmVersion: string }> | undefined> {
+    public static async askScriptApiModules(minecraftProduct: MinecraftProduct): Promise<AddonScriptApiModules | undefined> {
         let minecraftScriptApiModules: Response;
         try { // Tente de récupérer les modules de l'API Script depuis le repo github de mon projet
             minecraftScriptApiModules = await fetch(ExtensionConfig.SCHEMA_BASE_URL + "minecraftScriptApiModules/stable.json");
@@ -134,7 +144,7 @@ export class PromptService {
             return;
         }
 
-        const selectedWithVersions: Record<string, { version: string, npmVersion: string }> = {}; // On prépare un objet pour stocker les modules sélectionnés avec leurs versions correspondantes
+        const selectedWithVersions: AddonScriptApiModules = {}; // On prépare un objet pour stocker les modules sélectionnés avec leurs versions correspondantes
         for (const module of selectedModules) { // Pour chaque module sélectionné
             const versions: string[] = []; // Tableau qui va contenir les versions disponibles pour le module sélectionné, à afficher dans la boîte de dialogue de sélection de version. On va ajouter les versions dans cet ordre : stables (de la plus récente à la plus ancienne), puis si le produit Minecraft ciblé est Stable on ajoute la Beta Stable, sinon on ajoute la Release Candidate Preview et la Beta Preview (de la plus récente à la plus ancienne)
             const versionMap: Record<string, string> = {}; // Objet qui va faire le lien entre les versions affichées à l'utilisateur (clés) et les versions npm correspondantes (valeurs), nécessaire pour ensuite ajouter la bonne version npm dans le package.json du projet en fonction de la version sélectionnée par l'utilisateur
@@ -201,9 +211,9 @@ export class PromptService {
 
     /**
      * Affiche une boîte de dialogue pour sélectionner les types de modules du pack de comportement.
-     * @returns Un tableau contenant les types de modules sélectionnés ("data" et/ou "script"). Si aucun module n'est sélectionné, retourne un tableau vide.
+     * @returns Les types de modules sélectionnés, un tableau vide si aucun n'est sélectionné, ou undefined si l'utilisateur annule.
      */
-    public static async askBehaviorPackModuleTypes(): Promise<("data" | "script")[]> {
+    public static async askBehaviorPackModuleTypes(): Promise<("data" | "script")[] | undefined> {
         const selectedModuleItems = await vscode.window.showQuickPick(
             PromptItems.BEHAVIOR_PACK_MODULE_TYPES,
             {
@@ -214,8 +224,7 @@ export class PromptService {
             }
         );
 
-        const selectedModules = selectedModuleItems?.map(item => item.label as "data" | "script") ?? [];
-        return selectedModules;
+        return selectedModuleItems?.map(item => item.label as "data" | "script");
     }
 
     /**

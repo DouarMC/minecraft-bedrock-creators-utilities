@@ -16,11 +16,19 @@ import { BrArchiveExtractorFeature } from "./features/mcstats/BrArchiveExtractor
 
 export async function activate(context: vscode.ExtensionContext) {
     console.log("[MBCU] Activating Minecraft Bedrock Code Utils extension...");
+
+    // Initialise le contexte de l'extension pour qu'il soit accessible dans d'autres classes et fonctions
     VscodeUtils.initializeContext(context);
 
+    // Initialise le gestionnaire de projet Minecraft pour gérer le projet actuellement chargé dans l'extension
     await MinecraftProjectManager.initialize(context.subscriptions);
+
+    // Initialise le gestionnaire de jeu Minecraft pour vérifier les installations de Minecraft Bedrock (Stable et Preview)
     await MinecraftGameManager.initialize();
 
+    /**
+     * Enregistre toutes les fonctionnalités de l'extension. Chaque fonctionnalité est une instance de la classe abstraite Feature, qui doit implémenter la méthode register() pour s'enregistrer auprès de VSCode.
+     */
     const features: Feature[] = [
         new InitProjectFeature(context),
         new DeployProjectFeature(context),

@@ -1,16 +1,28 @@
 import * as vscode from 'vscode';
 import { AddonStructureOptions } from '../../types/addonProjectSetup';
-import { ProjectMetadata } from '../../types/projectConfig';
+import { MinecraftProjectMetadata } from '../../types/projectConfig';
 import { AddonProjectScaffoldWriter } from './AddonProjectScaffoldWriter';
 import { ScriptApiService } from './ScriptApiService';
 import { VscodeUtils } from '../../vscode-utils/VscodeUtils';
 
+/**
+ * Classe responsable de la création de la structure d'un projet d'add-on Minecraft dans un dossier donné. Elle utilise le AddonProjectScaffoldWriter pour générer les fichiers et dossiers nécessaires, ainsi que le ScriptApiService pour gérer les dépendances liées à l'API de script.
+ * @verified
+ */
 export class AddonProjectScaffolder {
+    /**
+     * Crée la structure de l'add-on dans le dossier du projet en utilisant le AddonProjectScaffoldWriter et les dépendances nécessaires.
+     * @param projectFolder
+     * @param metadata 
+     * @param options
+     * @verified
+     */
     public static async create(
         projectFolder: vscode.Uri,
-        metadata: ProjectMetadata,
+        metadata: MinecraftProjectMetadata,
         options: AddonStructureOptions
     ): Promise<void> {
+        // Crée la structure de l'add-on dans le dossier du projet en utilisant le AddonProjectScaffoldWriter et les dépendances nécessaires.
         await AddonProjectScaffoldWriter.create(projectFolder, metadata, options, {
             joinPath: vscode.Uri.joinPath,
             createDirectory: async (uri) => {

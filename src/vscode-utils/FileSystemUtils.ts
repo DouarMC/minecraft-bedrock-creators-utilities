@@ -64,6 +64,7 @@ export class FileSystemUtils {
     /**
      * Vérifie que la plateforme courante est Windows.
      * @throws {Error} Lève une erreur si la plateforme n'est pas Windows.
+     * @verified
      */
     public static ensureWindowsPlatform(): void {
         if (process.platform !== "win32") {

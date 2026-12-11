@@ -12,21 +12,26 @@ import { VscodeUtils } from "../../vscode-utils/VscodeUtils";
 export class MinecraftGameManager {
     /**
      * Récupère l'installation de Minecraft Bedrock Stable.
+     * @verified
      */
     private static stableGame: MinecraftStableGame | undefined;
 
     /**
      * Récupère l'installation de Minecraft Bedrock Preview.
+     * @verified
      */
     private static previewGame: MinecraftPreviewGame | undefined;
 
     /**
      * Initialise les installations de Minecraft Bedrock.
+     * @verified
      */
     public static async initialize(): Promise<void> {
+        // Création des instances de MinecraftStableGame et MinecraftPreviewGame pour vérifier leur installation.
         const stableGame = new MinecraftStableGame();
         const previewGame = new MinecraftPreviewGame();
         
+        // Vérifie si les jeux sont installés et les assigne aux propriétés correspondantes si c'est le cas.
         if (await this.isInstalled(stableGame)) {
             this.stableGame = stableGame;
         }
@@ -85,12 +90,13 @@ export class MinecraftGameManager {
     }
 
     /**
-     * Vérifie si le jeu Minecraft Bedrock est installé sur le système.
+     * Vérifie si le jeu Minecraft Bedrock est correctement installé sur le système. Si le jeu est installé mais que l'OS n'est pas Windows, la fonction retournera false.
      * @param game Le jeu Minecraft Bedrock (Stable ou Preview) à vérifier.
-     * @returns
+     * @verified
      */
     public static async isInstalled(game: MinecraftGame): Promise<boolean> {
         try {
+            // Vérifie que la plateforme est Windows, car l'installation de Minecraft Bedrock n'est disponible que sur Windows.
             FileSystemUtils.ensureWindowsPlatform();
         } catch (error) {
             console.log("La vérification de l'installation de Minecraft n'est disponible que sur Windows.", error);
@@ -102,7 +108,7 @@ export class MinecraftGameManager {
             await this.getDataFolder(game);
             return true;
         } catch(error) {
-            console.log(`Minecraft ${game} n'est pas installé.`, error);
+            console.log(`Minecraft ${game.installFolderName} n'est pas installé ou un problème est survenu.`, error);
             return false;
         }
     }
@@ -110,26 +116,19 @@ export class MinecraftGameManager {
     /**
      * Récupère le dossier des données du jeu Minecraft Bedrock.
      * @param game Le jeu Minecraft (Stable ou Preview) pour lequel récupérer le dossier des données.
-     * @returns
      * @throws {Error} Si le dossier des données ne peut pas être trouvé.
+     * @verified
      */
     public static async getDataFolder(game: MinecraftGame): Promise<vscode.Uri> {
+        // Construire et teste le chemin du dossier d'installation de Minecraft Bedrock en fonction du jeu (Stable ou Preview).
         const minecraftInstallFolder = vscode.Uri.file(`C:\\XboxGames\\${game.installFolderName}`);
-
-        try {
-            if (! await VscodeUtils.isDirectory(minecraftInstallFolder)) {
-                throw new Error(`Le dossier d'installation de ${game.installFolderName} est introuvable.`);
-            }
-        } catch (error) {
+        if (! await VscodeUtils.isDirectory(minecraftInstallFolder)) {
             throw new Error(`Le dossier d'installation de ${game.installFolderName} est introuvable.`);
         }
 
+        // Construire et teste le chemin du dossier des données de Minecraft Bedrock.
         const dataFolder = vscode.Uri.joinPath(minecraftInstallFolder, "Content", "data");
-        try {
-            if (! await VscodeUtils.isDirectory(dataFolder)) {
-                throw new Error(`Le dossier des données de ${game.installFolderName} est introuvable.`);
-            }
-        } catch (error) {
+        if (! await VscodeUtils.isDirectory(dataFolder)) {
             throw new Error(`Le dossier des données de ${game.installFolderName} est introuvable.`);
         }
 
@@ -139,21 +138,19 @@ export class MinecraftGameManager {
     /**
      * Récupère le dossier com.mojang du jeu Minecraft Bedrock.
      * @param game Le jeu Minecraft (Stable ou Preview) pour lequel récupérer le dossier com.mojang.
-     * @returns
+     * @throws {Error} Si le dossier com.mojang ne peut pas être trouvé.
+     * @verified
      */
     public static async getComMojangFolder(game: MinecraftGame): Promise<vscode.Uri> {
+        // Recupère le chemin du dossier AppData de l'utilisateur actuel.
         const appData = process.env.APPDATA;
         if (! appData) {
             throw new Error("Impossible de déterminer le dossier AppData.");
         }
 
+        // Construit le chemin du dossier com.mojang en fonction du jeu Minecraft (Stable ou Preview).
         const comMojangFolder = vscode.Uri.joinPath(vscode.Uri.file(appData), game.userDataFolderName, "Users", "Shared", "games", "com.mojang");
-
-        try {
-            if (! await VscodeUtils.isDirectory(comMojangFolder)) {
-                throw new Error(`Le dossier com.mojang de ${game.userDataFolderName} est introuvable.`);
-            }
-        } catch (error) {
+        if (! await VscodeUtils.isDirectory(comMojangFolder)) {
             throw new Error(`Le dossier com.mojang de ${game.userDataFolderName} est introuvable.`);
         }
 

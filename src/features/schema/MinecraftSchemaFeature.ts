@@ -4,6 +4,7 @@ import { MinecraftSchemaService } from "../../core/minecraft/schemas/MinecraftSc
 import { SchemaHover } from "../../core/jsonSchema/SchemaHover";
 import { SchemaCompletion } from "../../core/jsonSchema/SchemaCompletion";
 import { SchemaDiagnostics } from "../../core/jsonSchema/SchemaDiagnostics";
+import { MinecraftFileResolverService } from "../../services/minecraft/MinecraftFileResolverService";
 
 export class MinecraftSchemaFeature extends Feature {
     private static readonly DOCUMENT_SELECTOR: vscode.DocumentSelector = [
@@ -12,11 +13,26 @@ export class MinecraftSchemaFeature extends Feature {
     ];
 
     public register(): void {
+        this.registerManifestCacheWatcher();
         this.registerHoverProvider();
         this.registerCompletionProvider();
 
         this.extensionContext.subscriptions.push(
             this.registerDiagnosticsProvider()
+        );
+    }
+
+    private registerManifestCacheWatcher(): void {
+        const watcher = vscode.workspace.createFileSystemWatcher("**/manifest.json");
+        const invalidatePackCache = (uri: vscode.Uri) => {
+            MinecraftFileResolverService.invalidatePackCache(uri);
+        };
+
+        this.extensionContext.subscriptions.push(
+            watcher,
+            watcher.onDidChange(invalidatePackCache),
+            watcher.onDidCreate(invalidatePackCache),
+            watcher.onDidDelete(invalidatePackCache)
         );
     }
 

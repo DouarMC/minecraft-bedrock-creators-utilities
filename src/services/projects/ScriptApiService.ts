@@ -1,13 +1,21 @@
 import * as vscode from 'vscode';
 import { promisify } from 'util';
 import { exec } from 'child_process';
-import { ProjectTemplateService } from './ProjectTemplateService';
-import { VscodeUtils } from '../../vscode-utils/VscodeUtils';
+import { MinecraftProjectTemplateService } from './MinecraftProjectTemplateService';
 
+/**
+ * Service pour gérer la création de la structure de l'API Script dans un projet Minecraft Bedrock.
+ * @verified
+ */
 export class ScriptApiService {
+    /**
+     * Crée la structure de l'API Script dans le projet Minecraft Bedrock.
+     * @param scriptsPath Le chemin du dossier "scripts" dans le projet.
+     * @verified
+     */
     private static async createMainTsFile(scriptsPath: vscode.Uri): Promise<void> {
         try {
-            await ProjectTemplateService.copyTemplateFile('script-api/main.ts', vscode.Uri.joinPath(scriptsPath, 'main.ts'));
+            await MinecraftProjectTemplateService.copyTemplateFile('script-api/main.ts', vscode.Uri.joinPath(scriptsPath, 'main.ts'));
         } catch (error) {
             if (error instanceof Error) {
                 throw new Error(`Erreur lors de la création du fichier main.ts de l'API Script : ${error.message}`);
@@ -17,9 +25,14 @@ export class ScriptApiService {
         }
     }
 
+    /**
+     * Crée le fichier tsconfig.json pour l'API Script dans le projet Minecraft Bedrock.
+     * @param projectFolder
+     * @verified
+     */
     private static async createTsConfigFile(projectFolder: vscode.Uri): Promise<void> {
         try {
-            await ProjectTemplateService.copyTemplateFile('script-api/tsconfig.template.json', vscode.Uri.joinPath(projectFolder, 'tsconfig.json'));
+            await MinecraftProjectTemplateService.copyTemplateFile('script-api/tsconfig.template.json', vscode.Uri.joinPath(projectFolder, 'tsconfig.json'));
         } catch (error) {
             if (error instanceof Error) {
                 throw new Error(`Erreur lors de la création du fichier tsconfig.json de l'API Script : ${error.message}`);
@@ -29,6 +42,11 @@ export class ScriptApiService {
         }
     }
 
+    /**
+     * Crée le fichier types/minecraft-env/index.d.ts pour l'API Script dans le projet Minecraft Bedrock.
+     * @param projectFolder
+     * @verified
+     */
     private static async createMinecraftEnvTypesFile(projectFolder: vscode.Uri): Promise<void> {
         const minecraftEnvPath = vscode.Uri.joinPath(projectFolder, 'types', 'minecraft-env');
         try {
@@ -46,7 +64,7 @@ export class ScriptApiService {
         }
 
         try {
-            await ProjectTemplateService.copyTemplateFile(
+            await MinecraftProjectTemplateService.copyTemplateFile(
                 'script-api/types/minecraft-env/index.d.ts',
                 vscode.Uri.joinPath(minecraftEnvPath, 'index.d.ts')
             );
@@ -59,6 +77,11 @@ export class ScriptApiService {
         }
     }
 
+    /**
+     * Crée la structure de l'API Script dans le projet Minecraft Bedrock.
+     * @param projectFolder Le chemin du dossier du projet Minecraft Bedrock.
+     * @verified
+     */
     public static async createScriptApiStructure(projectFolder: vscode.Uri): Promise<void> {
         const scriptsPath = vscode.Uri.joinPath(projectFolder, 'addon', 'scripts');
         try {
@@ -106,6 +129,11 @@ export class ScriptApiService {
         }
     }
 
+    /**
+     * Installe les dépendances npm pour l'API Script dans le projet Minecraft Bedrock.
+     * @param projectFolder Le chemin du dossier du projet Minecraft Bedrock.
+     * @verified
+     */
     public static async installNpmDependencies(projectFolder: vscode.Uri): Promise<void> {
         const execPromise = promisify(exec);
         try {

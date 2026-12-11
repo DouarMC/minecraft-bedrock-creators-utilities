@@ -7,16 +7,24 @@ import { MinecraftProjectConfig } from "./MinecraftProjectConfig";
 export abstract class MinecraftProject {
     /**
      * Chemin du dossier racine du projet Minecraft Bedrock.
+     * @verified
      */
-    public readonly folder: string;
+    public readonly folderPath: string;
 
     /**
      * Configuration du projet Minecraft Bedrock.
+     * @verified
      */
     public config: MinecraftProjectConfig;
 
-    public constructor(projectFolder: string, config: MinecraftProjectConfig) {
-        this.folder = projectFolder;
+    /**
+     * Crée une instance de MinecraftProject.
+     * @param folderPath Le chemin du dossier racine du projet Minecraft Bedrock
+     * @param config La configuration du projet Minecraft Bedrock
+     * @verified
+     */
+    public constructor(folderPath: string, config: MinecraftProjectConfig) {
+        this.folderPath = folderPath;
         this.config = config;
     }
 

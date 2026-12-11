@@ -10,6 +10,12 @@ import { PromptService } from "../../services/prompts/PromptService";
 import { VscodeUtils } from "../../vscode-utils/VscodeUtils";
 import { MinecraftFileResolverService } from "../../services/minecraft/MinecraftFileResolverService";
 import { MinecraftProject } from "../../core/minecraft/models/projects/MinecraftProject";
+import { AddonScriptApiModules } from "../../types/addonProjectSetup";
+import {
+    isJsonRecord,
+    isPackageJsonWithDependencies,
+    isScriptApiBehaviorPackManifest
+} from "../../services/projects/AddonManifestValidator";
 
 export class AddScriptApiFeature extends Feature {
     /**
@@ -48,46 +54,46 @@ export class AddScriptApiFeature extends Feature {
             }
 
             // Récupère le manifeste du Behavior Pack
-            let manifest: any;
+            let manifestUris: vscode.Uri[];
             try {
-                manifest = await MinecraftFileResolverService.getDataDrivenFiles("behavior_pack/manifest.json", minecraftProject);
+                manifestUris = await MinecraftFileResolverService.getDataDrivenFiles("behavior_pack/manifest.json", minecraftProject);
             } catch (error) {
                 vscode.window.showErrorMessage("Impossible de lire le manifeste du Behavior Pack. Assurez-vous qu'il existe.");
                 return;
             }
-            if (manifest.length === 0) {
+            const manifestUri = manifestUris[0];
+            if (!manifestUri) {
                 vscode.window.showErrorMessage("Le manifeste du Behavior Pack est introuvable.");
                 return;
             }
 
-            const manifestUri = manifest[0]; // On prend le premier manifeste trouvé, il devrait n'y en avoir qu'un
-            const manifestContent = await vscode.workspace.fs.readFile(manifestUri); // Lit le contenu du manifeste
-            const manifestJson = JsonParser.parse(manifestContent.toString()); // Parse le contenu du manifeste en JSON
-
-            // Vérifie si le manifeste contient déjà une section "modules" et si l'API de script est déjà présente
-            if (manifestJson.modules === undefined) {
-                manifestJson.modules = [];
+            let manifestContent: Uint8Array;
+            try {
+                manifestContent = await vscode.workspace.fs.readFile(manifestUri);
+            } catch (error) {
+                const detail = error instanceof Error ? ` : ${error.message}` : '';
+                vscode.window.showErrorMessage(`Impossible de lire le manifeste du Behavior Pack${detail}.`);
+                return;
             }
 
+            const manifestParseErrors: JsonParser.ParseError[] = [];
+            const parsedManifest: unknown = JsonParser.parse(Buffer.from(manifestContent).toString("utf8"), manifestParseErrors);
+            if (manifestParseErrors.length > 0 || !isScriptApiBehaviorPackManifest(parsedManifest)) {
+                vscode.window.showErrorMessage("Le manifeste du Behavior Pack contient une structure invalide.");
+                return;
+            }
+            const manifestJson = parsedManifest;
+            manifestJson.modules ??= [];
+
             // Vérifie si l'API de script est déjà présente dans le manifeste
-            const hasScriptModule = manifestJson.modules.some((module: any) => module.type === "script");
+            const hasScriptModule = manifestJson.modules.some(module => module.type === "script");
             if (hasScriptModule) {
                 vscode.window.showInformationMessage("L'API de script est déjà présente dans le manifeste.");
                 return;
             }
 
-            // Active l'API de script dans le manifeste, et ajoute les modules sélectionnés par l'utilisateur
-            try {
-                await ScriptApiService.createScriptApiStructure(VscodeUtils.getUriFromPath(minecraftProject.folder));
-            } catch (error) {
-                if (error instanceof Error) {
-                    vscode.window.showErrorMessage("Erreur lors de la création de la structure de l'API de script : " + error.message);
-                }
-                return;
-            }
-
             // Demande à l'utilisateur de sélectionner les modules de l'API de script à ajouter au projet
-            let selectedModules: Record<string, { version: string, npmVersion: string }> | undefined;
+            let selectedModules: AddonScriptApiModules | undefined;
             try {
                 selectedModules = await PromptService.askScriptApiModules(minecraftProject.minecraftProduct);
             } catch (error) {
@@ -96,42 +102,60 @@ export class AddScriptApiFeature extends Feature {
                 }
                 return;
             }
-
-            // Si l'utilisateur a sélectionné des modules, on les ajoute au manifeste et au package.json du projet
-            if (selectedModules !== undefined) {
-                // On récupère le package.json du projet pour y ajouter les modules de l'API de script en dépendances, et ainsi les installer via npm
-                let packageJsonUri: vscode.Uri;
-                try {
-                    packageJsonUri = VscodeUtils.getUriFromPath(path.join(minecraftProject.folder, "package.json"));
-                } catch (error) {
-                    if (error instanceof Error) {
-                        vscode.window.showErrorMessage("Erreur lors de la récupération du package.json du projet : " + error.message);
-                    }
-                    return;
-                }
-
-                let packageJsonContent: any;
-                try {
-                    const content = await vscode.workspace.fs.readFile(packageJsonUri);
-                    packageJsonContent = JSON.parse(content.toString());
-                } catch (error) {
-                    vscode.window.showErrorMessage("Impossible de lire le fichier package.json.");
-                    return;
-                }
-
-                try { // Ajoute les modules de l'API de script au manifeste et au package.json du projet
-                    AddonManifestFactory.addScriptApiModules(manifestJson, packageJsonContent, selectedModules);
-                } catch (error) {
-                    vscode.window.showErrorMessage(`Erreur lors de l'ajout des modules de l'API de script : ${error}`);
-                    return;
-                }
-
-                // Enregistre les modifications dans le manifeste et le package.json du projet
-                await VscodeUtils.writeFile(packageJsonUri, JSON.stringify(packageJsonContent, null, 4));
-
-                // Installe les dépendances npm des modules de l'API de script ajoutés au projet
-                await ScriptApiService.installNpmDependencies(VscodeUtils.getUriFromPath(minecraftProject.folder));
+            if (selectedModules === undefined) {
+                return;
             }
+
+            // Vérifie le package.json avant de créer les fichiers de l'API Script.
+            let packageJsonUri: vscode.Uri;
+            try {
+                packageJsonUri = VscodeUtils.getUriFromPath(path.join(minecraftProject.folderPath, "package.json"));
+            } catch (error) {
+                if (error instanceof Error) {
+                    vscode.window.showErrorMessage("Erreur lors de la récupération du package.json du projet : " + error.message);
+                }
+                return;
+            }
+
+            let packageJsonContent: unknown;
+            try {
+                const content = await vscode.workspace.fs.readFile(packageJsonUri);
+                packageJsonContent = JSON.parse(Buffer.from(content).toString("utf8"));
+            } catch (error) {
+                vscode.window.showErrorMessage("Impossible de lire le fichier package.json.");
+                return;
+            }
+
+            if (!isJsonRecord(packageJsonContent)) {
+                vscode.window.showErrorMessage("Le fichier package.json doit contenir un objet JSON.");
+                return;
+            }
+            packageJsonContent.dependencies ??= {};
+            if (!isPackageJsonWithDependencies(packageJsonContent)) {
+                vscode.window.showErrorMessage("La propriété dependencies de package.json doit être un objet de versions textuelles.");
+                return;
+            }
+
+            try {
+                await ScriptApiService.createScriptApiStructure(VscodeUtils.getUriFromPath(minecraftProject.folderPath));
+            } catch (error) {
+                if (error instanceof Error) {
+                    vscode.window.showErrorMessage("Erreur lors de la création de la structure de l'API de script : " + error.message);
+                }
+                return;
+            }
+
+            try {
+                AddonManifestFactory.addScriptApiModules(manifestJson, packageJsonContent, selectedModules);
+            } catch (error) {
+                vscode.window.showErrorMessage(`Erreur lors de l'ajout des modules de l'API de script : ${error}`);
+                return;
+            }
+
+            // Enregistre les modifications dans le package.json et installe les dépendances npm.
+            await VscodeUtils.writeFile(packageJsonUri, JSON.stringify(packageJsonContent, null, 4));
+
+            await ScriptApiService.installNpmDependencies(VscodeUtils.getUriFromPath(minecraftProject.folderPath));
 
             // Enregistre les modifications dans le manifeste du projet
             await VscodeUtils.writeFile(manifestUri, JSON.stringify(manifestJson, null, 4));

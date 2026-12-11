@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { AddonManifestFactory } from "../src/services/projects/AddonManifestFactory";
-import { ProjectMetadata } from "../src/types/projectConfig";
+import { MinecraftProjectMetadata } from "../src/types/projectConfig";
 
-const metadata: ProjectMetadata = {
+const metadata: MinecraftProjectMetadata = {
     type: "addon",
     id: "test-addon",
     displayName: "Test Add-on",
@@ -31,10 +31,11 @@ describe("AddonManifestFactory", () => {
 
     it("creates selected behavior modules, including the Script API entry point", () => {
         const manifest = AddonManifestFactory.createBehaviorPackManifest(["data", "script", "script"]);
-        const scriptModule = manifest.modules.find((module: any) => module.type === "script");
+        const scriptModule = manifest.modules.find(module => module.type === "script");
 
         assert.equal(manifest.format_version, 2);
-        assert.deepEqual(manifest.modules.map((module: any) => module.type), ["data", "script"]);
+        assert.deepEqual(manifest.modules.map(module => module.type), ["data", "script"]);
+        assert.ok(scriptModule);
         assert.equal(scriptModule.language, "javascript");
         assert.equal(scriptModule.entry, "scripts/main.js");
     });
@@ -74,12 +75,10 @@ describe("AddonManifestFactory", () => {
     });
 
     it("adds Script API manifest and npm dependencies without duplicating manifest entries", () => {
-        const behaviorManifest = {
-            dependencies: [{ module_name: "@minecraft/server", version: "1.0.0" }]
-        };
-        const packageJson = {
-            dependencies: { "@minecraft/server": "^1.0.0" }
-        };
+        const behaviorManifest = AddonManifestFactory.createBehaviorPackManifest(["data"]);
+        behaviorManifest.dependencies = [{ module_name: "@minecraft/server", version: "1.0.0" }];
+        const packageJson = AddonManifestFactory.createPackageJson(metadata);
+        packageJson.dependencies["@minecraft/server"] = "^1.0.0";
 
         AddonManifestFactory.addScriptApiModules(behaviorManifest, packageJson, {
             "@minecraft/server": { version: "2.0.0", npmVersion: "^2.0.0" },

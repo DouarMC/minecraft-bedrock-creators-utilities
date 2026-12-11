@@ -1,5 +1,5 @@
 import { MinecraftAddonPackType } from '../../core/minecraft/models/MinecraftTypes';
-import { ProjectMetadata } from '../../types/projectConfig';
+import { MinecraftProjectMetadata } from '../../types/projectConfig';
 
 export interface AddonPackTextFileWriterDependencies<TUri> {
     joinPath(base: TUri, ...pathSegments: string[]): TUri;
@@ -11,7 +11,7 @@ export interface AddonPackTextFileWriterDependencies<TUri> {
 export class AddonPackTextFileWriter {
     public static async create<TUri>(
         packFolder: TUri,
-        projectMetadata: ProjectMetadata,
+        projectMetadata: MinecraftProjectMetadata,
         packType: MinecraftAddonPackType,
         dependencies: AddonPackTextFileWriterDependencies<TUri>
     ): Promise<void> {

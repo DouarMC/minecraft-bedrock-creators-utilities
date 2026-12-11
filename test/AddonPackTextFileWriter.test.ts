@@ -4,9 +4,9 @@ import { tmpdir } from "node:os";
 import * as path from "node:path";
 import { describe, it } from "node:test";
 import { AddonPackTextFileWriter, AddonPackTextFileWriterDependencies } from "../src/services/projects/AddonPackTextFileWriter";
-import { ProjectMetadata } from "../src/types/projectConfig";
+import { MinecraftProjectMetadata } from "../src/types/projectConfig";
 
-const metadata: ProjectMetadata = {
+const metadata: MinecraftProjectMetadata = {
     type: "addon",
     id: "test-addon",
     displayName: "Test Add-on",

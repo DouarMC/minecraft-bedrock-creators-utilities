@@ -17,5 +17,6 @@ export type MinecraftProduct = "stable" | "preview";
 
 /**
  * Type représentant les différents types de packs d'addons.
+ * @verified
  */
 export type MinecraftAddonPackType = "behavior_pack" | "resource_pack";

@@ -9,33 +9,28 @@ export class ProjectExporter {
     public static async exportProject(minecraftProject: MinecraftProject): Promise<void> {
         try {
             await ProjectOutputPreparer.prepareProjectForOutput(minecraftProject);
-        } catch (error: any) {
-            throw new Error(`Échec de la préparation du projet pour l'exportation : ${error.message}`);
+        } catch (error) {
+            const errorMessage = error instanceof Error ? error.message : String(error);
+            throw new Error(`Échec de la préparation du projet pour l'exportation : ${errorMessage}`, { cause: error });
         }
 
         if (minecraftProject instanceof AddonMinecraftProject) {
             let behaviorPack: vscode.Uri | undefined = undefined;
             let resourcePack: vscode.Uri | undefined = undefined;
-            try {
-                if (await VscodeUtils.isDirectory(VscodeUtils.getUriFromPath(minecraftProject.getBehaviorPackPath()))) {
-                    behaviorPack = VscodeUtils.getUriFromPath(minecraftProject.getBehaviorPackPath());
-                }
-            } catch (error) {
-                console.log("Il n'y a pas de Behavior Pack à exporter.", error);
+            const behaviorPackUri = VscodeUtils.getUriFromPath(minecraftProject.getBehaviorPackPath());
+            if (await VscodeUtils.isDirectory(behaviorPackUri)) {
+                behaviorPack = behaviorPackUri;
             }
-            try {
-                if (await VscodeUtils.isDirectory(VscodeUtils.getUriFromPath(minecraftProject.getResourcePackPath()))) {
-                    resourcePack = VscodeUtils.getUriFromPath(minecraftProject.getResourcePackPath());
-                }
-            } catch (error) {
-                console.log("Il n'y a pas de Resource Pack à exporter.", error);
+            const resourcePackUri = VscodeUtils.getUriFromPath(minecraftProject.getResourcePackPath());
+            if (await VscodeUtils.isDirectory(resourcePackUri)) {
+                resourcePack = resourcePackUri;
             }
 
             if (behaviorPack === undefined && resourcePack === undefined) {
                 throw new Error("Le projet ne contient ni pack de comportement ni pack de ressources à exporter.");
             }
 
-            const exportFolder = VscodeUtils.getUriFromPath(minecraftProject.folder + "/export");
+            const exportFolder = VscodeUtils.getUriFromPath(minecraftProject.folderPath + "/export");
             if (!await VscodeUtils.pathExists(exportFolder)) {
                 await vscode.workspace.fs.createDirectory(exportFolder);
             }

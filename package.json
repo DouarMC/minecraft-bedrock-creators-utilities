@@ -29,11 +29,6 @@
                 "category": "Minecraft Bedrock Utilities"
             },
             {
-                "command": "minecraft-bedrock-creators-utilities.openMolangEditor",
-                "title": "Ouvrir l'éditeur Molang",
-                "category": "Minecraft Bedrock Utilities"
-            },
-            {
                 "command": "minecraft-bedrock-creators-utilities.exploreMinecraftFolders",
                 "title": "Ouvrir les dossiers Minecraft Bedrock",
                 "category": "Minecraft Bedrock Utilities"

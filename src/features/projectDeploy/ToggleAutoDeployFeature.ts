@@ -89,7 +89,7 @@ export class ToggleAutoDeployFeature extends Feature {
         }
 
         // Surveille tous les fichiers dans le dossier "addon" et ses sous-dossiers
-        let pattern = new vscode.RelativePattern(minecraftProject.folder, "addon/**/*");
+        let pattern = new vscode.RelativePattern(minecraftProject.folderPath, "addon/**/*");
         /**
          * Liste des fichiers à ignorer pour éviter les déploiements inutiles
          */

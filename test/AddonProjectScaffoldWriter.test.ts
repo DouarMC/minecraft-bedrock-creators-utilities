@@ -5,9 +5,9 @@ import * as path from "node:path";
 import { describe, it } from "node:test";
 import { AddonProjectScaffoldDependencies, AddonProjectScaffoldWriter } from "../src/services/projects/AddonProjectScaffoldWriter";
 import { AddonStructureOptions } from "../src/types/addonProjectSetup";
-import { ProjectMetadata } from "../src/types/projectConfig";
+import { MinecraftProjectMetadata } from "../src/types/projectConfig";
 
-const metadata: ProjectMetadata = {
+const metadata: MinecraftProjectMetadata = {
     type: "addon",
     id: "test-addon",
     displayName: "Test Add-on",
@@ -84,6 +84,31 @@ describe("AddonProjectScaffoldWriter", () => {
             assert.equal(await readFile(path.join(behaviorPackFolder, "pack_icon.png"), "utf8"), "default icon");
             assert.equal(await readFile(path.join(resourcePackFolder, "pack_icon.png"), "utf8"), "default icon");
             assert.equal(await readFile(path.join(projectFolder, "addon", "scripts", "main.ts"), "utf8"), "export {};");
+        } finally {
+            await rm(projectFolder, { recursive: true, force: true });
+        }
+    });
+
+    it("does not install npm dependencies when Script API is not selected", async () => {
+        const projectFolder = await mkdtemp(path.join(tmpdir(), "addon-project-scaffold-"));
+        let installNpmDependenciesCalled = false;
+        const dependencies = createFileSystemDependencies();
+        dependencies.installNpmDependencies = async () => {
+            installNpmDependenciesCalled = true;
+        };
+
+        try {
+            await AddonProjectScaffoldWriter.create(
+                projectFolder,
+                metadata,
+                {
+                    packTypes: ["resource_pack"],
+                    behaviorPackModuleTypes: []
+                },
+                dependencies
+            );
+
+            assert.equal(installNpmDependenciesCalled, false);
         } finally {
             await rm(projectFolder, { recursive: true, force: true });
         }
