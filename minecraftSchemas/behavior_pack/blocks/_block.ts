@@ -13,7 +13,7 @@ const baseSchema: MinecraftJsonSchema = {
             description: "La version du format à utiliser.",
             type: "string",
             enum: [
-                "1.8.0", "1.9.0", "1.10.0", "1.11.0", "1.12.0", "1.13.0", "1.14.0", "1.14.1", "1.14.20", "1.14.30", "1.15.0", "1.16.0", "1.16.20", "1.16.100", "1.16.200", "1.16.210", "1.16.220", "1.16.230", "1.17.0", "1.17.10", "1.17.20", "1.17.30", "1.17.40", "1.18.0", "1.18.10", "1.18.20", "1.18.30", "1.18.40", "1.19.0", "1.19.10", "1.19.20", "1.19.30", "1.19.40", "1.19.50", "1.19.60", "1.19.70", "1.19.80", "1.20.0", "1.20.10", "1.20.20", "1.20.30", "1.20.40", "1.20.50", "1.20.60", "1.20.70", "1.20.80", "1.21.0", "1.21.10", "1.21.20", "1.21.30", "1.21.40", "1.21.50", "1.21.60", "1.21.70", "1.21.80", "1.21.90", "1.21.100", "1.21.110", "1.21.110", "1.21.120", "1.21.130", "1.26.0", "1.26.10", "1.26.20", "1.26.30", "1.26.40", "1.26.50", "1.26.60", "1.26.70"
+                "1.8.0", "1.9.0", "1.10.0", "1.11.0", "1.12.0", "1.13.0", "1.14.0", "1.14.1", "1.14.20", "1.14.30", "1.15.0", "1.16.0", "1.16.20", "1.16.100", "1.16.200", "1.16.210", "1.16.220", "1.16.230", "1.17.0", "1.17.10", "1.17.20", "1.17.30", "1.17.40", "1.18.0", "1.18.10", "1.18.20", "1.18.30", "1.18.40", "1.19.0", "1.19.10", "1.19.20", "1.19.30", "1.19.40", "1.19.50", "1.19.60", "1.19.70", "1.19.80", "1.20.0", "1.20.10", "1.20.20", "1.20.30", "1.20.40", "1.20.50", "1.20.60", "1.20.70", "1.20.80", "1.21.0", "1.21.10", "1.21.20", "1.21.30", "1.21.40", "1.21.50", "1.21.60", "1.21.70", "1.21.80", "1.21.90", "1.21.100", "1.21.110", "1.21.110", "1.21.120", "1.21.130", "1.26.0", "1.26.10", "1.26.20", "1.26.30", "1.26.40", "1.26.50", "1.26.60", "1.26.70", "beta"
             ]
         },
         use_beta_features: {
@@ -2212,7 +2212,6 @@ const versionedChanges: SchemaChange[] = [
                             type: "boolean"
                         },
                         container: {
-                            "x-experimental_options": ["Upcoming Creator Features"],
                             description: "Définit si le block-entity est un conteneur. Un conteneur est un type de block-entity qui peut stocker des items, similaire aux coffres, aux fours, aux distributeurs, etc.",
                             type: "object",
                             required: ["slot_count"],
@@ -2229,6 +2228,11 @@ const versionedChanges: SchemaChange[] = [
                                     type: "string",
                                     minLength: 1,
                                     maxLength: 256
+                                },
+                                show_ui_on_interaction: {
+                                    description: "Définit si le conteneur affiche l'interface utilisateur lorsqu'il est interagit.",
+                                    default: true,
+                                    type: "boolean"
                                 }
                             }
                         }
@@ -2299,7 +2303,7 @@ const versionedChanges: SchemaChange[] = [
         ]
     },
     {
-        version: "1.26.60", "1.26.70",
+        version: "1.26.60",
         changes: [
             {
                 action: "modify",
@@ -2354,9 +2358,113 @@ const versionedChanges: SchemaChange[] = [
                                                 }
                                             }
                                         }
-                                    },
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                action: "add",
+                target: ["properties", "minecraft:block", "properties", "components", "properties", "minecraft:block_entity", "properties", "entity_storage"],
+                value: {
+                    "x-experimental_options": ["Upcoming Creator Features"],
+                    description: "Définit si le block-entity peut stocker des entités. Les entités stockées sont des entités qui sont attachées au block-entity et qui peuvent être récupérées avec le script.",
+                    default: false,
+                    type: "boolean"
+                }
+            },
+            {
+                action: "add",
+                target: ["properties", "minecraft:block", "properties", "components", "properties", "minecraft:enchantment_power_transmitter"],
+                value: {
+                    description: "Définit si le Bloc peut transmettre la puissance d'enchantement aux blocs de table d'enchantement. Les blocs de table d'enchantement utilisent la puissance d'enchantement pour déterminer le niveau d'enchantement disponible pour l'objet à enchanter.",
+                    default: false,
+                    type: "boolean"
+                }
+            },
+            {
+                action: "add",
+                target: ["properties", "minecraft:block", "properties", "components", "properties", "minecraft:vibration_properties"],
+                value: {
+                    description: "Définit les propriétés de vibration du Bloc. Les vibrations sont utilisées par les blocs de sculk pour détecter les événements dans le monde.",
+                    type: "object",
+                    properties: {
+                        dampen_vibrations: {
+                            description: "Définit si le Bloc peut atténuer les vibrations. Les blocs qui atténuent les vibrations réduisent la portée des vibrations qui passent à travers eux.",
+                            default: false,
+                            type: "boolean"
+                        },
+                        occlude_vibrations: {
+                            description: "Définit si le Bloc peut occulter les vibrations. Les blocs qui occultent les vibrations bloquent complètement les vibrations qui passent à travers eux.",
+                            default: false,
+                            type: "boolean"
+                        }
+                    }
+                }
+            },
+            {
+                action: "add",
+                target: ["properties", "minecraft:block", "properties", "components", "properties", "minecraft:neighbor_change"],
+                value: {
+                    description: "Définit les directions dans lesquelles le Bloc peut détecter les changements de blocs voisins. Utilisés pour les custom components du Script API.",
+                    type: "object",
+                    properties: {
+                        neighbor_directions: {
+                            description: "Les directions dans lesquelles le Bloc peut détecter les changements de blocs voisins.",
+                            type: "array",
+                            items: {
+                                type: "string",
+                                enum: ["up", "down", "north", "south", "east", "west", "all"]
+                            }
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    {
+        version: "1.26.70",
+        changes: [
+            {
+                action: "add",
+                target: ["properties", "minecraft:block", "properties", "components", "properties", "minecraft:jukebox_playlist_source"],
+                value: {
+                    "x-experimental_options": ["Upcoming Creator Features"],
+                    description: "Permet à un Jukebox placé en-dessous de ce Bloc d'utiliser son contenu en tant que source de playlist de disque. Ce Bloc doit avoir un conteneur avec la propriété `container` de `minecraft:block_entity`.",
+                    type: "object"
+                }
+            },
+            {
+                action: "remove",
+                target: ["properties", "minecraft:block", "properties", "components", "properties", "minecraft:destructible_by_mining", "oneOf", "1", "properties", "seconds_to_destroy"]
+            },
+            {
+                action: "add",
+                target: ["properties", "minecraft:block", "properties", "components", "properties", "minecraft:destructible_by_mining", "oneOf", "1", "properties", "base_time_to_destroy"],
+                value: {
+                    description: "Définit le nombre de cycles de simulation serveur nécessaires pour miner le bloc avec l'équipement de base. Des valeurs plus élevées entraînent des temps de minage plus longs. Une valeur négative signifie que le bloc ne peut pas être miné.",
+                    default: 0,
+                    type: "number"
+                }
+            },
+            {
+                action: "modify",
+                target: ["properties", "minecraft:block", "properties", "components", "properties", "minecraft:collision_box"],
+                value: {
+                    description: "Définit la boîte de collision du Bloc. Si cette valeur est `true`, le Bloc utilisera les valeurs par défaut pour `min` et `max`. Les Blocs ont une limite de 16 unités en largeur, et 24 en hauteur.",
+                    default: true,
+                    oneOf: [
+                        {
+                            type: "boolean"
+                        },
+                        {
+                            type: "array",
+                            maxItems: 32,
+                            items: {
+                                oneOf: [
                                     {
-                                        "x-experimental_options": ["Upcoming Creator Features"],
                                         type: "object",
                                         required: ["min", "max"],
                                         properties: {
@@ -2412,66 +2520,37 @@ const versionedChanges: SchemaChange[] = [
                                     }
                                 ]
                             }
+                        },
+                        {
+                            "x-experimental_options": ["Experimental Voxel Shape Features"],
+                            type: "string",
+                            examples: ["minecraft:unit_cube", "minecraft:empty"],
+                            "x-dynamic-examples-source": [dynamicExamplesSourceKeys.voxel_shape_ids]
                         }
                     ]
                 }
             },
+        ]
+    },
+    {
+        version: "beta",
+        changes: [
             {
                 action: "add",
-                target: ["properties", "minecraft:block", "properties", "components", "properties", "minecraft:block_entity", "properties", "entity_storage"],
+                target: ["properties", "minecraft:block", "properties", "components", "properties", "minecraft:climbable"],
                 value: {
                     "x-experimental_options": ["Upcoming Creator Features"],
-                    description: "Définit si le block-entity peut stocker des entités. Les entités stockées sont des entités qui sont attachées au block-entity et qui peuvent être récupérées avec le script.",
-                    default: false,
-                    type: "boolean"
-                }
-            },
-            {
-                action: "add",
-                target: ["properties", "minecraft:block", "properties", "components", "properties", "minecraft:enchantment_power_transmitter"],
-                value: {
-                    "x-experimental_options": ["Upcoming Creator Features"],
-                    description: "Définit si le Bloc peut transmettre la puissance d'enchantement aux blocs de table d'enchantement. Les blocs de table d'enchantement utilisent la puissance d'enchantement pour déterminer le niveau d'enchantement disponible pour l'objet à enchanter.",
-                    default: false,
-                    type: "boolean"
-                }
-            },
-            {
-                action: "add",
-                target: ["properties", "minecraft:block", "properties", "components", "properties", "minecraft:vibration_properties"],
-                value: {
-                    "x-experimental_options": ["Upcoming Creator Features"],
-                    description: "Définit les propriétés de vibration du Bloc. Les vibrations sont utilisées par les blocs de sculk pour détecter les événements dans le monde.",
+                    description: "Définit les propriétés de grimpages du Bloc.",
                     type: "object",
+                    required: ["can_climb"],
                     properties: {
-                        dampen_vibrations: {
-                            description: "Définit si le Bloc peut atténuer les vibrations. Les blocs qui atténuent les vibrations réduisent la portée des vibrations qui passent à travers eux.",
-                            default: false,
+                        can_climb: {
+                            description: "Lorsqu'il est définit sur `true`, les entités peuvent grimper sur ce bloc lorsque ses pieds occupent la même position que le Bloc.",
                             type: "boolean"
                         },
-                        occlude_vibrations: {
-                            description: "Définit si le Bloc peut occulter les vibrations. Les blocs qui occultent les vibrations bloquent complètement les vibrations qui passent à travers eux.",
-                            default: false,
+                        can_hold_position_while_sneaking: {
+                            description: "Lorsqu'il est défini sur true, permet à un joueur de maintenir sa position sur ce bloc s'il sneak lorsque ses pieds partagent la même position que le bloc. Dans le cas de `can_climb` défini sur false et `can_hold_position_while_sneaking` défini sur true, le bloc ne peut pas être monté ou descendu, mais un joueur peut arrêter sa chute en se faufilant pendant que ses pieds occupent la même position que le bloc.",
                             type: "boolean"
-                        }
-                    }
-                }
-            },
-            {
-                action: "add",
-                target: ["properties", "minecraft:block", "properties", "components", "properties", "minecraft:neighbor_change"],
-                value: {
-                    "x-experimental_options": ["Upcoming Creator Features"],
-                    description: "Définit les directions dans lesquelles le Bloc peut détecter les changements de blocs voisins. Utilisés pour les custom components du Script API.",
-                    type: "object",
-                    properties: {
-                        neighbor_directions: {
-                            description: "Les directions dans lesquelles le Bloc peut détecter les changements de blocs voisins.",
-                            type: "array",
-                            items: {
-                                type: "string",
-                                enum: ["up", "down", "north", "south", "east", "west", "all"]
-                            }
                         }
                     }
                 }

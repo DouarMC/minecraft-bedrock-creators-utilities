@@ -16818,7 +16818,7 @@ const versionedChanges: SchemaChange[] = [
         ]
     },
     {
-        version: "1.26.60", "1.26.70",
+        version: "1.26.60",
         changes: [
             {
                 action: "modify",
