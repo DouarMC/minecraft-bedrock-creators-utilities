@@ -586,6 +586,7 @@ const versionedChanges: SchemaChange[] = [
                     properties: {
                         minimum_critical_power: {
                             description: "La puissance minimale du projectile pour qu'il soit considéré comme critique.",
+                            default: 0,
                             type: "number"
                         },
                         projectile_entity: {

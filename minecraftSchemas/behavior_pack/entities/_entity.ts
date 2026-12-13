@@ -741,8 +741,14 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 effect_name: {
                                     description: "Nom de l'effet appliqué à l'entité touchée.",
+                                    default: "",
                                     type: "string",
                                     "x-dynamic-examples-source": dynamicExamplesSourceKeys.effect_ids
+                                },
+                                effect_amplifier: {
+                                    description: "Définit le niveau d'amplification de l'effet.",
+                                    default: 0,
+                                    type: "integer"
                                 }
                             }
                         },
@@ -6363,6 +6369,7 @@ const baseSchema: MinecraftJsonSchema = {
                             properties: {
                                 add_effects: {
                                     description: "Définit les effets de statut à ajouter à l'entité.",
+                                    default: [],
                                     type: "array",
                                     items: {
                                         type: "object",
@@ -6409,6 +6416,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 remove_effects: {
                                     description: "Définit les effets de statut à supprimer de l'entité.`",
+                                    default: [],
                                     oneOf: [
                                         {
                                             type: "string",
@@ -16935,6 +16943,10 @@ const versionedChanges: SchemaChange[] = [
                 target: ["properties", "minecraft:entity", "properties", "components", "properties", "minecraft:attack", "properties", "damage"],
                 value: {
                     description: "Le montant de dégâts infligés par l'attaque. Note: Une valeur négative soignera l'Entité. Si un tableau est fourni, un montant de dégâts aléatoire sera choisi entre les deux valeurs.",
+                    default: {
+                        min: 0,
+                        max: 0
+                    },
                     oneOf: [
                         {
                             type: "integer"
@@ -17006,6 +17018,180 @@ const versionedChanges: SchemaChange[] = [
                     type: "string",
                     enum: ["default", "on_top_center", "look_direction"]
                 }
+            },
+            {
+                action: "modify",
+                target: ["properties", "minecraft:entity", "properties", "components", "properties", "minecraft:spell_effects", "properties", "remove_effects"],
+                value: {
+                    description: "Définit les effets de statut à supprimer de l'entité.`",
+                    default: [],
+                    type: "array",
+                    items: {
+                        type: "string",
+                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.effect_ids
+                    }
+                }
+            },
+            {
+                action: "add",
+                target: ["properties", "minecraft:entity", "properties", "components", "properties", "minecraft:can_stand_on_brittle_ice"],
+                value: {
+                    description: "Définit que l'Entité peut se tenir sur de la Glace Fragile sans la casser.",
+                    type: "object"
+                }
+            }
+        ]
+    },
+    {
+        version: "1.26.70",
+        changes: [
+            {
+                action: "add",
+                target: ["properties", "minecraft:entity", "properties", "components", "properties", "minecraft:projectile", "properties", "on_hit", "impact_damage", "properties", "scale_damage_with_difficulty"],
+                value: {
+                    description: "Si `true`, les dégâts sont ajustés en fonction de la difficulté du monde. Les entités avec une `format_version < 1.26.70`, ont ce comportement désactivé.",
+                    default: true,
+                    type: "boolean"
+                }
+            },
+            {
+                action: "add",
+                target: ["properties", "minecraft:entity", "properties", "components", "properties", "minecraft:projectile", "properties", "on_hit", "impact_damage", "properties", "death_message_override"],
+                value: {
+                    "x-localized": true,
+                    description: "La clé de localization à utiliser pour le message de mort quand l'impact du projectile tue une entité.",
+                    type: "string"
+                }
+            },
+            {
+                action: "remove",
+                target: ["properties", "minecraft:entity", "properties", "components", "properties", "minecraft:trail", "properties", "spawn_filter"],
+            },
+            {
+                action: "remove",
+                target: ["properties", "minecraft:entity", "properties", "components", "properties", "minecraft:trail", "properties", "spawn_offset"],
+            },
+            {
+                action: "remove",
+                target: ["properties", "minecraft:entity", "properties", "components", "properties", "minecraft:trail", "properties", "replaceable_blocks"],
+            },
+            {
+                action: "remove",
+                target: ["properties", "minecraft:entity", "properties", "components", "properties", "minecraft:trail", "properties", "radius"],
+            },
+            {
+                action: "remove",
+                target: ["properties", "minecraft:entity", "properties", "components", "properties", "minecraft:trail", "properties", "force_replace_matched_blocks"],
+            },
+            {
+                action: "add",
+                target: ["properties", "minecraft:entity", "properties", "components", "properties", "minecraft:trail", "properties", "extent"],
+                value: {
+                    description: "Distance horizontale maximale par rapport au centre à laquelle des blocs peuvent être placés.",
+                    default: 0,
+                    type: "integer",
+                    minimum: 0,
+                    maximum: 16
+                }
+            },
+            {
+                action: "add",
+                target: ["properties", "minecraft:entity", "properties", "components", "properties", "minecraft:trail", "properties", "offset"],
+                value: {
+                    description: "Décalage par rapport à la position de l'entité, utilisé pour déterminer l'emplacement des blocs de traînée et effectuer les vérifications de placement ; ce décalage est limité à une distance maximale de 16 blocs. Les coordonnées X et Z sont relatives à l'orientation de l'entité et s'alignent sur la direction cardinale la plus proche ; Y correspond à un décalage vertical.",
+                    default: [0, 0, 0],
+                    type: "array",
+                    minItems: 3,
+                    maxItems: 3,
+                    items: {
+                        type: "integer"
+                    }
+                }
+            },
+            {
+                action: "add",
+                target: ["properties", "minecraft:entity", "properties", "components", "properties", "minecraft:trail", "properties", "place_only_on_block_position_change"],
+                value: {
+                    description: "Lorsque cette option est activée, des blocs de traînée ne sont placés que lors des cycles (« ticks ») où la partie inférieure de l'entité passe dans une position correspondant à un autre bloc, ou lorsque l'entité atterrit (passe d'un état aérien à un état au sol). Le fait de rester immobile ou de se déplacer à l'intérieur d'un même bloc ne génère pas de blocs. Par défaut, cette option est désactivée.",
+                    default: false,
+                    type: "boolean"
+                }
+            },
+            {
+                action: "add",
+                target: ["properties", "minecraft:entity", "properties", "components", "properties", "minecraft:trail", "properties", "placement_checks"],
+                value: {
+                    description: "Définit les vérifications effectuées à chaque emplacement potentiel avant la pose d'un bloc de type « sentier » (trail block). L'option « none » n'applique aucune vérification ; « block » applique les conditions de pose propres aux blocs ; et « standard » applique les règles de pose habituelles, incluant la vérification de l'absence d'entités faisant obstacle à la pose du bloc.",
+                    default: "block",
+                    type: "string",
+                    enum: ["none", "block", "standard"]
+                }
+            },
+            {
+                action: "add",
+                target: ["properties", "minecraft:entity", "properties", "components", "properties", "minecraft:trail", "properties", "placement_conditions"],
+                value: {
+                    description: "Conditions devant toutes être remplies concernant la position de placement du bloc de parcours. Au sein d'une même condition, les types de blocs constituent des alternatives.",
+                    default: [
+                        {
+                            block_types: [
+                                {
+                                    name: "minecraft:air",
+                                    states: {},
+                                    tags: ""
+                                }
+                            ],
+                            y_offset: 0
+                        }
+                    ],
+                    type: "array",
+                    minItems: 1,
+                    items: {
+                        type: "object",
+                        properties: {
+                            block_types: {
+                                description: "Types de blocs qui satisfont à cette condition au niveau de leur décalage vertical par rapport à la position de placement.",
+                                default: [],
+                                type: "array",
+                                minItems: 1,
+                                items: {
+                                    oneOf: [
+                                        {
+                                            type: "string",
+                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        },
+                                        commonSchemas.block_descriptor
+                                    ]
+                                }
+                            },
+                            y_offset: {
+                                description: "Décalage vertical par rapport à la position de placement du bloc de traînée.",
+                                default: 0,
+                                type: "integer",
+                                minimum: -16,
+                                maximum: 16
+                            }
+                        }
+                    }
+                }
+            },
+            {
+                action: "add",
+                target: ["properties", "minecraft:entity", "properties", "components", "properties", "minecraft:trail", "properties", "placement_filter"],
+                value: {
+                    description: "Les filtres d'entités à valider pour que le bloc choisi se place.",
+                    ...commonSchemas.minecraft_filter
+                }
+            },
+            {
+                action: "add",
+                target: ["properties", "minecraft:entity", "properties", "components", "properties", "minecraft:trail", "properties", "shape"],
+                value: {
+                    description: "Définit le mode de disposition horizontale. « corners » place quatre blocs aux coins, « square » remplit un carré et « circle » remplit un disque circulaire. La valeur par défaut est « corners ».",
+                    default: "corners",
+                    type: "string",
+                    enum: ["corners", "square", "circle"]
+                }
             }
         ]
     },
@@ -17019,6 +17205,38 @@ const versionedChanges: SchemaChange[] = [
                     description: "Définit si les objectifs des composants d'IA de l'Entité sont réinitialisé lorsqu'il y a un changement des composants de l'Entité.",
                     default: false,
                     type: "boolean"
+                }
+            },
+            {
+                action: "add",
+                target: ["properties", "minecraft:entity", "properties", "components", "properties", "minecraft:time_marker_sensor"],
+                value: {
+                    description: "Ce composant déclenche des évenements sur l'Entité lors des marqueurs de temps des Worlds Clocks.",
+                    type: "object",
+                    required: ["triggers"],
+                    properties: {
+                        triggers: {
+                            description: "Les marqueurs de temps de World Clocks à écouter et l'événement à déclencher.",
+                            type: "array",
+                            items: {
+                                type: "object",
+                                required: ["clock", "on_time_tracker", "time_marker"],
+                                properties: {
+                                    clock: {
+                                        description: "Le nom de la World Clock.",
+                                        type: "string"
+                                    },
+                                    on_time_tracker: {
+                                        description: "L'événement à déclencher.",
+                                        ...commonSchemas.entity_event_trigger
+                                    },
+                                    time_marker: {
+                                        description: "Le nom du marqueur de temps de la World Clock."
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
         ]
