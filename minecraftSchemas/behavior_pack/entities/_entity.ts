@@ -17012,6 +17012,15 @@ const versionedChanges: SchemaChange[] = [
     {
         version: "beta",
         changes: [
+            {
+                action: "add",
+                target: ["properties", "minecraft:entity", "properties", "description", "properties", "clear_behaviors_on_component_changes"],
+                value: {
+                    description: "Définit si les objectifs des composants d'IA de l'Entité sont réinitialisé lorsqu'il y a un changement des composants de l'Entité.",
+                    default: false,
+                    type: "boolean"
+                }
+            }
         ]
     }
 ];
