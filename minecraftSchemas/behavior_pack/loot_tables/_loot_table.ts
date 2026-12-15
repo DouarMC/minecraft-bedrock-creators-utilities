@@ -992,6 +992,11 @@ const baseSchema: MinecraftJsonSchema = {
                                                         description: "Définit si lors du looting de ce Bloc-Entité, les propriétés dynamiques de ce dernier seront copiées dans l'item looté.",
                                                         default: false,
                                                         type: "boolean"
+                                                    },
+                                                    entity_storage: {
+                                                        description: "Définit si, lors du looting de ce Bloc-Entité, les entités stockés dans celui-ci seront copiés dans l'item looté.",
+                                                        default: false,
+                                                        type: "boolean"
                                                     }
                                                 }
                                             }

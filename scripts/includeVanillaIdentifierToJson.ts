@@ -123,7 +123,8 @@ async function includeVanillaIdentifierToJson() {
             "minecraft:sulfur_cube_archetype_regular",
             "minecraft:sulfur_cube_archetype_slow_flat",
             "minecraft:sulfur_cube_archetype_slow_sliding",
-            "minecraft:sulfur_cube_archetype_sticky"
+            "minecraft:sulfur_cube_archetype_sticky",
+            "minecraft:sulfur_cube_archetype_cold"
         ],
         "VANILLA_CULLING_LAYER_IDS": [
             "minecraft:culling_layer.undefined",

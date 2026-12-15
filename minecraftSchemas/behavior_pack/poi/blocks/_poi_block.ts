@@ -4,7 +4,6 @@ import { dynamicExamplesSourceKeys } from "../../../shared/schemaEnums";
 import { schemaPatterns } from "../../../shared/schemaPatterns";
 
 const baseSchema: MinecraftJsonSchema = {
-    "x-experimental_options": ["Point of Interest (POI)"],
     description: "Ce fichier permet d'assigner une POI à une liste de blocs.",
     type: "object",
     required: ["format_version", "minecraft:poi_block"],

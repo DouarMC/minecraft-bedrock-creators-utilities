@@ -3,7 +3,6 @@ import { VersionedSchema } from "../../../../common/types/VersionedSchema";
 import { schemaPatterns } from "../../../shared/schemaPatterns";
 
 const baseSchema: MinecraftJsonSchema = {
-    "x-experimental_options": ["Point of Interest (POI)"],
     description: "Ce fichier permet de définir un tag de POI.",
     type: "object",
     required: ["format_version", "minecraft:poi_tag"],

@@ -186,7 +186,7 @@ export function getCommonDefinitions(): Record<string, MinecraftJsonSchema> {
                             description: "Le type de test à effectuer",
                             type: "string",
                             enum: [
-                                "clock_time", "distance_to_nearest_player", "home_distance", "owner_distance", "target_distance", "y_rotation"
+                                "clock_time", "distance_to_nearest_player", "home_distance", "owner_distance", "target_distance", "y_rotation", "speed", "horizontal_speed", "vertical_speed"
                             ]
                         },
                         subject: {
@@ -300,7 +300,7 @@ export function getCommonDefinitions(): Record<string, MinecraftJsonSchema> {
                             description: "La valeur à comparer (type varie selon le test)",
                             type: "string",
                             enum: [
-                                "flySpeed", "flying", "instabuild", "invulnerable", "lightning", "mayfly", "mute", "noclip", "verticalFlySpeed", "walkSpeed", "worldbuilder"
+                                "flySpeed", "flying", "instabuild", "invulnerable", "lightning", "mayfly", "mute", "noclip", "verticalFlySpeed", "walkSpeed", "worldbuilder",
                             ]
                         }
                     }

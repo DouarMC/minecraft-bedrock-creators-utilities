@@ -14329,6 +14329,11 @@ const baseSchema: MinecraftJsonSchema = {
                                         },
                                         commonSchemas.entity_event_trigger
                                     ]
+                                },
+                                trigger_on_end_when_interrupted: {
+                                    description: "Si les événements `on_end` sont exécutés lorsqu'un autre objectif interrompt cet objectif avant que sa durée ne soit écoulée.",
+                                    default: true,
+                                    type: "boolean"
                                 }
                             }
                         },
@@ -14395,6 +14400,11 @@ const baseSchema: MinecraftJsonSchema = {
                                         },
                                         commonSchemas.entity_event_trigger
                                     ]
+                                },
+                                trigger_on_end_when_interrupted: {
+                                    description: "Si les événements `on_end` sont exécutés lorsqu'un autre objectif interrompt cet objectif avant que sa durée ne soit écoulée.",
+                                    default: true,
+                                    type: "boolean"
                                 }
                             }
                         },
@@ -14461,6 +14471,11 @@ const baseSchema: MinecraftJsonSchema = {
                                         },
                                         commonSchemas.entity_event_trigger
                                     ]
+                                },
+                                trigger_on_end_when_interrupted: {
+                                    description: "Si les événements `on_end` sont exécutés lorsqu'un autre objectif interrompt cet objectif avant que sa durée ne soit écoulée.",
+                                    default: true,
+                                    type: "boolean"
                                 }
                             }
                         },
@@ -17192,7 +17207,65 @@ const versionedChanges: SchemaChange[] = [
                     type: "string",
                     enum: ["corners", "square", "circle"]
                 }
-            }
+            },
+            {
+                action: "add",
+                target: ["properties", "minecraft:entity", "properties", "components", "properties", "minecraft:teleport", "properties", "can_teleport_into_liquid"],
+                value: {
+                    description: "Définit si l'Entité peut se téléporter dans des blocs liquides comme l'eau.",
+                    default: false,
+                    type: "boolean"
+                }
+            },
+            {
+                action: "add",
+                target: ["properties", "minecraft:entity", "properties", "components", "properties", "minecraft:teleport", "properties", "target_teleport_distance"],
+                value: {
+                    description: "La distance minimale et maximale sur laquelle l'Entité peut se téléporter en direction de la cible. Des valeurs négatives entraînent une téléportation à l'opposé de la cible.",
+                    default: {
+                        min: 16,
+                        max: 16
+                    },
+                    type: "object",
+                    properties: {
+                        min: {
+                            type: "integer",
+                            minimum: -32,
+                            maximum: 32
+                        },
+                        max: {
+                            type: "integer",
+                            minimum: -32,
+                            maximum: 32
+                        }
+                    }
+                }
+            },
+            {
+                action: "add",
+                target: ["properties", "minecraft:entity", "properties", "components", "properties", "minecraft:teleport", "properties", "target_teleport_offset"],
+                value: {
+                    description: "Le décalage aléatoire maximal, sur chaque axe et dans n'importe quelle direction, ajouté au vecteur directionnel de la téléportation. Le décalage selon l'axe Y est arrondi par défaut à l'unité (en nombre de blocs entiers). Les valeurs doivent être comprises entre 0 et 32.",
+                    default: [4, 8, 4],
+                    type: "array",
+                    minItems: 3,
+                    maxItems: 3,
+                    items: {
+                        type: "integer",
+                        minimum: 0,
+                        maximum: 32
+                    }
+                }
+            },
+            {
+                action: "add",
+                target: ["properties", "minecraft:entity", "properties", "components", "properties", "minecraft:teleport", "properties", "on_teleport_sound"],
+                value: {
+                    description: "L'événement sonore de niveau qui est déclenché après une téléportation réussie. Les entités auxquelles aucun son n'est associé pour cet événement utilisent le son de téléportation par défaut.",
+                    default: "teleport",
+                    type: "string"
+                }
+            },
         ]
     },
     {
@@ -17238,7 +17311,57 @@ const versionedChanges: SchemaChange[] = [
                         }
                     }
                 }
-            }
+            },
+            {
+                action: "add",
+                target: ["properties", "minecraft:entity", "properties", "components", "properties", "minecraft:spherical_look_control"],
+                value: {
+                    description: "Oriente la tête de l'Entité vers les cibles définies par les comportements de regard, en suivant l'arc le plus court dans l'espace 3D ; ce mouvement combine une rotation verticale (tangage) et une rotation latérale (lacet) en une seule action. La vitesse de rotation correspond à la moyenne des vitesses de tangage et de lacet fournies par le comportement de regard, et peut être ajustée en fonction du paramètre `reference_distance`. Lorsqu'aucun comportement ne définit de cible, la tête conserve son orientation actuelle, sauf si son angle de tangage sort des limites définies par `pitch_limits` ; dans ce cas, elle revient vers la limite la plus proche à une vitesse déterminée par `pitch_recovery_speed`.",
+                    type: "object",
+                    properties: {
+                        pitch_limits: {
+                            description: "Inclinaison autorisée en degrés, de -90 (verticalement vers le haut) à 90 (verticalement vers le bas). Définissez les deux limites sur la même valeur pour une inclinaison fixe.",
+                            default: {
+                                min: -90,
+                                max: 90
+                            },
+                            type: "object",
+                            properties: {
+                                min: {
+                                    type: "number",
+                                    minimum: -90,
+                                    maximum: 90
+                                },
+                                max: {
+                                    type: "number",
+                                    minimum: -90,
+                                    maximum: 90
+                                }
+                            }
+                        },
+                        pitch_recovery_speed: {
+                            description: "Vitesse en degrés par seconde utilisée pour rétablir l'inclinaison de la tête à la valeur la plus proche dans `pitch_limits` en l'absence de requête de regard. Définir sur zéro pour désactiver la récupération de l'inclinaison en veille. N'empêche pas la rotation vers les cibles demandées.",
+                            default: 60,
+                            type: "number",
+                            minimum: 0,
+                            maximum: 3600
+                        },
+                        reference_distance: {
+                            description: "Distance (exprimée en blocs) en deçà ou au niveau de laquelle la vitesse moyenne de tangage et de lacet du comportement de regard s'applique sans modification. Au-delà de cette distance, la vitesse de rotation est multipliée par le rapport entre la `reference_distance` et la distance par rapport à la cible. La distance est mesurée entre le point de respiration de l'entité et la position visée. Ne s'applique qu'aux cibles définies par une position. Omettez ce paramètre pour désactiver l'ajustement en fonction de la distance.",
+                            type: "number",
+                            exclusiveMinimum: 0
+                        }
+                    }
+                }
+            },
+            {
+                action: "add",
+                target: ["properties", "minecraft:entity", "properties", "components", "properties", "minecraft:entity_rotation_always_follows_head"],
+                value: {
+                    description: "Maintient la rotation de l'entité alignée sur sa tête une fois les comportements d'orientation du regard exécutés. Cela supplante la rotation horizontale (yaw) définie par les composants de déplacement ; cette fonctionnalité est donc destinée aux entités qui pivotent sur place.",
+                    type: "object"
+                }
+            },
         ]
     }
 ];

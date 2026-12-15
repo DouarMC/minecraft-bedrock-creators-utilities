@@ -3,7 +3,6 @@ import { dynamicExamplesSourceKeys, schemaEnums } from "../../shared/schemaEnums
 import { commonSchemas } from "../../shared/commonSchemas";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema, SchemaChange } from "../../../common/types/VersionedSchema";
-import { min } from "lodash";
 
 const baseSchema: MinecraftJsonSchema = {
     description: "Ce fichier crée ou modifie un Item.",
@@ -14,7 +13,7 @@ const baseSchema: MinecraftJsonSchema = {
             description: "La version du format à utiliser.",
             type: "string",
             enum: [
-                "1.8.0", "1.9.0", "1.10.0", "1.11.0", "1.12.0", "1.13.0", "1.14.0", "1.14.1", "1.14.20", "1.14.30", "1.15.0", "1.16.0", "1.16.20", "1.20.0", "1.20.10", "1.20.20", "1.20.30", "1.20.40", "1.20.50", "1.20.60", "1.20.70", "1.20.80", "1.21.0", "1.21.10", "1.21.20", "1.21.30", "1.21.40", "1.21.50", "1.21.60", "1.21.70", "1.21.80", "1.21.90", "1.21.100", "1.21.110", "1.21.120", "1.21.130", "1.26.0", "1.26.10", "1.26.20", "1.26.30", "1.26.40", "1.26.50", "1.26.60", "1.26.70"
+                "1.8.0", "1.9.0", "1.10.0", "1.11.0", "1.12.0", "1.13.0", "1.14.0", "1.14.1", "1.14.20", "1.14.30", "1.15.0", "1.16.0", "1.16.20", "1.20.0", "1.20.10", "1.20.20", "1.20.30", "1.20.40", "1.20.50", "1.20.60", "1.20.70", "1.20.80", "1.21.0", "1.21.10", "1.21.20", "1.21.30", "1.21.40", "1.21.50", "1.21.60", "1.21.70", "1.21.80", "1.21.90", "1.21.100", "1.21.110", "1.21.120", "1.21.130", "1.26.0", "1.26.10", "1.26.20", "1.26.30", "1.26.40", "1.26.50", "1.26.60", "1.26.70", "beta"
             ],
         },
         "minecraft:item": {
@@ -1956,6 +1955,48 @@ const versionedChanges: SchemaChange[] = [
                     description: "Définit si l'Item permet de placer les blocs en pont rapide.",
                     default: false,
                     type: "boolean"
+                }
+            }
+        ]
+    },
+    {
+        version: "1.26.70",
+        changes: [
+            {
+                action: "add",
+                target: ["properties", "minecraft:item", "properties", "components", "properties", "minecraft:projectile", "properties", "minimum_critical_power"],
+                value: {
+                    description: "La puissance minimale du projectile pour qu'il soit considéré comme critique. Une valeur négative désactive les coups critiques.",
+                    default: -1,
+                    type: "number"
+                }
+            }
+        ]
+    },
+    {
+        version: "beta",
+        changes: [
+            {
+                action: "add",
+                target: ["properties", "minecraft:item", "properties", "components", "properties", "minecraft:allow_off_hand"],
+                value: {
+                    description: "Définit si l'Item peut être mis dans la main secondaire.",
+                    default: true,
+                    oneOf: [
+                        {
+                            type: "boolean"
+                        },
+                        {
+                            type: "object",
+                            properties: {
+                                value: {
+                                    description: "Définit si l'Item peut être mis dans la main secondaire.",
+                                    default: true,
+                                    type: "boolean"
+                                }
+                            }
+                        }
+                    ]
                 }
             }
         ]
