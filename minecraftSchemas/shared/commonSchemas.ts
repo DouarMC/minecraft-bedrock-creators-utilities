@@ -419,7 +419,7 @@ export function getCommonDefinitions(): Record<string, MinecraftJsonSchema> {
                         value: {
                             description: "La valeur à comparer (type varie selon le test)",
                             type: "string",
-                            "x-dynamic-source": schemaEnums.entity_damage_causes
+                            enum: schemaEnums.entity_damage_causes
                         }
                     }
                 },
