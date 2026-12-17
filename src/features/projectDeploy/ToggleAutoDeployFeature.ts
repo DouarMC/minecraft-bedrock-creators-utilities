@@ -16,6 +16,13 @@ export class ToggleAutoDeployFeature extends Feature {
     private toggleState: "on" | "off" = "off";
     private statusBarItem: vscode.StatusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 100);
     private watcher: vscode.FileSystemWatcher | undefined;
+    private readonly onDidChangeStateEmitter = new vscode.EventEmitter<boolean>();
+
+    public readonly onDidChangeState: vscode.Event<boolean> = this.onDidChangeStateEmitter.event;
+
+    public isEnabled(): boolean {
+        return this.toggleState === "on";
+    }
 
     private readonly projectManager: MinecraftProjectManager;
     private readonly gameManager: MinecraftGameManager;
@@ -72,11 +79,14 @@ export class ToggleAutoDeployFeature extends Feature {
             disposable,
             projectChangeSubscription,
             this.statusBarItem,
+            this.onDidChangeStateEmitter,
             { dispose: () => this.stopWatcher() }
         );
     }
 
     private updateStatusBar(): void {
+        this.onDidChangeStateEmitter.fire(this.isEnabled());
+
         if (!this.projectManager.hasProject()) {
             this.statusBarItem.hide();
             return;

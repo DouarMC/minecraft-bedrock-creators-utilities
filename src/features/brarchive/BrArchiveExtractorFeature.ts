@@ -6,40 +6,45 @@ export class BrArchiveExtractorFeature extends Feature {
     private static readonly EXTRACT_BRARCHIVE_COMMAND_ID = "minecraft-bedrock-creators-utilities.extractBrArchive";
 
     public register(): void {
-        const disposable = vscode.commands.registerCommand(BrArchiveExtractorFeature.EXTRACT_BRARCHIVE_COMMAND_ID, async () => {
-            // 1. Sélection du fichier .brarchive
-            const brArchiveFileUri = await vscode.window.showOpenDialog({
-                canSelectFolders: false,
-                canSelectFiles: true,
-                filters: {
-                    "Fichiers Bedrock Archive": ["brarchive"]
-                },
-                openLabel: "Choisir le fichier .brarchive à décompresser",
-                canSelectMany: false,
-                title: "Sélectionner un fichier .brarchive à extraire"
-            });
+        const disposable = vscode.commands.registerCommand(
+            BrArchiveExtractorFeature.EXTRACT_BRARCHIVE_COMMAND_ID,
+            async (targetUri?: vscode.Uri) => {
+                // 1. Sélection du fichier .brarchive (ou utilisation directe du fichier cliqué dans l'Explorer)
+                let archiveUri = targetUri instanceof vscode.Uri ? targetUri : undefined;
+                if (!archiveUri) {
+                    const brArchiveFileUri = await vscode.window.showOpenDialog({
+                        canSelectFolders: false,
+                        canSelectFiles: true,
+                        filters: {
+                            "Fichiers Bedrock Archive": ["brarchive"]
+                        },
+                        openLabel: "Choisir le fichier .brarchive à décompresser",
+                        canSelectMany: false,
+                        title: "Sélectionner un fichier .brarchive à extraire"
+                    });
 
-            if (brArchiveFileUri === undefined || brArchiveFileUri.length === 0) {
-                vscode.window.showWarningMessage("Aucun fichier .brarchive sélectionné. L'extraction a été annulée.");
-                return;
-            }
+                    if (brArchiveFileUri === undefined || brArchiveFileUri.length === 0) {
+                        vscode.window.showWarningMessage("Aucun fichier .brarchive sélectionné. L'extraction a été annulée.");
+                        return;
+                    }
+                    archiveUri = brArchiveFileUri[0];
+                }
 
-            // 2. Sélection du dossier de destination
-            const outputFolderUri = await vscode.window.showOpenDialog({
-                canSelectFolders: true,
-                canSelectFiles: false,
-                openLabel: "Extraire ici",
-                canSelectMany: false,
-                title: "Sélectionner le dossier de destination pour l'extraction"
-            });
+                // 2. Sélection du dossier de destination
+                const outputFolderUri = await vscode.window.showOpenDialog({
+                    canSelectFolders: true,
+                    canSelectFiles: false,
+                    openLabel: "Extraire ici",
+                    canSelectMany: false,
+                    title: "Sélectionner le dossier de destination pour l'extraction"
+                });
 
-            if (outputFolderUri === undefined || outputFolderUri.length === 0) {
-                vscode.window.showWarningMessage("Aucun dossier de destination sélectionné. L'extraction a été annulée.");
-                return;
-            }
+                if (outputFolderUri === undefined || outputFolderUri.length === 0) {
+                    vscode.window.showWarningMessage("Aucun dossier de destination sélectionné. L'extraction a été annulée.");
+                    return;
+                }
 
-            const archiveUri = brArchiveFileUri[0];
-            const targetFolderUri = outputFolderUri[0];
+                const targetFolderUri = outputFolderUri[0];
 
             try {
                 // Lecture de l'index via BrArchiveUtils et filtrage des fichiers fantômes de taille 0 (ex: .png externes)

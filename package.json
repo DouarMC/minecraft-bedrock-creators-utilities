@@ -9,51 +9,133 @@
     "categories": [
         "Other"
     ],
-    "activationEvents": [],
+    "activationEvents": [
+        "workspaceContains:**/.mcbe_project.json"
+    ],
     "main": "./out/src/extension.js",
     "contributes": {
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "minecraft-bedrock-utilities",
+                    "title": "Minecraft Bedrock",
+                    "icon": "assets/icons/minecraft_sidebar.svg"
+                }
+            ]
+        },
+        "views": {
+            "minecraft-bedrock-utilities": [
+                {
+                    "id": "mbcu.projectView",
+                    "name": "Projet"
+                },
+                {
+                    "id": "mbcu.toolsView",
+                    "name": "Outils"
+                }
+            ]
+        },
+        "viewsWelcome": [
+            {
+                "view": "mbcu.projectView",
+                "when": "!mbcu.hasProject",
+                "contents": "Aucun projet Minecraft Bedrock détecté dans cet espace de travail.\n[Initialiser un projet Minecraft](command:minecraft-bedrock-creators-utilities.initProject)\n[Ouvrir un dossier Minecraft](command:minecraft-bedrock-creators-utilities.exploreMinecraftFolders)"
+            }
+        ],
         "commands": [
             {
                 "command": "minecraft-bedrock-creators-utilities.initProject",
                 "title": "Initialiser un projet Minecraft Bedrock",
-                "category": "Minecraft Bedrock Utilities"
+                "category": "Minecraft Bedrock Utilities",
+                "icon": "$(new-folder)"
             },
             {
                 "command": "minecraft-bedrock-creators-utilities.deployProject",
                 "title": "Déployer le projet Minecraft Bedrock courant",
-                "category": "Minecraft Bedrock Utilities"
+                "category": "Minecraft Bedrock Utilities",
+                "icon": "$(rocket)"
             },
             {
                 "command": "minecraft-bedrock-creators-utilities.toggleAutoDeploy",
                 "title": "Activer/Désactiver le déploiement automatique du projet Minecraft Bedrock",
-                "category": "Minecraft Bedrock Utilities"
+                "category": "Minecraft Bedrock Utilities",
+                "icon": "$(sync)"
             },
             {
                 "command": "minecraft-bedrock-creators-utilities.exploreMinecraftFolders",
                 "title": "Ouvrir les dossiers Minecraft Bedrock",
-                "category": "Minecraft Bedrock Utilities"
+                "category": "Minecraft Bedrock Utilities",
+                "icon": "$(folder-opened)"
             },
             {
                 "command": "minecraft-bedrock-creators-utilities.exportProject",
                 "title": "Exporter le projet Minecraft Bedrock courant",
-                "category": "Minecraft Bedrock Utilities"
+                "category": "Minecraft Bedrock Utilities",
+                "icon": "$(file-zip)"
             },
             {
                 "command": "minecraft-bedrock-creators-utilities.addScriptApi",
                 "title": "Ajouter l'API de script au projet Minecraft Bedrock courant",
-                "category": "Minecraft Bedrock Utilities"
+                "category": "Minecraft Bedrock Utilities",
+                "icon": "$(code)"
             },
             {
                 "command": "minecraft-bedrock-creators-utilities.visualizeMcStats",
-                "title": "Visualiser un fichier McStats.",
-                "category": "Minecraft Bedrock Utilities"
+                "title": "Visualiser un fichier McStats",
+                "category": "Minecraft Bedrock Utilities",
+                "icon": "$(graph-line)"
             },
             {
                 "command": "minecraft-bedrock-creators-utilities.extractBrArchive",
                 "title": "Extraire un fichier .brarchive",
-                "category": "Minecraft Bedrock Utilities"
+                "category": "Minecraft Bedrock Utilities",
+                "icon": "$(archive)"
             }
         ],
+        "menus": {
+            "commandPalette": [
+                {
+                    "command": "minecraft-bedrock-creators-utilities.deployProject",
+                    "when": "mbcu.hasProject"
+                },
+                {
+                    "command": "minecraft-bedrock-creators-utilities.toggleAutoDeploy",
+                    "when": "mbcu.hasProject"
+                },
+                {
+                    "command": "minecraft-bedrock-creators-utilities.exportProject",
+                    "when": "mbcu.hasProject"
+                },
+                {
+                    "command": "minecraft-bedrock-creators-utilities.addScriptApi",
+                    "when": "mbcu.hasProject"
+                }
+            ],
+            "view/title": [
+                {
+                    "command": "minecraft-bedrock-creators-utilities.deployProject",
+                    "when": "view == mbcu.projectView && mbcu.hasProject",
+                    "group": "navigation@1"
+                },
+                {
+                    "command": "minecraft-bedrock-creators-utilities.exportProject",
+                    "when": "view == mbcu.projectView && mbcu.hasProject",
+                    "group": "navigation@2"
+                }
+            ],
+            "explorer/context": [
+                {
+                    "command": "minecraft-bedrock-creators-utilities.visualizeMcStats",
+                    "when": "resourceExtname == .mcstats",
+                    "group": "navigation"
+                },
+                {
+                    "command": "minecraft-bedrock-creators-utilities.extractBrArchive",
+                    "when": "resourceExtname == .brarchive",
+                    "group": "navigation"
+                }
+            ]
+        },
         "jsonValidation": [
             {
                 "fileMatch": [
