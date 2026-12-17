@@ -1,5 +1,6 @@
 import { schemaPatterns } from "../../shared/schemaPatterns";
-import { dynamicExamplesSourceKeys, schemaEnums } from "../../shared/schemaEnums";
+import { schemaEnums } from "../../shared/schemaEnums";
+import { DynamicSource } from "../../shared/DynamicSource";
 import { commonSchemas } from "../../shared/commonSchemas";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema, SchemaChange } from "../../../common/types/VersionedSchema";
@@ -30,7 +31,7 @@ const baseSchema: MinecraftJsonSchema = {
                             description: "L'identifiant de l'Item.",
                             type: "string",
                             pattern: schemaPatterns.identifier_with_namespace,
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_item_ids
+                            "x-dynamic-source": DynamicSource.game("item_ids")
                         }
                     }
                 },
@@ -41,7 +42,7 @@ const baseSchema: MinecraftJsonSchema = {
                         "minecraft:block": {
                             description: "Transforme l'Item en bloc spécifié.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                            "x-dynamic-source": "block_ids"
                         },
                         "minecraft:camera": {
                             description: "Permet à l'Item de placer une caméra.",
@@ -100,7 +101,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             name: {
                                                 description: "L'identifiant de l'effet.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.effect_ids
+                                                "x-dynamic-source": "effect_ids"
                                             },
                                             chance: {
                                                 description: "La chance que l'effet soit appliqué.",
@@ -140,7 +141,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.effect_ids
+                                        "x-dynamic-source": "effect_ids"
                                     }
                                 },
                                 on_use_action: {
@@ -166,7 +167,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 using_converts_to: {
                                     description: "L'item auquel l'Item se transforme après utilisation.",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                    "x-dynamic-source": "item_ids"
                                 }
                             }
                         },
@@ -192,20 +193,20 @@ const baseSchema: MinecraftJsonSchema = {
                                 crop_result: {
                                     description: "Définit le bloc qui sera planté lorsque la graine est utilisée.",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                    "x-dynamic-source": "block_ids"
                                 },
                                 plant_at: {
                                     description: "Définit les blocs où la graine peut être plantée.",
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         {
                                             type: "array",
                                             items: {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                "x-dynamic-source": "block_ids"
                                             }
                                         }
                                     ]
@@ -368,7 +369,7 @@ const versionedChanges: SchemaChange[] = [
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     },
                                     commonSchemas.block_descriptor
                                 ]
@@ -377,7 +378,7 @@ const versionedChanges: SchemaChange[] = [
                         entity: {
                             description: "L'entité à placer lorsque l'Item est utilisé.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                            "x-dynamic-source": "entity_ids"
                         },
                         use_on: {
                             description: "Définit les blocs sur lesquels l'Item peut être utilisé pour placer l'entité.",
@@ -386,7 +387,7 @@ const versionedChanges: SchemaChange[] = [
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     },
                                     commonSchemas.block_descriptor
                                 ]
@@ -419,7 +420,7 @@ const versionedChanges: SchemaChange[] = [
                     oneOf: [
                         {
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_texture_references
+                            "x-dynamic-source": "item_texture_references"
                         },
                         {
                             type: "object",
@@ -428,7 +429,7 @@ const versionedChanges: SchemaChange[] = [
                                 texture: {
                                     description: "La référence de la texture de l'icône de l'Item.",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_texture_references
+                                    "x-dynamic-source": "item_texture_references"
                                 }
                             }
                         }
@@ -451,7 +452,7 @@ const versionedChanges: SchemaChange[] = [
                         block: {
                             description: "L'identifiant du bloc à placer.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                            "x-dynamic-source": "block_ids"
                         },
                         use_on: {
                             description: "Définit les blocs sur lesquels l'Item peut être utilisé pour placer le bloc.",
@@ -460,7 +461,7 @@ const versionedChanges: SchemaChange[] = [
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     },
                                     commonSchemas.block_descriptor
                                 ]
@@ -503,7 +504,7 @@ const versionedChanges: SchemaChange[] = [
                         category: {
                             description: "Définit à quelle catégorie de recharge l'Item appartient. Cela permet de regrouper les Items ayant le même temps de recharge pour qu'ils ne puissent pas être utilisés simultanément.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.cooldown_category_ids
+                            "x-dynamic-source": "cooldown_category_ids"
                         },
                         duration: {
                             description: "Le temps de recharge de l'Item en secondes.",
@@ -591,7 +592,7 @@ const versionedChanges: SchemaChange[] = [
                         projectile_entity: {
                             description: "L'entité projectile qui sera lancée lorsque l'Item est utilisé.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                            "x-dynamic-source": "entity_ids"
                         }
                     }
                 }
@@ -640,7 +641,7 @@ const versionedChanges: SchemaChange[] = [
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                    "x-dynamic-source": "item_ids"
                                                 },
                                                 commonSchemas.item_descriptor
                                             ]
@@ -657,7 +658,7 @@ const versionedChanges: SchemaChange[] = [
                                                     oneOf: [
                                                         {
                                                             type: "string",
-                                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                            "x-dynamic-source": "item_ids"
                                                         },
                                                         commonSchemas.item_descriptor
                                                     ]
@@ -695,7 +696,7 @@ const versionedChanges: SchemaChange[] = [
                                         oneOf: [
                                             {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                "x-dynamic-source": "item_ids"
                                             },
                                             commonSchemas.item_descriptor
                                         ]
@@ -852,7 +853,7 @@ const versionedChanges: SchemaChange[] = [
                             description: "Le groupe d'items du menu créatif où l'Item sera placé.",
                             type: "string",
                             maxLength: 256,
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_group_ids
+                            "x-dynamic-source": "item_group_ids"
                         },
                         is_hidden_in_commands: {
                             description: "Indique si l'Item doit être caché dans les commandes.",
@@ -1068,7 +1069,7 @@ const versionedChanges: SchemaChange[] = [
                                         oneOf: [
                                             {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                "x-dynamic-source": "block_ids"
                                             },
                                             commonSchemas.block_descriptor
                                         ]
@@ -1140,7 +1141,7 @@ const versionedChanges: SchemaChange[] = [
                         using_converts_to: {
                             description: "L'Item qui sera obtenu après avoir consommé cet Item. Par exemple, une pomme peut être consommée et donner un noyau de pomme.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                            "x-dynamic-source": "item_ids"
                         }
                     }
                 }
@@ -1180,7 +1181,7 @@ const versionedChanges: SchemaChange[] = [
                             type: "array",
                             items: {
                                 type: "string",
-                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_tags
+                                "x-dynamic-source": "item_tags"
                             }
                         }
                     }
@@ -1250,12 +1251,12 @@ const versionedChanges: SchemaChange[] = [
                                 default: {
                                     description: "La texture par défaut de l'Item.",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_texture_references
+                                    "x-dynamic-source": "item_texture_references"
                                 },
                                 icon_trim: {
                                     description: "La texture qui sera superposée sur l'icône de l'Item si ce dernier possède une personnalisation d'armure.",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_texture_references
+                                    "x-dynamic-source": "item_texture_references"
                                 },
                                 amethyst_palette: {
                                     description: "Le chemin d'accès vers la texture de la palette d'améthyste de l'Item.",
@@ -1364,7 +1365,7 @@ const versionedChanges: SchemaChange[] = [
                                     particle_type: {
                                         description: "L'effet de particule à jouer lorsque le seuil de durabilité est atteint.",
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.particle_effect_ids
+                                        "x-dynamic-source": "particle_effect_ids"
                                     },
                                     sound_event: {
                                         description: "L'événement sonore à jouer lorsque le seuil de durabilité est atteint.",
@@ -1440,7 +1441,7 @@ const versionedChanges: SchemaChange[] = [
                 value: {
                     description: "Définit la texture à superposer sur l'icône de l'Item lorsqu'il est teinté.",
                     type: "string",
-                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_texture_references
+                    "x-dynamic-source": "item_texture_references"
                 }
             },
             {
@@ -1478,7 +1479,7 @@ const versionedChanges: SchemaChange[] = [
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                        "x-dynamic-source": "item_ids"
                                     },
                                     commonSchemas.item_descriptor
                                 ]
@@ -1491,7 +1492,7 @@ const versionedChanges: SchemaChange[] = [
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                        "x-dynamic-source": "item_ids"
                                     },
                                     commonSchemas.item_descriptor
                                 ]
@@ -1524,7 +1525,7 @@ const versionedChanges: SchemaChange[] = [
                 value: {
                     description: "Définit la texture à utiliser pour l'arrière de l'icône de l'Item lorsqu'il est ouvert dans un Item de stockage.",
                     type: "string",
-                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_texture_references
+                    "x-dynamic-source": "item_texture_references"
                 }
             },
             {
@@ -1533,7 +1534,7 @@ const versionedChanges: SchemaChange[] = [
                 value: {
                     description: "Définit la texture à utiliser pour l'avant de l'icône de l'Item lorsqu'il est ouvert dans un Item de stockage.",
                     type: "string",
-                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_texture_references
+                    "x-dynamic-source": "item_texture_references"
                 }
             }
         ]
@@ -1552,7 +1553,7 @@ const versionedChanges: SchemaChange[] = [
                         block: {
                             description: "L'identifiant du bloc à placer.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                            "x-dynamic-source": "block_ids"
                         },
                         replace_block_item: {
                             description: "Définit si l'Item remplace l'Item utilisé pour placer le bloc. Il faut que l'Item et le bloc possèdent le meme identifiant.",
@@ -1565,7 +1566,7 @@ const versionedChanges: SchemaChange[] = [
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     },
                                     commonSchemas.block_descriptor
                                 ]
@@ -1609,7 +1610,7 @@ const versionedChanges: SchemaChange[] = [
                     type: "string",
                     maxLength: 256,
                     pattern: schemaPatterns.identifier_with_namespace,
-                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_group_ids
+                    "x-dynamic-source": "item_group_ids"
                 }
             },
             {

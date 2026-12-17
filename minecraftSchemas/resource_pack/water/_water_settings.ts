@@ -1,4 +1,4 @@
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
+import { DynamicSource } from "../../shared/DynamicSource";
 import { schemaPatterns } from "../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema, SchemaChange } from "../../../common/types/VersionedSchema";
@@ -29,7 +29,7 @@ const baseSchema: MinecraftJsonSchema = {
                             description: "L'identifiant des paramètres de l'eau.",
                             type: "string",
                             pattern: schemaPatterns.identifier_with_namespace,
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_water_settings_ids
+                            "x-dynamic-source": DynamicSource.game("water_settings_ids")
                         }
                     }
                 },
@@ -168,7 +168,7 @@ const versionedChanges: SchemaChange[] = [
                         texture: {
                             description: "Chemin de la ressource pour la texture personnalisée de caustiques (ex: 'textures/effects/my_caustics.png'). Si non défini, une texture interne de Minecraft sera utilisée.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.texture_file_paths
+                            "x-dynamic-source": "texture_paths"
                         }
                     }
                 }

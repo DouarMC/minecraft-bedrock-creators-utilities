@@ -1,4 +1,3 @@
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
 import { schemaPatterns } from "../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema, SchemaChange } from "../../../common/types/VersionedSchema";
@@ -29,7 +28,7 @@ const baseSchema: MinecraftJsonSchema = {
                             description: "L'identifiant de l'Entité.",
                             type: "string",
                             pattern: schemaPatterns.identifier_with_namespace,
-                            "x-dynamic-examples-source": [dynamicExamplesSourceKeys.entity_ids, dynamicExamplesSourceKeys.data_driven_block_entity_ids]
+                            "x-dynamic-source": ["entity_ids", "block_entity_ids"]
                         },
                         min_engine_version: {
                             description: "Définit la version minimale du moteur Bedrock pour ce Client d'Entité. Si il y a plusieurs définitions pour le même Client de l'Entité, la version la plus élevée sera utilisée à condition que le moteur Bedrock soit compatible.",
@@ -55,12 +54,12 @@ const baseSchema: MinecraftJsonSchema = {
                                 default: {
                                     description: "La Texture par défaut à utiliser.",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.texture_file_paths
+                                    "x-dynamic-source": "texture_paths"
                                 }
                             },
                             additionalProperties: {
                                 type: "string",
-                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.texture_file_paths
+                                "x-dynamic-source": "texture_paths"
                             }
                         },
                         geometry: {
@@ -70,12 +69,12 @@ const baseSchema: MinecraftJsonSchema = {
                                 default: {
                                     description: "Le Modèle par défaut à utiliser.",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.model_ids
+                                    "x-dynamic-source": "model_ids"
                                 }
                             },
                             additionalProperties: {
                                 type: "string",
-                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.model_ids
+                                "x-dynamic-source": "model_ids"
                             }
                         },
                         animations: {
@@ -84,7 +83,7 @@ const baseSchema: MinecraftJsonSchema = {
                             additionalProperties: {
                                 type: "string",
                                 pattern: schemaPatterns.animation_identifier,
-                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.resource_animation_ids
+                                "x-dynamic-source": "resource_animation_ids"
                             }
                         },
                         animation_controllers: {
@@ -96,7 +95,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 additionalProperties: {
                                     type: "string",
                                     pattern: schemaPatterns.animation_controller_identifier,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.resource_animation_controller_ids
+                                    "x-dynamic-source": "resource_animation_controller_ids"
                                 }
                             }
                         },
@@ -108,14 +107,14 @@ const baseSchema: MinecraftJsonSchema = {
                                     {
                                         type: "string",
                                         pattern: schemaPatterns.render_controller_identifier,
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.render_controller_ids
+                                        "x-dynamic-source": "render_controller_ids"
                                     },
                                     {
                                         type: "object",
                                         propertyNames: {
                                             type: "string",
                                             pattern: schemaPatterns.render_controller_identifier,
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.render_controller_ids
+                                            "x-dynamic-source": "render_controller_ids"
                                         },
                                         additionalProperties: {
                                             type: "string"
@@ -198,7 +197,7 @@ const baseSchema: MinecraftJsonSchema = {
                             additionalProperties: {
                                 type: "string",
                                 pattern: schemaPatterns.identifier_with_namespace,
-                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.particle_effect_ids
+                                "x-dynamic-source": "particle_effect_ids"
                             }
                         },
                         sound_effects: {
@@ -206,7 +205,7 @@ const baseSchema: MinecraftJsonSchema = {
                             type: "object",
                             additionalProperties: {
                                 type: "string",
-                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references,
+                                "x-dynamic-source": "sound_references",
                             }
                         },
                         enable_attachables: {
@@ -252,7 +251,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         texture: {
                                             description: "La texture pour l'icône de texture d'Oeuf d'apparition.",
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_texture_references
+                                            "x-dynamic-source": "item_texture_references"
                                         },
                                         texture_index: {
                                             description: "L'index de la texture de la référence à utiliser si la référence contient plusieurs textures.",
@@ -287,7 +286,7 @@ const versionedChanges: SchemaChange[] = [
                     additionalProperties: {
                         type: "string",
                         pattern: [schemaPatterns.animation_identifier, schemaPatterns.animation_controller_identifier],
-                        "x-dynamic-examples-source": [dynamicExamplesSourceKeys.resource_animation_ids, dynamicExamplesSourceKeys.resource_animation_controller_ids]
+                        "x-dynamic-source": ["resource_animation_ids", "resource_animation_controller_ids"]
                     }
                 }
             }

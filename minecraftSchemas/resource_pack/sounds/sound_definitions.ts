@@ -1,4 +1,4 @@
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
+import { DynamicSource } from "../../shared/DynamicSource";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../../common/types/VersionedSchema";
 
@@ -18,7 +18,7 @@ const baseSchema: MinecraftJsonSchema = {
             description: "Contient la définition des références de son.",
             type: "object",
             propertyNames: {
-                "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_sound_references
+                "x-dynamic-source": DynamicSource.game("sound_references")
             },
             additionalProperties: {
                 type: "object",
@@ -31,7 +31,7 @@ const baseSchema: MinecraftJsonSchema = {
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_file_paths_without_extension
+                                    "x-dynamic-source": "sound_paths"
                                 },
                                 {
                                     type: "object",
@@ -40,7 +40,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         name: {
                                             description: "Le chemin du fichier audio.",
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_file_paths_without_extension
+                                            "x-dynamic-source": "sound_paths"
                                         },
                                         stream: {
                                             description: "Définit si le fichier audio doit être streamé. Un fichier audio streamé est utile pour les sons longs ou les musiques, utile pour ne pas surcharger la mémoire (RAM), mais peut causer un léger délai au lancement du son.",

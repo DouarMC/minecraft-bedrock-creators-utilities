@@ -1,4 +1,3 @@
-import { dynamicExamplesSourceKeys } from "../shared/schemaEnums";
 import { schemaPatterns } from "../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../common/types/VersionedSchema";
@@ -19,7 +18,7 @@ const baseSchema: MinecraftJsonSchema = {
                         fog_identifier: {
                             description: "L'identifiant des paramètres de brouillard pour le biome",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.fog_ids
+                            "x-dynamic-source": "fog_ids"
                         },
                         fog_ids_to_merge: {
                             description: "Liste d'identifiants de brouillard à fusionner avec le brouillard principal du biome.",
@@ -28,7 +27,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 type: "string",
                                 pattern: schemaPatterns.identifier_with_namespace
                             },
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.fog_ids
+                            "x-dynamic-source": "fog_ids"
                         },
                         inherit_from_prior_fog: {
                             description: "Détermine si le brouillard du biome doit hériter du brouillard du biome précédent dans la liste des biomes.",
@@ -55,7 +54,7 @@ const baseSchema: MinecraftJsonSchema = {
                 }
             },
             propertyNames: {
-                "x-dynamic-examples-source": dynamicExamplesSourceKeys.biome_ids
+                "x-dynamic-source": "biome_ids"
             },
             additionalProperties: {
                 type: "object",
@@ -63,7 +62,7 @@ const baseSchema: MinecraftJsonSchema = {
                     fog_identifier: {
                         description: "L'identifiant des paramètres de brouillard pour le biome",
                         type: "string",
-                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.fog_ids
+                        "x-dynamic-source": "fog_ids"
                     },
                     fog_ids_to_merge: {
                         description: "Liste d'identifiants de brouillard à fusionner avec le brouillard principal du biome.",
@@ -72,7 +71,7 @@ const baseSchema: MinecraftJsonSchema = {
                             type: "string",
                             pattern: schemaPatterns.identifier_with_namespace
                         },
-                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.fog_ids
+                        "x-dynamic-source": "fog_ids"
                     },
                     inherit_from_prior_fog: {
                         description: "Détermine si le brouillard du biome doit hériter du brouillard du biome précédent dans la liste des biomes.",

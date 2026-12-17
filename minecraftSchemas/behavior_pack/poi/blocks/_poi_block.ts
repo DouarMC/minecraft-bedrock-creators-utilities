@@ -1,6 +1,5 @@
 import { MinecraftJsonSchema } from "../../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../../../common/types/VersionedSchema";
-import { dynamicExamplesSourceKeys } from "../../../shared/schemaEnums";
 import { schemaPatterns } from "../../../shared/schemaPatterns";
 
 const baseSchema: MinecraftJsonSchema = {
@@ -36,7 +35,7 @@ const baseSchema: MinecraftJsonSchema = {
                     type: "array",
                     items: {
                         type: "string",
-                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                        "x-dynamic-source": "block_ids"
                     }
                 },
                 tags: {

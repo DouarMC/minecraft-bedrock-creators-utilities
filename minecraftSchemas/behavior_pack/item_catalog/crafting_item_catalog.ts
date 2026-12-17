@@ -1,4 +1,3 @@
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
 import { schemaPatterns } from "../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../../common/types/VersionedSchema";
@@ -50,7 +49,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                         {
                                                             type: "string",
                                                             pattern: schemaPatterns.identifier_with_namespace,
-                                                            "x-dynamic-examples-source": [dynamicExamplesSourceKeys.item_ids, dynamicExamplesSourceKeys.block_ids]
+                                                            "x-dynamic-source": ["item_ids", "block_ids"]
                                                         },
                                                         {
                                                             type: "object",
@@ -60,7 +59,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     description: "L'item/bloc qui sera utilisé pour l'icône du groupe. Un namespace pour l'item est requis. Vous pouvez éventuellement fournir une valeur auxiliaire pour les items qui l'utilisent à la fin. Exemple: namespace:my_item:1.",
                                                                     type: "string",
                                                                     pattern: schemaPatterns.identifier_with_namespace,
-                                                                    "x-dynamic-examples-source": [dynamicExamplesSourceKeys.item_ids, dynamicExamplesSourceKeys.block_ids]
+                                                                    "x-dynamic-source": ["item_ids", "block_ids"]
                                                                 }
                                                             }
                                                         }
@@ -70,7 +69,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     description: "L'identifiant du groupe. Il doit avoir un namespace.",
                                                     type: "string",
                                                     pattern: schemaPatterns.identifier_with_namespace,
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_group_ids
+                                                    "x-dynamic-source": "item_group_ids"
                                                 }
                                             }
                                         },
@@ -82,7 +81,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     {
                                                         type: "string",
                                                         pattern: schemaPatterns.identifier_with_namespace,
-                                                        "x-dynamic-examples-source": [dynamicExamplesSourceKeys.item_ids, dynamicExamplesSourceKeys.block_ids]
+                                                        "x-dynamic-source": ["item_ids", "block_ids"]
                                                     },
                                                     {
                                                         type: "object",
@@ -92,7 +91,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                 description: "Le nom de l'item ou du bloc. Un namespace pour l'item est requis. Vous pouvez éventuellement fournir une valeur auxiliaire pour les items qui l'utilisent à la fin. Exemple: namespace:my_item:1.",
                                                                 type: "string",
                                                                 pattern: schemaPatterns.identifier_with_namespace,
-                                                                "x-dynamic-examples-source": [dynamicExamplesSourceKeys.item_ids, dynamicExamplesSourceKeys.block_ids]
+                                                                "x-dynamic-source": ["item_ids", "block_ids"]
                                                             }
                                                         }
                                                     }

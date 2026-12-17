@@ -622,7 +622,7 @@ async function verifyExtensionLifecycle(): Promise<void> {
         assert.equal(projectManager.findProject(), undefined);
         assert.deepEqual(projectChangeEvents, []);
         assert.deepEqual(
-            await dynamicSourceResolver.getDynamicExampleSourceValues('project_texture_file_paths'),
+            await dynamicSourceResolver.getDynamicExampleSourceValues({ source: 'texture_paths', scope: 'project' }),
             []
         );
 

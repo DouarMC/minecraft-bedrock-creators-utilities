@@ -1,5 +1,6 @@
 import { schemaPatterns } from "../../shared/schemaPatterns";
-import { schemaEnums, dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
+import { schemaEnums } from "../../shared/schemaEnums";
+import { DynamicSource } from "../../shared/DynamicSource";
 import { commonSchemas } from "../../shared/commonSchemas";
 import { VersionedSchema, SchemaChange } from "../../../common/types/VersionedSchema";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
@@ -50,7 +51,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "Le groupe d'items du menu créatif où le Bloc sera placé.",
                                     type: "string",
                                     maxLength: 256,
-                                    "x-dynamic-examples-source": [dynamicExamplesSourceKeys.item_group_ids, dynamicExamplesSourceKeys.vanilla_item_group_ids_without_namespace]
+                                    "x-dynamic-source": ["item_group_ids", DynamicSource.vanilla("item_group_ids", { stripNamespace: true })]
                                 }
                             }
                         }
@@ -220,7 +221,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 {
                                     type: "string",
                                     pattern: schemaPatterns.loot_tables_file,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.loot_table_file_paths
+                                    "x-dynamic-source": "loot_table_paths"
                                 },
                                 {
                                     type: "object",
@@ -230,7 +231,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             description: "La Loot Table utilisée pour le Bloc.",
                                             type: "string",
                                             pattern: schemaPatterns.loot_tables_file,
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.loot_table_file_paths
+                                            "x-dynamic-source": "loot_table_paths"
                                         }
                                     }
                                 }
@@ -504,7 +505,7 @@ const baseSchema: MinecraftJsonSchema = {
                         texture: {
                             description: "La référence à la texture utilisée pour cette face du Bloc.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_texture_references
+                            "x-dynamic-source": "block_texture_references"
                         },
                         tint_method: {
                             description: "Définit la méthode de teinte utilisée pour la couleur du Bloc.",
@@ -775,7 +776,7 @@ const versionedChanges: SchemaChange[] = [
                     oneOf: [
                         {
                             type: "string",
-                            "x-dynamic-examples-source": [dynamicExamplesSourceKeys.model_ids]
+                            "x-dynamic-source": ["model_ids"]
                         },
                         {
                             type: "object",
@@ -784,7 +785,7 @@ const versionedChanges: SchemaChange[] = [
                                 identifier: {
                                     description: "L'identifiant du modèle pour le Bloc.",
                                     type: "string",
-                                    "x-dynamic-examples-source": [dynamicExamplesSourceKeys.model_ids]
+                                    "x-dynamic-source": ["model_ids"]
                                 },
                                 bone_visibility: {
                                     description: "Définit la visibilité de chaque os du modèle. Par défaut, tous les os sont visibles.",
@@ -796,20 +797,20 @@ const versionedChanges: SchemaChange[] = [
                                 culling: {
                                     description: "L'identifiant des règles de Block Culling à utiliser pour le Bloc.",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_culling_rules_ids
+                                    "x-dynamic-source": "block_culling_rules_ids"
                                 },
                                 culling_layer: {
                                     description: "Paramètre qui définit l'identifiant de la couche de culling du Bloc. Utile pour les fichiers des règles de Block Culling.",
                                     default: "minecraft:culling_layer.undefined",
                                     type: "string",
                                     pattern: schemaPatterns.culling_layer_identifier,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.culling_layer_ids
+                                    "x-dynamic-source": "culling_layer_ids"
                                 },
                                 culling_shape: {
                                     description: "Définit la Voxel Shape à utiliser pour le culling des faces adjacentes du Bloc. Les Voxel Shapes fonctionnent avec les règles de Block Culling et ne fonctionnent pas si aucune règle n'a été définit pour le Bloc. Seuls les blocs adjacents utilisant des Voxel Shapes seront masqué par cette Shape. Les Blocs avec la modèle `minecraft:geometry.full_block` utiliseront toujours la Voxel Shape `minecraft:unit_cube`.",
                                     default: "minecraft:empty",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.voxel_shape_ids
+                                    "x-dynamic-source": "voxel_shape_ids"
                                 },
                                 n_way_visual_rotation: {
                                     description: "Définit la rotation visuelle du modèle du Bloc en fonction de l'état de Bloc spécifié. Les états possible sont les traits `minecraft:cardinal_direction`, `minecraft:sixteen_way_rotation` ainsi que tous les états de blocs personalisé.",
@@ -969,7 +970,7 @@ const versionedChanges: SchemaChange[] = [
                             items: {
                                 type: "string",
                                 maxLength: 64,
-                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.crafting_recipe_tags
+                                "x-dynamic-source": "crafting_recipe_tags"
                             }
                         },
                         table_name: {
@@ -1076,7 +1077,7 @@ const versionedChanges: SchemaChange[] = [
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": [dynamicExamplesSourceKeys.block_ids, dynamicExamplesSourceKeys.vanilla_block_ids_without_namespace]
+                                                    "x-dynamic-source": ["block_ids", DynamicSource.vanilla("block_ids", { stripNamespace: true })]
                                                 },
                                                 commonSchemas.block_descriptor
                                             ]
@@ -1347,7 +1348,7 @@ const versionedChanges: SchemaChange[] = [
                                         oneOf: [
                                             {
                                                 type: "string",
-                                                "x-dynamic-examples-source": [dynamicExamplesSourceKeys.block_ids, dynamicExamplesSourceKeys.vanilla_block_ids_without_namespace]
+                                                "x-dynamic-source": ["block_ids", DynamicSource.vanilla("block_ids", { stripNamespace: true })]
                                             },
                                             commonSchemas.block_descriptor
                                         ]
@@ -1415,7 +1416,7 @@ const versionedChanges: SchemaChange[] = [
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                        "x-dynamic-source": "item_ids"
                                     },
                                     commonSchemas.item_descriptor
                                 ]
@@ -1462,7 +1463,7 @@ const versionedChanges: SchemaChange[] = [
                     type: "string",
                     maxLength: 256,
                     pattern: schemaPatterns.identifier_with_namespace,
-                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_group_ids
+                    "x-dynamic-source": "item_group_ids"
                 }
             },
             {
@@ -1560,7 +1561,7 @@ const versionedChanges: SchemaChange[] = [
                         texture: {
                             description: "La référence de la texture utilisé pour les particules de destruction du Bloc. Si cette valeur n'est pas définie, la texture `material_instance` de la face `down` du Bloc sera utilisée (ou `*` si aucune face n'est définie).",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_texture_references
+                            "x-dynamic-source": "block_texture_references"
                         },
                         tint_method: {
                             description: "La méthode de teinte à utiliser pour la couleur des particules de destruction du Bloc.",
@@ -2182,7 +2183,7 @@ const versionedChanges: SchemaChange[] = [
                     items: {
                         type: "string",
                         pattern: schemaPatterns.identifier_with_namespace,
-                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_tags
+                        "x-dynamic-source": "block_tags"
                     }
                 }
             },
@@ -2251,14 +2252,14 @@ const versionedChanges: SchemaChange[] = [
                             description: "Le son de l'instrument lorsque le Bloc est placé sur un bloc au dessus.",
                             default: "note.harp",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_sound_references,
+                            "x-dynamic-source": DynamicSource.game("sound_references"),
                             examples: ["note.none"]
                         },
                         down: {
                             description: "Le son de l'instrument lorsque le Bloc est placé sur un bloc en dessous.",
                             default: "note.none",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_sound_references,
+                            "x-dynamic-source": DynamicSource.game("sound_references"),
                             examples: ["note.none"]
                         }
                     }
@@ -2274,7 +2275,7 @@ const versionedChanges: SchemaChange[] = [
                         sound: {
                             description: "La référence de son de bloc à utiliser. Cette référence doit être définie dans le fichier `sounds.json`.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_sound_references
+                            "x-dynamic-source": "block_sound_references"
                         }
                     }
                 }
@@ -2525,7 +2526,7 @@ const versionedChanges: SchemaChange[] = [
                             "x-experimental_options": ["Experimental Voxel Shape Features"],
                             type: "string",
                             examples: ["minecraft:unit_cube", "minecraft:empty"],
-                            "x-dynamic-examples-source": [dynamicExamplesSourceKeys.voxel_shape_ids]
+                            "x-dynamic-source": ["voxel_shape_ids"]
                         }
                     ]
                 }

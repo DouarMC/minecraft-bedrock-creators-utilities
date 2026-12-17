@@ -1,4 +1,4 @@
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
+import { DynamicSource } from "../../shared/DynamicSource";
 import { schemaPatterns } from "../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../../common/types/VersionedSchema";
@@ -29,7 +29,7 @@ const baseSchema: MinecraftJsonSchema = {
                             description: "L'identifiant de l'Effet de Particule.",
                             type: "string",
                             pattern: schemaPatterns.identifier_with_namespace,
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_particle_effect_ids
+                            "x-dynamic-source": DynamicSource.game("particle_effect_ids")
                         },
                         basic_render_parameters: {
                             description: "Contient la texture et le matériau de l'Effet de Particule.",
@@ -44,7 +44,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 texture: {
                                     description: "Le chemin d'accès de la texture de l'Effet de Particule.",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.texture_file_paths
+                                    "x-dynamic-source": "texture_paths"
                                 }
                             }
                         }
@@ -796,7 +796,7 @@ const baseSchema: MinecraftJsonSchema = {
                             type: "array",
                             items: {
                                 type: "string",
-                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                "x-dynamic-source": "block_ids"
                             }
                         },
                         "minecraft:particle_expire_if_not_in_blocks": {
@@ -804,7 +804,7 @@ const baseSchema: MinecraftJsonSchema = {
                             type: "array",
                             items: {
                                 type: "string",
-                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                "x-dynamic-source": "block_ids"
                             }
                         },
                         "minecraft:particle_initial_speed": {
@@ -1221,7 +1221,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     effect: {
                                         description: "L'identifiant de l'effet de particules à déclencher.",
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.particle_effect_ids
+                                        "x-dynamic-source": "particle_effect_ids"
                                     },
                                     pre_effect_expression: {
                                         description: "Execute cette expression Molang avant de déclencher l'effet de particules.",
@@ -1242,7 +1242,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     event_name: {
                                         description: "Le nom de l'événement sonore à déclencher.",
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     }
                                 }
                             },
@@ -1265,7 +1265,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 effect: {
                                                     description: "L'identifiant de l'effet de particules à déclencher.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.particle_effect_ids
+                                                    "x-dynamic-source": "particle_effect_ids"
                                                 },
                                                 pre_effect_expression: {
                                                     description: "Execute cette expression Molang avant de déclencher l'effet de particules.",
@@ -1290,7 +1290,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 event_name: {
                                                     description: "Le nom de l'événement sonore à déclencher.`",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 }
                                             }
                                         },
@@ -1325,7 +1325,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 effect: {
                                                     description: "L'identifiant de l'effet de particules à déclencher.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.particle_effect_ids
+                                                    "x-dynamic-source": "particle_effect_ids"
                                                 },
                                                 pre_effect_expression: {
                                                     description: "Execute cette expression Molang avant de déclencher l'effet de particules.",
@@ -1346,7 +1346,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 event_name: {
                                                     description: "Le nom de l'événement sonore à déclencher.`",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 }
                                             }
                                         },

@@ -1,5 +1,4 @@
 import { commonSchemas } from "../../shared/commonSchemas";
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema, SchemaChange } from "../../../common/types/VersionedSchema";
 
@@ -69,7 +68,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                 item: {
                                                                     description: "Item que le marchand veut.",
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                                    "x-dynamic-source": "item_ids"
                                                                 },
                                                                 quantity: {
                                                                     description: "Quantité de l'item que le marchand veut.",
@@ -146,7 +145,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                 item: {
                                                                     description: "Item que le marchand veut.",
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                                    "x-dynamic-source": "item_ids"
                                                                 },
                                                                 quantity: {
                                                                     description: "Quantité de l'item que le marchand veut.",

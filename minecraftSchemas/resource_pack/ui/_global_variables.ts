@@ -1,4 +1,4 @@
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
+import { DynamicSource } from "../../shared/DynamicSource";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../../common/types/VersionedSchema";
 
@@ -7,7 +7,7 @@ const baseSchema: MinecraftJsonSchema = {
     type: "object",
     propertyNames: {
         pattern: "^\\$.*$",
-        "x-dynamic-examples-source": dynamicExamplesSourceKeys.vanilla_ui_global_variables
+        "x-dynamic-source": DynamicSource.vanilla("ui_global_variables")
     }
 };
 

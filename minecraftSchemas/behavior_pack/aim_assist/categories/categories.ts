@@ -1,5 +1,5 @@
 import { VersionedSchema } from "../../../../common/types/VersionedSchema";
-import { dynamicExamplesSourceKeys } from "../../../shared/schemaEnums";
+import { DynamicSource } from "../../../shared/DynamicSource";
 import { schemaPatterns } from "../../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../../common/types/MinecraftJsonSchema";
 
@@ -31,7 +31,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 description: "L'identifiant de la catégorie d'Aim-Assist.",
                                 type: "string",
                                 pattern: schemaPatterns.identifier_with_namespace,
-                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_aim_assist_category_ids
+                                "x-dynamic-source": DynamicSource.game("aim_assist_category_ids")
                             },
                             priorities: {
                                 description: "Les priorités pour les entités et les blocs dans cette catégorie. Un bloc ou une entité qui possède une priorité plus élevée sera priorisé pour être ciblé par rapport à ceux qui en ont une plus basse.",
@@ -48,7 +48,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         type: "object",
                                         propertyNames: {
                                             pattern: schemaPatterns.identifier_with_namespace,
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         additionalProperties: {
                                             type: "integer",
@@ -67,7 +67,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         type: "object",
                                         propertyNames: {
                                             pattern: schemaPatterns.identifier_with_namespace,
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                            "x-dynamic-source": "entity_ids"
                                         },
                                         additionalProperties: {
                                             type: "integer",

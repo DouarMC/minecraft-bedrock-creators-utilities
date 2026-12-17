@@ -1,4 +1,4 @@
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
+import { DynamicSource } from "../../shared/DynamicSource";
 import { schemaPatterns } from "../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../../common/types/VersionedSchema";
@@ -20,7 +20,7 @@ const baseSchema: MinecraftJsonSchema = {
             type: "object",
             propertyNames: {
                 pattern: schemaPatterns.animation_controller_identifier,
-                "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_resource_animation_controller_ids
+                "x-dynamic-source": DynamicSource.game("resource_animation_controller_ids")
             },
             additionalProperties: {
                 type: "object",

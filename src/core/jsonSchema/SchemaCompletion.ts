@@ -182,8 +182,11 @@ export class SchemaCompletion {
                         propertyNameCompletionItem(schemaPropertyNames.const, undefined, undefined, undefined);
                     }
 
-                    if (schemaPropertyNames["x-dynamic-examples-source"] !== undefined && dynamicSourceProvider) {
-                        const dynamicExamples: string[] = await dynamicSourceProvider.getDynamicExampleSourceValues(schemaPropertyNames["x-dynamic-examples-source"]);
+                    if (schemaPropertyNames["x-dynamic-source"] !== undefined && dynamicSourceProvider) {
+                        const dynamicExamples: string[] = await dynamicSourceProvider.getDynamicExampleSourceValues(
+                            schemaPropertyNames["x-dynamic-source"],
+                            { documentRoot: rootNode }
+                        );
                         for (const example of dynamicExamples) {
                             propertyNameCompletionItem(example, undefined, undefined, undefined);
                         }
@@ -340,7 +343,7 @@ export class SchemaCompletion {
         }
 
         if (! node) {
-            await this.addSchemaValueCompletions(schema, '', collector, types, document, dynamicSourceProvider);
+            await this.addSchemaValueCompletions(schema, '', collector, types, document, rootNode, dynamicSourceProvider);
             return;
         }
 
@@ -364,10 +367,10 @@ export class SchemaCompletion {
                         if (Array.isArray(s.schema.items)) {
                             const index = SchemaUtils.findItemAtOffset(node, document, offset);
                             if (index < s.schema.items.length) {
-                                await this.addSchemaValueCompletions(s.schema.items[index], separatorAfter, c, types, document, dynamicSourceProvider);
+                                await this.addSchemaValueCompletions(s.schema.items[index], separatorAfter, c, types, document, rootNode, dynamicSourceProvider);
                             }
                         } else {
-                            await this.addSchemaValueCompletions(s.schema.items, separatorAfter, c, types, document, dynamicSourceProvider);
+                            await this.addSchemaValueCompletions(s.schema.items, separatorAfter, c, types, document, rootNode, dynamicSourceProvider);
                         }
                     }
                     if (parentKey !== undefined) {
@@ -376,12 +379,12 @@ export class SchemaCompletion {
                             const propertySchema = s.schema.properties[parentKey];
                             if (propertySchema) {
                                 propertyMatched = true;
-                                await this.addSchemaValueCompletions(propertySchema, separatorAfter, collector, types, document, dynamicSourceProvider);
+                                await this.addSchemaValueCompletions(propertySchema, separatorAfter, collector, types, document, rootNode, dynamicSourceProvider);
                             }
                         }
                         if (s.schema.additionalProperties && !propertyMatched) {
                             const propertySchema = s.schema.additionalProperties;
-                            await this.addSchemaValueCompletions(propertySchema, separatorAfter, collector, types, document, dynamicSourceProvider);
+                            await this.addSchemaValueCompletions(propertySchema, separatorAfter, collector, types, document, rootNode, dynamicSourceProvider);
                         }
                     }
                 }
@@ -409,15 +412,16 @@ export class SchemaCompletion {
         collector: CompletionsCollector,
         types: { [type: string]: boolean },
         document: vscode.TextDocument,
+        rootNode?: JsonParser.Node,
         dynamicSourceProvider?: DynamicExampleSourceProvider
     ): Promise<void> {
         if (typeof schema === "object") {
             this.addEnumValueCompletions(schema, separatorAfter, collector);
-            await this.addDefaultValueCompletions(schema, separatorAfter, collector, document, 0, dynamicSourceProvider);
+            await this.addDefaultValueCompletions(schema, separatorAfter, collector, document, 0, rootNode, dynamicSourceProvider);
             SchemaUtils.collectTypes(schema, types);
             if (Array.isArray(schema.oneOf)) {
                 for (const subschema of schema.oneOf) {
-                    await this.addSchemaValueCompletions(subschema, separatorAfter, collector, types, document, dynamicSourceProvider);
+                    await this.addSchemaValueCompletions(subschema, separatorAfter, collector, types, document, rootNode, dynamicSourceProvider);
                 }
             }
         }
@@ -468,6 +472,7 @@ export class SchemaCompletion {
         collector: CompletionsCollector,
         document?: vscode.TextDocument,
         arrayDepth = 0,
+        rootNode?: JsonParser.Node,
         dynamicSourceProvider?: DynamicExampleSourceProvider
     ): Promise<void> {
         let hasProposals = false;
@@ -505,8 +510,11 @@ export class SchemaCompletion {
             }
         }
 
-        if (schema["x-dynamic-examples-source"] !== undefined && document && dynamicSourceProvider) {
-            const dynamicExamples: string[] = await dynamicSourceProvider.getDynamicExampleSourceValues(schema["x-dynamic-examples-source"]);
+        if (schema["x-dynamic-source"] !== undefined && document && dynamicSourceProvider) {
+            const dynamicExamples: string[] = await dynamicSourceProvider.getDynamicExampleSourceValues(
+                schema["x-dynamic-source"],
+                { documentRoot: rootNode }
+            );
             for (const example of dynamicExamples) {
                 let type = schema.type;
                 let value = example as any;
@@ -524,7 +532,7 @@ export class SchemaCompletion {
         }
 
         if (!hasProposals && typeof schema.items === "object" && !Array.isArray(schema.items) && arrayDepth < 5) {
-            await this.addDefaultValueCompletions(schema.items, separatorAfter, collector, document, arrayDepth + 1, dynamicSourceProvider);
+            await this.addDefaultValueCompletions(schema.items, separatorAfter, collector, document, arrayDepth + 1, rootNode, dynamicSourceProvider);
         }
     }
 

@@ -1,4 +1,3 @@
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
 import { schemaPatterns } from "../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../../common/types/VersionedSchema";
@@ -27,7 +26,7 @@ const baseSchema: MinecraftJsonSchema = {
                             description: "L'identifiant de l'item.",
                             type: "string",
                             pattern: schemaPatterns.identifier_with_namespace,
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.old_format_item_ids
+                            "x-dynamic-source": "old_format_item_ids"
                         },
                         category: {
                             description: "La catégorie du menu de l'inventaire dans lequel l'item sera affiché.",
@@ -51,7 +50,7 @@ const baseSchema: MinecraftJsonSchema = {
                         "minecraft:icon": {
                             description: "L'icône de l'item. Le référence de texture ici est doit être défini dans un fichier 'item_texture.json'.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_texture_references
+                            "x-dynamic-source": "item_texture_references"
                         },
                         "minecraft:rarity": {
                             description: "Définit la rareté de cet Item ce qui affecte la couleur de l'item dans l'inventaire.",

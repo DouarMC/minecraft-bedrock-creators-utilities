@@ -1,4 +1,3 @@
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../../common/types/VersionedSchema";
 
@@ -12,12 +11,12 @@ const baseSchema: MinecraftJsonSchema = {
             flipbook_texture: {
                 description: "Chemin vers le fichier texture.",
                 type: "string",
-                "x-dynamic-examples-source": dynamicExamplesSourceKeys.texture_file_paths
+                "x-dynamic-source": "texture_paths"
             },
             atlas_tile: {
                 description: "La reférence de texture definit dans `terrain_texture.json` qui recevra ces paramètres d'animation.",
                 type: "string",
-                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_texture_references
+                "x-dynamic-source": "block_texture_references"
             },
             ticks_per_frame: {
                 description: "Combien de ticks doivent s'écouler avant que l'image suivante ne soit affichée.",

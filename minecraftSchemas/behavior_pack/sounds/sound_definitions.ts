@@ -1,5 +1,4 @@
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
 
 const baseSchema: MinecraftJsonSchema = {
     description: "Ce fichier sert au Behavior Pack de déclarer les sons pour les utiliser dans le Script.",
@@ -21,7 +20,7 @@ const baseSchema: MinecraftJsonSchema = {
                     sound_event_name: {
                         description: "Le nom de l'événement sonore définit dans `RP/sounds/sound_definitions.json`.",
                         type: "string",
-                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                        "x-dynamic-source": "sound_references"
                     },
                     duration_info: {
                         description: "Contient les informations sur la durée du son.",

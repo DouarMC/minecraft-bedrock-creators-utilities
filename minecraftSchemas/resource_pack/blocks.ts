@@ -1,4 +1,4 @@
-import { dynamicExamplesSourceKeys } from "../shared/schemaEnums";
+import { DynamicSource } from "../shared/DynamicSource";
 import { MinecraftJsonSchema } from "../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../common/types/VersionedSchema";
 
@@ -16,7 +16,7 @@ const baseSchema: MinecraftJsonSchema = {
         }
     },
     propertyNames: {
-        "x-dynamic-examples-source": [dynamicExamplesSourceKeys.block_ids, dynamicExamplesSourceKeys.vanilla_block_ids_without_namespace]
+        "x-dynamic-source": ["block_ids", DynamicSource.vanilla("block_ids", { stripNamespace: true })]
     },
     additionalProperties: {
         type: "object",
@@ -26,7 +26,7 @@ const baseSchema: MinecraftJsonSchema = {
                 oneOf: [
                     {
                         type: "string",
-                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_texture_references
+                        "x-dynamic-source": "block_texture_references"
                     },
                     {
                         type: "object",
@@ -36,7 +36,7 @@ const baseSchema: MinecraftJsonSchema = {
                         additionalProperties: {
                             description: "La référence de texture à appliquer sur la face du Bloc.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_texture_references
+                            "x-dynamic-source": "block_texture_references"
                         }
                     }
                 ]
@@ -44,7 +44,7 @@ const baseSchema: MinecraftJsonSchema = {
             sound: {
                 description: "La référence de son de bloc à utiliser. Cette référence doit être définie dans le fichier `sounds.json`.",
                 type: "string",
-                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_sound_references
+                "x-dynamic-source": "block_sound_references"
             },
             ambient_occlusion_exponent: {
                 description: "Définit l'occlusion ambiante du Bloc.",
@@ -55,7 +55,7 @@ const baseSchema: MinecraftJsonSchema = {
                 oneOf: [
                     {
                         type: "string",
-                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_texture_references
+                        "x-dynamic-source": "block_texture_references"
                     },
                     {
                         type: "object",
@@ -65,7 +65,7 @@ const baseSchema: MinecraftJsonSchema = {
                         additionalProperties: {
                             description: "La référence de texture à appliquer sur la face du Bloc.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_texture_references
+                            "x-dynamic-source": "block_texture_references"
                         }
                     }
                 ]

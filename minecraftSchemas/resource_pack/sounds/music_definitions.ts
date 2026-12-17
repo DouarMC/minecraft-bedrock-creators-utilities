@@ -1,4 +1,4 @@
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
+import { DynamicSource } from "../../shared/DynamicSource";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../../common/types/VersionedSchema";
 
@@ -6,7 +6,7 @@ const baseSchema: MinecraftJsonSchema = {
     description: "Ce fichier sert à créer des références de Musiques à utiliser dans divers contextes.",
     type: "object",
     propertyNames: {
-        "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_music_references
+        "x-dynamic-source": DynamicSource.game("music_references")
     },
     additionalProperties: {
         type: "object",
@@ -15,7 +15,7 @@ const baseSchema: MinecraftJsonSchema = {
             event_name: {
                 description: "La référence de son à utiliser pour cette musique. Les références de son sont définies dans le fichier `sound_definitions.json`.",
                 type: "string",
-                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                "x-dynamic-source": "sound_references"
             },
             min_delay: {
                 description: "Le temps minimum en tick avant que la musique se joue/rejoue.",

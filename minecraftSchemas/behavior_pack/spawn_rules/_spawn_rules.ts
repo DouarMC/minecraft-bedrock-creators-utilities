@@ -1,5 +1,5 @@
 import { commonSchemas } from "../../shared/commonSchemas";
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
+import { DynamicSource } from "../../shared/DynamicSource";
 import { schemaPatterns } from "../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../../common/types/VersionedSchema";
@@ -30,7 +30,7 @@ const baseSchema: MinecraftJsonSchema = {
                             description: "Le type d'Entité auquel cette SpawnRules lui sera attribuée. Ne doit pas forcément être un type d'entité.",
                             type: "string",
                             pattern: schemaPatterns.identifier_with_namespace,
-                            "x-dynamic-examples-source": [dynamicExamplesSourceKeys.data_driven_spawn_rules_ids, dynamicExamplesSourceKeys.entity_ids]
+                            "x-dynamic-source": [DynamicSource.game("spawn_rules_ids"), "entity_ids"]
                         },
                         population_control: {
                             description: "Contrôle les quantités d'apparitions et de disparitions d'Entités.",
@@ -99,7 +99,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         description: "L'identifiant de l'entité qui apparaitra.",
                                         default: "",
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                        "x-dynamic-source": "entity_ids"
                                     },
                                     spawn_chance: {
                                         description: "La chance d'apparition de l'entité.",
@@ -236,7 +236,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         entity_type: {
                                             description: "Le type d'entité à faire apparaitre.",
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                            "x-dynamic-source": "entity_ids"
                                         },
                                         guaranteed_count: {
                                             description: "Spécifie le nombre d'entités avec cette permutation qui doit apparaitre avant de choisir aléatoirement les autres permutations.",
@@ -276,7 +276,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     },
                                     commonSchemas.block_descriptor,
                                     {
@@ -285,7 +285,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor
                                             ]
@@ -302,7 +302,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         oneOf: [
                                             {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                "x-dynamic-source": "block_ids"
                                             },
                                             commonSchemas.block_descriptor,
                                             {
@@ -311,7 +311,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     oneOf: [
                                                         {
                                                             type: "string",
-                                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                            "x-dynamic-source": "block_ids"
                                                         },
                                                         commonSchemas.block_descriptor
                                                     ]
@@ -330,7 +330,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     },
                                     commonSchemas.block_descriptor,
                                     {
@@ -339,7 +339,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor
                                             ]

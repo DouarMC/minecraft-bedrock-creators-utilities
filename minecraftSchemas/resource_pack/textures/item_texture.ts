@@ -1,4 +1,4 @@
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
+import { DynamicSource } from "../../shared/DynamicSource";
 import { schemaPatterns } from "../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../../common/types/VersionedSchema";
@@ -32,7 +32,7 @@ const baseSchema: MinecraftJsonSchema = {
             description: "Contient les références de textures pour les items.",
             type: "object",
             propertyNames: {
-                "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_item_texture_references
+                "x-dynamic-source": DynamicSource.game("item_texture_references")
             },
             additionalProperties: {
                 type: "object",
@@ -43,13 +43,13 @@ const baseSchema: MinecraftJsonSchema = {
                         oneOf: [
                             {
                                 type: "string",
-                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.texture_file_paths
+                                "x-dynamic-source": "texture_paths"
                             },
                             {
                                 type: "array",
                                 items: {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.texture_file_paths
+                                    "x-dynamic-source": "texture_paths"
                                 }
                             }
                         ]

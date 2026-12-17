@@ -1,4 +1,4 @@
-import { dynamicExamplesSourceKeys } from "../shared/schemaEnums";
+import { DynamicSource } from "../shared/DynamicSource";
 import { MinecraftJsonSchema } from "../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../common/types/VersionedSchema";
 
@@ -10,7 +10,7 @@ const baseSchema: MinecraftJsonSchema = {
             description: "Contient les références de sons de contextes basiques pour les blocs.",
             type: "object",
             propertyNames: {
-                "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_base_block_sound_references
+                "x-dynamic-source": DynamicSource.game("base_block_sound_references")
             },
             additionalProperties: {
                 type: "object",
@@ -32,7 +32,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -40,7 +40,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -59,7 +59,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -67,7 +67,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -86,7 +86,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -94,7 +94,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -113,7 +113,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -121,7 +121,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -140,7 +140,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -148,7 +148,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -167,7 +167,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -175,7 +175,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -194,7 +194,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -202,7 +202,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -221,7 +221,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -229,7 +229,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -248,7 +248,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -256,7 +256,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -275,7 +275,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -283,7 +283,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -302,7 +302,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -310,7 +310,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -329,7 +329,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -337,7 +337,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -356,7 +356,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -364,7 +364,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -383,7 +383,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -391,7 +391,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -410,7 +410,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -418,7 +418,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -437,7 +437,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -445,7 +445,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -464,7 +464,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -472,7 +472,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -491,7 +491,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -499,7 +499,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -518,7 +518,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -526,7 +526,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -545,7 +545,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -553,7 +553,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -572,7 +572,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -580,7 +580,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -599,7 +599,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -607,7 +607,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -626,7 +626,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -634,7 +634,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -653,7 +653,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -661,7 +661,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -680,7 +680,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -688,7 +688,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -707,7 +707,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -715,7 +715,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -734,7 +734,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -742,7 +742,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -761,7 +761,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -769,7 +769,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -788,7 +788,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -796,7 +796,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -815,7 +815,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -823,7 +823,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -842,7 +842,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -850,7 +850,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -869,7 +869,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -877,7 +877,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -896,7 +896,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -904,7 +904,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -923,7 +923,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -931,7 +931,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -950,7 +950,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -958,7 +958,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -977,7 +977,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -985,7 +985,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -1004,7 +1004,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -1012,7 +1012,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -1031,7 +1031,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                        "x-dynamic-source": "sound_references"
                                     },
                                     {
                                         type: "object",
@@ -1039,7 +1039,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             sound: {
                                                 description: "La référence de son à jouer.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             pitch: {
                                                 description: "Le pitch du son.",
@@ -1094,7 +1094,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -1102,7 +1102,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -1132,7 +1132,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -1140,7 +1140,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -1170,7 +1170,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -1178,7 +1178,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -1208,7 +1208,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -1216,7 +1216,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -1246,7 +1246,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -1254,7 +1254,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -1284,7 +1284,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -1292,7 +1292,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -1322,7 +1322,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -1330,7 +1330,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -1360,7 +1360,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -1368,7 +1368,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -1398,7 +1398,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -1406,7 +1406,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -1436,7 +1436,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -1444,7 +1444,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -1474,7 +1474,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -1482,7 +1482,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -1512,7 +1512,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -1520,7 +1520,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -1550,7 +1550,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -1558,7 +1558,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -1588,7 +1588,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -1596,7 +1596,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -1626,7 +1626,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -1634,7 +1634,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -1664,7 +1664,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -1672,7 +1672,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -1702,7 +1702,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -1710,7 +1710,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -1740,7 +1740,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -1748,7 +1748,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -1778,7 +1778,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -1786,7 +1786,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -1816,7 +1816,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -1824,7 +1824,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -1854,7 +1854,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -1862,7 +1862,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -1892,7 +1892,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -1900,7 +1900,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -1930,7 +1930,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -1938,7 +1938,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -1968,7 +1968,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -1976,7 +1976,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2006,7 +2006,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2014,7 +2014,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2044,7 +2044,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2052,7 +2052,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2082,7 +2082,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2090,7 +2090,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2120,7 +2120,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2128,7 +2128,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2158,7 +2158,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2166,7 +2166,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2196,7 +2196,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2204,7 +2204,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2234,7 +2234,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2242,7 +2242,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2272,7 +2272,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2280,7 +2280,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2310,7 +2310,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2318,7 +2318,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2348,7 +2348,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2356,7 +2356,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2386,7 +2386,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2394,7 +2394,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2424,7 +2424,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2432,7 +2432,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2462,7 +2462,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2470,7 +2470,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2500,7 +2500,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2508,7 +2508,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2538,7 +2538,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2546,7 +2546,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2576,7 +2576,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2584,7 +2584,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2614,7 +2614,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2622,7 +2622,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2652,7 +2652,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2660,7 +2660,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2690,7 +2690,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2698,7 +2698,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2728,7 +2728,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2736,7 +2736,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2766,7 +2766,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2774,7 +2774,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2804,7 +2804,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2812,7 +2812,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2842,7 +2842,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2850,7 +2850,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2880,7 +2880,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2888,7 +2888,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2918,7 +2918,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2926,7 +2926,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2956,7 +2956,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -2964,7 +2964,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -2994,7 +2994,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3002,7 +3002,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3032,7 +3032,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3040,7 +3040,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3070,7 +3070,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3078,7 +3078,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3108,7 +3108,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3116,7 +3116,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3146,7 +3146,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3154,7 +3154,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3184,7 +3184,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3192,7 +3192,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3222,7 +3222,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3230,7 +3230,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3260,7 +3260,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3268,7 +3268,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3298,7 +3298,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3306,7 +3306,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3336,7 +3336,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3344,7 +3344,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3374,7 +3374,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3382,7 +3382,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3412,7 +3412,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3420,7 +3420,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3450,7 +3450,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3458,7 +3458,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3488,7 +3488,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3496,7 +3496,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3526,7 +3526,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3534,7 +3534,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3564,7 +3564,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3572,7 +3572,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3602,7 +3602,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3610,7 +3610,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3640,7 +3640,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3648,7 +3648,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3678,7 +3678,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3686,7 +3686,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3716,7 +3716,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3724,7 +3724,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3754,7 +3754,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3762,7 +3762,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3792,7 +3792,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3800,7 +3800,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3830,7 +3830,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3838,7 +3838,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3868,7 +3868,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3876,7 +3876,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3906,7 +3906,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3914,7 +3914,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3944,7 +3944,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3952,7 +3952,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -3982,7 +3982,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -3990,7 +3990,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4020,7 +4020,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4028,7 +4028,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4058,7 +4058,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4066,7 +4066,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4096,7 +4096,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4104,7 +4104,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4134,7 +4134,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4142,7 +4142,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4172,7 +4172,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4180,7 +4180,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4210,7 +4210,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4218,7 +4218,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4248,7 +4248,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4256,7 +4256,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4286,7 +4286,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4294,7 +4294,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4324,7 +4324,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4332,7 +4332,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4362,7 +4362,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4370,7 +4370,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4400,7 +4400,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4408,7 +4408,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4438,7 +4438,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4446,7 +4446,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4476,7 +4476,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4484,7 +4484,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4514,7 +4514,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4522,7 +4522,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4552,7 +4552,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4560,7 +4560,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4590,7 +4590,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4598,7 +4598,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4628,7 +4628,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4636,7 +4636,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4666,7 +4666,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4674,7 +4674,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4704,7 +4704,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4712,7 +4712,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4742,7 +4742,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4750,7 +4750,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4780,7 +4780,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4788,7 +4788,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4818,7 +4818,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4826,7 +4826,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4856,7 +4856,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4864,7 +4864,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4894,7 +4894,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4902,7 +4902,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4932,7 +4932,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4940,7 +4940,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -4970,7 +4970,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -4978,7 +4978,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5008,7 +5008,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5016,7 +5016,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5046,7 +5046,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5054,7 +5054,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5084,7 +5084,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5092,7 +5092,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5122,7 +5122,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5130,7 +5130,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5160,7 +5160,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5168,7 +5168,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5198,7 +5198,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5206,7 +5206,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5236,7 +5236,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5244,7 +5244,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5274,7 +5274,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5282,7 +5282,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5312,7 +5312,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5320,7 +5320,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5350,7 +5350,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5358,7 +5358,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5388,7 +5388,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5396,7 +5396,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5426,7 +5426,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5434,7 +5434,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5464,7 +5464,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5472,7 +5472,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5502,7 +5502,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5510,7 +5510,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5540,7 +5540,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5548,7 +5548,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5578,7 +5578,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5586,7 +5586,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5616,7 +5616,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5624,7 +5624,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5654,7 +5654,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5662,7 +5662,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5692,7 +5692,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5700,7 +5700,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5730,7 +5730,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5738,7 +5738,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5768,7 +5768,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5776,7 +5776,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5806,7 +5806,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5814,7 +5814,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5844,7 +5844,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5852,7 +5852,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5882,7 +5882,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5890,7 +5890,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5920,7 +5920,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5928,7 +5928,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5958,7 +5958,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -5966,7 +5966,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -5996,7 +5996,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6004,7 +6004,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6034,7 +6034,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6042,7 +6042,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6072,7 +6072,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6080,7 +6080,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6110,7 +6110,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6118,7 +6118,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6148,7 +6148,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6156,7 +6156,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6186,7 +6186,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6194,7 +6194,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6224,7 +6224,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6232,7 +6232,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6262,7 +6262,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6270,7 +6270,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6300,7 +6300,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6308,7 +6308,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6338,7 +6338,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6346,7 +6346,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6376,7 +6376,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6384,7 +6384,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6414,7 +6414,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6422,7 +6422,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6452,7 +6452,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6460,7 +6460,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6490,7 +6490,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6498,7 +6498,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6528,7 +6528,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6536,7 +6536,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6566,7 +6566,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6574,7 +6574,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6604,7 +6604,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6612,7 +6612,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6642,7 +6642,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6650,7 +6650,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6680,7 +6680,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6688,7 +6688,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6718,7 +6718,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6726,7 +6726,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6756,7 +6756,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6764,7 +6764,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6794,7 +6794,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6802,7 +6802,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6832,7 +6832,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6840,7 +6840,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6870,7 +6870,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6878,7 +6878,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6908,7 +6908,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6916,7 +6916,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6946,7 +6946,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6954,7 +6954,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -6984,7 +6984,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object",
@@ -6992,7 +6992,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 sound: {
                                                     description: "La référence de son à jouer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                    "x-dynamic-source": "sound_references"
                                                 },
                                                 pitch: {
                                                     description: "Le pitch du son.",
@@ -7026,7 +7026,7 @@ const baseSchema: MinecraftJsonSchema = {
                     description: "Contient les références de sons d'entités pour chaque type d'entité.",
                     type: "object",
                     propertyNames: {
-                        "x-dynamic-examples-source": [dynamicExamplesSourceKeys.entity_ids, dynamicExamplesSourceKeys.vanilla_entity_ids_without_namespace]
+                        "x-dynamic-source": ["entity_ids", DynamicSource.vanilla("entity_ids", { stripNamespace: true })]
                     },
                     additionalProperties: {
                         type: "object",
@@ -7084,7 +7084,7 @@ const baseSchema: MinecraftJsonSchema = {
                 events: {
                     type: "object",
                     propertyNames: {
-                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_individual_event_sound_references
+                        "x-dynamic-source": DynamicSource.game("individual_event_sound_references")
                     },
                     additionalProperties: {
                         type: "object",
@@ -7112,7 +7112,7 @@ const baseSchema: MinecraftJsonSchema = {
                             sound: {
                                 description: "La référence de son à jouer.",
                                 type: "string",
-                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                "x-dynamic-source": "sound_references"
                             }
                         }
                     }
@@ -7125,7 +7125,7 @@ const baseSchema: MinecraftJsonSchema = {
                 sounds: {
                     type: "object",
                     propertyNames: {
-                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_individual_named_sound_references
+                        "x-dynamic-source": DynamicSource.game("individual_named_sound_references")
                     },
                     additionalProperties: {
                         type: "object",
@@ -7153,7 +7153,7 @@ const baseSchema: MinecraftJsonSchema = {
                             sound: {
                                 description: "La référence de son à jouer.",
                                 type: "string",
-                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                "x-dynamic-source": "sound_references"
                             }
                         }
                     }
@@ -7168,7 +7168,7 @@ const baseSchema: MinecraftJsonSchema = {
                     description: "Les sons de contextes interactifs pour les blocs.",
                     type: "object",
                     propertyNames: {
-                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_interactive_block_sound_references
+                        "x-dynamic-source": DynamicSource.game("interactive_block_sound_references")
                     },
                     additionalProperties: {
                         type: "object",
@@ -7190,7 +7190,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         oneOf: [
                                             {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             {
                                                 type: "object",
@@ -7198,7 +7198,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     sound: {
                                                         description: "La référence de son à jouer.",
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                        "x-dynamic-source": "sound_references"
                                                     },
                                                     pitch: {
                                                         description: "Le pitch du son.",
@@ -7217,7 +7217,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         oneOf: [
                                             {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             {
                                                 type: "object",
@@ -7225,7 +7225,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     sound: {
                                                         description: "La référence de son à jouer.",
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                        "x-dynamic-source": "sound_references"
                                                     },
                                                     pitch: {
                                                         description: "Le pitch du son.",
@@ -7244,7 +7244,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         oneOf: [
                                             {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             {
                                                 type: "object",
@@ -7252,7 +7252,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     sound: {
                                                         description: "La référence de son à jouer.",
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                        "x-dynamic-source": "sound_references"
                                                     },
                                                     pitch: {
                                                         description: "Le pitch du son.",
@@ -7271,7 +7271,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         oneOf: [
                                             {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             {
                                                 type: "object",
@@ -7279,7 +7279,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     sound: {
                                                         description: "La référence de son à jouer.",
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                        "x-dynamic-source": "sound_references"
                                                     },
                                                     pitch: {
                                                         description: "Le pitch du son.",
@@ -7298,7 +7298,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         oneOf: [
                                             {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                "x-dynamic-source": "sound_references"
                                             },
                                             {
                                                 type: "object",
@@ -7306,7 +7306,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     sound: {
                                                         description: "La référence de son à jouer.",
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                                        "x-dynamic-source": "sound_references"
                                                     },
                                                     pitch: {
                                                         description: "Le pitch du son.",
@@ -7358,7 +7358,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.sound_references
+                                            "x-dynamic-source": "sound_references"
                                         },
                                         {
                                             type: "object"
@@ -7370,7 +7370,7 @@ const baseSchema: MinecraftJsonSchema = {
                         entities: {
                             type: "object",
                             propertyNames: {
-                                "x-dynamic-examples-source": [dynamicExamplesSourceKeys.entity_ids, dynamicExamplesSourceKeys.vanilla_entity_ids_without_namespace]
+                                "x-dynamic-source": ["entity_ids", DynamicSource.vanilla("entity_ids", { stripNamespace: true })]
                             },
                             additionalProperties: {
                                 type: "object"

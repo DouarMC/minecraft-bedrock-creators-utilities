@@ -1,5 +1,5 @@
 import { schemaPatterns } from "../../../shared/schemaPatterns";
-import { dynamicExamplesSourceKeys } from "../../../shared/schemaEnums";
+import { DynamicSource } from "../../../shared/DynamicSource";
 import { MinecraftJsonSchema } from "../../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../../../common/types/VersionedSchema";
 
@@ -24,13 +24,13 @@ const baseSchema: MinecraftJsonSchema = {
                     description: "L'identifiant du preset de caméra.",
                     type: "string",
                     pattern: schemaPatterns.identifier_with_namespace,
-                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_camera_preset_ids
+                    "x-dynamic-source": DynamicSource.game("camera_preset_ids")
                 },
                 inherit_from: {
                     description: "L'identifiant du preset de caméra dont celui-ci hérite de ses propriétés.",
                     type: "string",
                     pattern: schemaPatterns.identifier_with_namespace,
-                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.inheritable_camera_preset_ids
+                    "x-dynamic-source": "camera_preset_ids"
                 },
                 pos_x: {
                     description: "La position X par défaut de la caméra. Utile pour les caméras de type: `free`",
@@ -174,7 +174,7 @@ const baseSchema: MinecraftJsonSchema = {
                         preset: {
                             description: "L'identifiant du preset d'aim-assist à utiliser.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.aim_assist_preset_ids
+                            "x-dynamic-source": "aim_assist_preset_ids"
                         },
                         distance: {
                             description: "Distance maximale à laquelle l'assistance à la visée est active.",

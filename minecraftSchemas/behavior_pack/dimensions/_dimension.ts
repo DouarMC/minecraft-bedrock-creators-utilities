@@ -1,4 +1,3 @@
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
 import { schemaPatterns } from "../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../../common/types/VersionedSchema";
@@ -29,7 +28,7 @@ const baseSchema: MinecraftJsonSchema = {
                             description: "L'identifiant de la Dimension.",
                             type: "string",
                             pattern: schemaPatterns.identifier_with_namespace,
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_dimension_ids
+                            "x-dynamic-source": "dimension_ids"
                         }
                     }
                 },
@@ -98,7 +97,7 @@ export const versionedSchema: VersionedSchema = {
                                 default: "minecraft:ocean",
                                 type: "string",
                                 pattern: schemaPatterns.identifier_with_namespace,
-                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.biome_ids
+                                "x-dynamic-source": "biome_ids"
                             }
                         }
                     }

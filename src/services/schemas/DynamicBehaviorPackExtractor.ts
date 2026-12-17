@@ -1,4 +1,3 @@
-import { MinecraftGame } from "../../core/minecraft/models/games/MinecraftGame";
 import { VersionResolver } from "../../core/minecraft/versioning/VersionResolver";
 import { DynamicFileSource, DynamicSourceReader } from "./DynamicSourceReader";
 
@@ -96,8 +95,8 @@ export class DynamicBehaviorPackExtractor {
         );
     }
 
-    public async getBlockIds(sources: DynamicFileSource[]): Promise<string[]> {
-        const vanilla = (await this.reader.getVanillaIdentifiers()).VANILLA_BLOCK_IDS;
+    public async getBlockIds(sources: DynamicFileSource[], includeVanillaBuiltins = true): Promise<string[]> {
+        const vanilla = includeVanillaBuiltins ? (await this.reader.getVanillaIdentifiers()).VANILLA_BLOCK_IDS : [];
         const custom = await this.reader.extractDescriptionIdentifier("behavior_pack/blocks/<all>.json", sources, "minecraft:block", "block");
         return [...vanilla, ...custom];
     }
@@ -111,8 +110,8 @@ export class DynamicBehaviorPackExtractor {
         );
     }
 
-    public async getCooldownCategoryIds(sources: DynamicFileSource[]): Promise<string[]> {
-        const vanilla = (await this.reader.getVanillaIdentifiers()).VANILLA_COOLDOWN_CATEGORY_IDS;
+    public async getCooldownCategoryIds(sources: DynamicFileSource[], includeVanillaBuiltins = true): Promise<string[]> {
+        const vanilla = includeVanillaBuiltins ? (await this.reader.getVanillaIdentifiers()).VANILLA_COOLDOWN_CATEGORY_IDS : [];
         const custom = await this.reader.extractFromJsonFiles(
             "behavior_pack/items/<all>.json",
             sources,
@@ -135,8 +134,8 @@ export class DynamicBehaviorPackExtractor {
         });
     }
 
-    public async getCullingLayerIds(sources: DynamicFileSource[]): Promise<string[]> {
-        const vanilla = (await this.reader.getVanillaIdentifiers()).VANILLA_CULLING_LAYER_IDS;
+    public async getCullingLayerIds(sources: DynamicFileSource[], includeVanillaBuiltins = true): Promise<string[]> {
+        const vanilla = includeVanillaBuiltins ? (await this.reader.getVanillaIdentifiers()).VANILLA_CULLING_LAYER_IDS : [];
         const custom = await this.reader.extractFromJsonFiles(
             "behavior_pack/blocks/<all>.json",
             sources,
@@ -171,8 +170,8 @@ export class DynamicBehaviorPackExtractor {
         );
     }
 
-    public async getEntityIds(sources: DynamicFileSource[]): Promise<string[]> {
-        const vanilla = (await this.reader.getVanillaIdentifiers()).VANILLA_ENTITY_IDS;
+    public async getEntityIds(sources: DynamicFileSource[], includeVanillaBuiltins = true): Promise<string[]> {
+        const vanilla = includeVanillaBuiltins ? (await this.reader.getVanillaIdentifiers()).VANILLA_ENTITY_IDS : [];
         const custom = await this.reader.extractDescriptionIdentifier("behavior_pack/entities/<all>.json", sources, "minecraft:entity", "entity");
         return [...vanilla, ...custom];
     }
@@ -194,8 +193,8 @@ export class DynamicBehaviorPackExtractor {
         return this.reader.extractDescriptionIdentifier("behavior_pack/feature_rules/<all>.json", sources, "minecraft:feature_rules", "feature rules");
     }
 
-    public async getItemIds(sources: DynamicFileSource[]): Promise<string[]> {
-        const vanilla = (await this.reader.getVanillaIdentifiers()).VANILLA_ITEM_IDS;
+    public async getItemIds(sources: DynamicFileSource[], includeVanillaBuiltins = true): Promise<string[]> {
+        const vanilla = includeVanillaBuiltins ? (await this.reader.getVanillaIdentifiers()).VANILLA_ITEM_IDS : [];
         const custom = await this.getDataDrivenItemIds(sources);
         return [...vanilla, ...custom];
     }
@@ -339,26 +338,6 @@ export class DynamicBehaviorPackExtractor {
         return this.reader.extractRelativePaths("behavior_pack/trading/<all>.json", sources, /[\/\\](trading[\/\\].+\.json)$/i);
     }
 
-    public async getVanillaBiomeIdsWithoutNamespace(sources: DynamicFileSource[]): Promise<string[]> {
-        const ids = await this.getBiomeIds(sources.filter(source => source instanceof MinecraftGame));
-        return this.stripMinecraftNamespace(ids);
-    }
-
-    public async getVanillaBlockIdsWithoutNamespace(sources: DynamicFileSource[]): Promise<string[]> {
-        const ids = await this.getBlockIds(sources.filter(source => source instanceof MinecraftGame));
-        return this.stripMinecraftNamespace(ids);
-    }
-
-    public async getVanillaEntityIdsWithoutNamespace(sources: DynamicFileSource[]): Promise<string[]> {
-        const ids = await this.getEntityIds(sources.filter(source => source instanceof MinecraftGame));
-        return this.stripMinecraftNamespace(ids);
-    }
-
-    public async getVanillaItemGroupIdsWithoutNamespace(sources: DynamicFileSource[]): Promise<string[]> {
-        const ids = await this.getItemGroupIds(sources.filter(source => source instanceof MinecraftGame));
-        return this.stripMinecraftNamespace(ids);
-    }
-
     public async getBlockTags(): Promise<string[]> {
         return [...(await this.reader.getVanillaIdentifiers()).VANILLA_BLOCK_TAGS];
     }
@@ -367,8 +346,8 @@ export class DynamicBehaviorPackExtractor {
         return ["minecraft:skull", "minecraft:bed", "minecraft:decorated_pot"];
     }
 
-    public async getVoxelShapeIds(sources: DynamicFileSource[]): Promise<string[]> {
-        const vanilla = (await this.reader.getVanillaIdentifiers()).VANILLA_VOXEL_SHAPE_IDS;
+    public async getVoxelShapeIds(sources: DynamicFileSource[], includeVanillaBuiltins = true): Promise<string[]> {
+        const vanilla = includeVanillaBuiltins ? (await this.reader.getVanillaIdentifiers()).VANILLA_VOXEL_SHAPE_IDS : [];
         const custom = await this.reader.extractDescriptionIdentifier(
             "behavior_pack/shapes/<all>.json",
             sources,
@@ -376,11 +355,5 @@ export class DynamicBehaviorPackExtractor {
             "voxel shape"
         );
         return [...vanilla, ...custom];
-    }
-
-    private stripMinecraftNamespace(ids: string[]): string[] {
-        return ids
-            .filter(id => id.startsWith("minecraft:"))
-            .map(id => id.slice("minecraft:".length));
     }
 }

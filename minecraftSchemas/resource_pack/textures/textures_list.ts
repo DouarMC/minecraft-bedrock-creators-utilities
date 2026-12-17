@@ -1,4 +1,4 @@
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
+import { DynamicSource } from "../../shared/DynamicSource";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../../common/types/VersionedSchema";
 
@@ -8,7 +8,7 @@ const baseSchema: MinecraftJsonSchema = {
     items: {
         type: "string",
         pattern: "^textures\\/.*",
-        "x-dynamic-examples-source": dynamicExamplesSourceKeys.project_texture_file_paths
+        "x-dynamic-source": DynamicSource.project("texture_paths")
     }
 };
 

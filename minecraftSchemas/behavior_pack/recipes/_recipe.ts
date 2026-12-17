@@ -1,6 +1,6 @@
 import { schemaPatterns } from "../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
+import { DynamicSource } from "../../shared/DynamicSource";
 import { VersionedSchema, SchemaChange } from "../../../common/types/VersionedSchema";
 
 const baseSchema: MinecraftJsonSchema = {
@@ -31,7 +31,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la recette.",
                                     type: "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_recipe_ids
+                                    "x-dynamic-source": DynamicSource.game("recipe_ids")
                                 }
                             }
                         },
@@ -46,14 +46,14 @@ const baseSchema: MinecraftJsonSchema = {
                         input: {
                             description: "L'item servant d'ingrédient pour cette recette.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                            "x-dynamic-source": "item_ids"
                         },
                         output: {
                             description: "L'item produit par cette recette.",
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                    "x-dynamic-source": "item_ids"
                                 },
                                 {
                                     type: "object",
@@ -62,7 +62,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         item: {
                                             description: "L'identifiant de l'item.",
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                            "x-dynamic-source": "item_ids"
                                         },
                                         data: {
                                             description: "La donnée de l'item.",
@@ -106,7 +106,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la recette.",
                                     type: "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_recipe_ids
+                                    "x-dynamic-source": DynamicSource.game("recipe_ids")
                                 }
                             }
                         },
@@ -121,7 +121,7 @@ const baseSchema: MinecraftJsonSchema = {
                         reagent: {
                             description: "L'item servant d'ingrédient pour cette recette.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                            "x-dynamic-source": "item_ids"
                         },
                         input: {
                             description: "L'item à mettre dans le brewing stand.",
@@ -133,7 +133,7 @@ const baseSchema: MinecraftJsonSchema = {
                         output: {
                             description: "L'item produit par cette recette.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                            "x-dynamic-source": "item_ids"
                         }
                     }
                 }
@@ -165,7 +165,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la recette.",
                                     type: "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_recipe_ids
+                                    "x-dynamic-source": DynamicSource.game("recipe_ids")
                                 }
                             }
                         },
@@ -180,17 +180,17 @@ const baseSchema: MinecraftJsonSchema = {
                         reagent: {
                             description: "L'item servant d'ingrédient pour cette recette.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                            "x-dynamic-source": "item_ids"
                         },
                         input: {
                             description: "L'item servant d'ingrédient pour cette recette.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                            "x-dynamic-source": "item_ids"
                         },
                         output: {
                             description: "L'item produit par cette recette.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                            "x-dynamic-source": "item_ids"
                         }
                     }
                 }
@@ -222,7 +222,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la recette.",
                                     type: "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_recipe_ids
+                                    "x-dynamic-source": DynamicSource.game("recipe_ids")
                                 }
                             }
                         },
@@ -231,7 +231,7 @@ const baseSchema: MinecraftJsonSchema = {
                             type: "array",
                             items: {
                                 type: "string",
-                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.crafting_recipe_tags
+                                "x-dynamic-source": "crafting_recipe_tags"
                             }
                         },
                         group: {
@@ -265,7 +265,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                        "x-dynamic-source": "item_ids"
                                     },
                                     {
                                         type: "object",
@@ -273,7 +273,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             item: {
                                                 description: "L'item associé à cette clé.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                "x-dynamic-source": "item_ids"
                                             },
                                             data: {
                                                 description: "La data de l'item.",
@@ -293,7 +293,7 @@ const baseSchema: MinecraftJsonSchema = {
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                    "x-dynamic-source": "item_ids"
                                 },
                                 {
                                     type: "object",
@@ -302,7 +302,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         item: {
                                             description: "L'identifiant de l'item.",
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                            "x-dynamic-source": "item_ids"
                                         },
                                         data: {
                                             description: "La donnée de l'item.",
@@ -320,7 +320,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         oneOf: [
                                             {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                "x-dynamic-source": "item_ids"
                                             },
                                             {
                                                 type: "object",
@@ -329,7 +329,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     item: {
                                                         description: "L'identifiant de l'item.",
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                        "x-dynamic-source": "item_ids"
                                                     },
                                                     data: {
                                                         description: "La donnée de l'item.",
@@ -376,7 +376,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la recette.",
                                     type: "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_recipe_ids
+                                    "x-dynamic-source": DynamicSource.game("recipe_ids")
                                 }
                             }
                         },
@@ -385,7 +385,7 @@ const baseSchema: MinecraftJsonSchema = {
                             type: "array",
                             items: {
                                 type: "string",
-                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.crafting_recipe_tags
+                                "x-dynamic-source": "crafting_recipe_tags"
                             }
                         },
                         group: {
@@ -403,7 +403,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": [dynamicExamplesSourceKeys.item_ids, dynamicExamplesSourceKeys.block_ids]
+                                        "x-dynamic-source": ["item_ids", "block_ids"]
                                     },
                                     {
                                         type: "object",
@@ -411,7 +411,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             item: {
                                                 description: "L'identifiant de l'item.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": [dynamicExamplesSourceKeys.item_ids, dynamicExamplesSourceKeys.block_ids]
+                                                "x-dynamic-source": ["item_ids", "block_ids"]
                                             },
                                             tag: {
                                                 description: "L'identifiant du tag des items qui peuvent être utilisés dans ce contexte.",
@@ -435,7 +435,7 @@ const baseSchema: MinecraftJsonSchema = {
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                    "x-dynamic-source": "item_ids"
                                 },
                                 {
                                     type: "object",
@@ -444,7 +444,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         item: {
                                             description: "L'identifiant de l'item.",
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                            "x-dynamic-source": "item_ids"
                                         },
                                         data: {
                                             description: "La donnée de l'item.",
@@ -462,7 +462,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         oneOf: [
                                             {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                "x-dynamic-source": "item_ids"
                                             },
                                             {
                                                 type: "object",
@@ -471,7 +471,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     item: {
                                                         description: "L'identifiant de l'item.",
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                        "x-dynamic-source": "item_ids"
                                                     },
                                                     data: {
                                                         description: "La donnée de l'item.",
@@ -518,7 +518,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la recette.",
                                     type: "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_recipe_ids
+                                    "x-dynamic-source": DynamicSource.game("recipe_ids")
                                 }
                             }
                         },
@@ -541,14 +541,14 @@ const baseSchema: MinecraftJsonSchema = {
                         addition: {
                             description: "Le matériau requis pour la transformation. Les items qui possèdent ce tag peuvent être utilisés pour cette recette. L'item doit avoir le tag `minecraft:transform_materials`.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                            "x-dynamic-source": "item_ids"
                         },
                         result: {
                             description: "L'item produit par cette recette.",
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                    "x-dynamic-source": "item_ids"
                                 },
                                 {
                                     type: "object",
@@ -596,7 +596,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la recette.",
                                     type: "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_recipe_ids
+                                    "x-dynamic-source": DynamicSource.game("recipe_ids")
                                 }
                             }
                         },
@@ -615,7 +615,7 @@ const baseSchema: MinecraftJsonSchema = {
                         base: {
                             description: "L'item à personnaliser. Ces propriétés seront gardés. L'item doit être une armure. L'item doit avoir le tag 'minecraft:trimmable_armors'.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                            "x-dynamic-source": "item_ids"
                         },
                         addition: {
                             description: "Le matériau requis pour la personnalisation. L'item doit avoir le tag 'minecraft:trim_materials'.",
@@ -649,7 +649,7 @@ const versionedChanges: SchemaChange[] = [
                                 item: {
                                     description: "L'item à posséder pour débloquer cette recette.",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                    "x-dynamic-source": "item_ids"
                                 },
                                 data: {
                                     description: "La data de l'item.",
@@ -670,7 +670,7 @@ const versionedChanges: SchemaChange[] = [
                                     item: {
                                         description: "L'item à posséder pour débloquer cette recette.",
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                        "x-dynamic-source": "item_ids"
                                     },
                                     data: {
                                         description: "La data de l'item.",
@@ -704,7 +704,7 @@ const versionedChanges: SchemaChange[] = [
                                 item: {
                                     description: "L'item à posséder pour débloquer cette recette.",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                    "x-dynamic-source": "item_ids"
                                 },
                                 data: {
                                     description: "La data de l'item.",
@@ -725,7 +725,7 @@ const versionedChanges: SchemaChange[] = [
                                     item: {
                                         description: "L'item à posséder pour débloquer cette recette.",
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                        "x-dynamic-source": "item_ids"
                                     },
                                     data: {
                                         description: "La data de l'item.",

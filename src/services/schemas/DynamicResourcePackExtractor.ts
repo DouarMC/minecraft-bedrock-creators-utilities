@@ -1,4 +1,3 @@
-import { MinecraftGame } from "../../core/minecraft/models/games/MinecraftGame";
 import { VersionResolver } from "../../core/minecraft/versioning/VersionResolver";
 import { DynamicFileSource, DynamicSourceReader } from "./DynamicSourceReader";
 
@@ -139,8 +138,8 @@ export class DynamicResourcePackExtractor {
         );
     }
 
-    public async getModelIds(sources: DynamicFileSource[]): Promise<string[]> {
-        const vanilla = (await this.reader.getVanillaIdentifiers()).VANILLA_MODEL_IDS;
+    public async getModelIds(sources: DynamicFileSource[], includeVanillaBuiltins = true): Promise<string[]> {
+        const vanilla = includeVanillaBuiltins ? (await this.reader.getVanillaIdentifiers()).VANILLA_MODEL_IDS : [];
         const custom = await this.reader.extractFromJsonFiles("resource_pack/models/<all>.json", sources, "model", (json) => {
             const formatVersion = json?.format_version;
             if (typeof formatVersion !== "string") {
@@ -191,15 +190,7 @@ export class DynamicResourcePackExtractor {
         );
     }
 
-    public getProjectTextureFilePaths(sources: DynamicFileSource[]): Promise<string[]> {
-        return this.reader.extractRelativePaths(
-            "resource_pack/textures/*.{tga,png,jpg,jpeg}",
-            sources,
-            DynamicResourcePackExtractor.TEXTURE_PATH_REGEX
-        );
-    }
-
-    public getProjectUiFilePaths(sources: DynamicFileSource[]): Promise<string[]> {
+    public getUiFilePaths(sources: DynamicFileSource[]): Promise<string[]> {
         return this.reader.extractRelativePaths("resource_pack/ui/<all>.json", sources, /[\/\\](ui[\/\\].+\.json)$/i);
     }
 
@@ -255,11 +246,11 @@ export class DynamicResourcePackExtractor {
         );
     }
 
-    public getVanillaUiGlobalVariables(sources: DynamicFileSource[]): Promise<string[]> {
+    public getUiGlobalVariables(sources: DynamicFileSource[]): Promise<string[]> {
         return this.reader.extractObjectKeys(
             "resource_pack/ui/_global_variables.json",
-            sources.filter(source => source instanceof MinecraftGame),
-            "vanilla UI global variables",
+            sources,
+            "UI global variables",
             json => json,
             key => key.startsWith("$")
         );

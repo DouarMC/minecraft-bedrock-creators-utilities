@@ -1,5 +1,6 @@
 import { commonSchemas, getCommonDefinitions } from "../../shared/commonSchemas";
-import { dynamicExamplesSourceKeys, schemaEnums } from "../../shared/schemaEnums";
+import { schemaEnums } from "../../shared/schemaEnums";
+import { DynamicSource } from "../../shared/DynamicSource";
 import { schemaPatterns } from "../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema, SchemaChange } from "../../../common/types/VersionedSchema";
@@ -31,13 +32,13 @@ const baseSchema: MinecraftJsonSchema = {
                             description: "L'identifiant de l'Entité.",
                             type: "string",
                             pattern: schemaPatterns.identifier_with_namespace,
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_entity_ids
+                            "x-dynamic-source": DynamicSource.game("entity_ids")
                         },
                         runtime_identifier: {
                             description: "Certains comportements d'entités ne sont pas `data_drvien`, ce qui signifie qu'on ne peut pas les imiter ou les refaire. Dans ce cas, on se base sur un type d'entité pour que notre Entité hérite de ses comportements qui ne sont pas `data-driven`.",
                             type: "string",
                             pattern: schemaPatterns.identifier_with_namespace,
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_entity_ids
+                            "x-dynamic-source": DynamicSource.game("entity_ids")
                         },
                         spawn_category: {
                             description: "**NON-UTILISÉ** - Définit le type de catégorie d'apparition de cette Entité. Cette entité apparaîtra avec les autres types de catégorie d'apparition.",
@@ -177,7 +178,7 @@ const baseSchema: MinecraftJsonSchema = {
                             additionalProperties: {
                                 type: "string",
                                 pattern: [schemaPatterns.animation_identifier, schemaPatterns.animation_controller_identifier],
-                                "x-dynamic-examples-source": [dynamicExamplesSourceKeys.behavior_animation_ids, dynamicExamplesSourceKeys.behavior_animation_controller_ids]
+                                "x-dynamic-source": ["behavior_animation_ids", "behavior_animation_controller_ids"]
                             }
                         },
                         scripts: {
@@ -303,7 +304,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         entity_type: {
                                             description: "Définit le type de l'entité qui chevauchera cette Entité.",
                                             type: "string",
-                                            "x-dynamic-examples-source": [dynamicExamplesSourceKeys.entity_ids, dynamicExamplesSourceKeys.vanilla_entity_ids_without_namespace]
+                                            "x-dynamic-source": ["entity_ids", DynamicSource.vanilla("entity_ids", { stripNamespace: true })]
                                         },
                                         spawn_event: {
                                             description: "Le spawn event qui sera déclenché sur l'Entité chevauchée quand son cavalier sera crée.",
@@ -325,7 +326,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     entity_type: {
                                                         description: "Définit le type de l'entité qui chevauchera cette Entité.",
                                                         type: "string",
-                                                        "x-dynamic-examples-source": [dynamicExamplesSourceKeys.entity_ids, dynamicExamplesSourceKeys.vanilla_entity_ids_without_namespace]
+                                                        "x-dynamic-source": ["entity_ids", DynamicSource.vanilla("entity_ids", { stripNamespace: true })]
                                                     },
                                                     spawn_event: {
                                                         description: "Le spawn event qui sera déclenché sur l'Entité chevauchée quand son cavalier sera crée.",
@@ -363,7 +364,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                        "x-dynamic-source": "item_ids"
                                     }
                                 },
                                 duration: {
@@ -378,7 +379,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         oneOf: [
                                             {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                "x-dynamic-source": "item_ids"
                                             },
                                             {
                                                 type: "object",
@@ -386,7 +387,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     item: {
                                                         description: "Nom de l'item.",
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                        "x-dynamic-source": "item_ids"
                                                     },
                                                     growth: {
                                                         description: "Proportion de la croissance gagnée en utilisant cet item.",
@@ -395,7 +396,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     result_item: {
                                                         description: "Définit en quel item cet `item` se transforme après avoir été utilisé pour nourrir l'Entité.",
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                        "x-dynamic-source": "item_ids"
                                                     }
                                                 }
                                             }
@@ -420,7 +421,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                        "x-dynamic-source": "item_ids"
                                     }
                                 },
                                 reset_growth_items: {
@@ -428,7 +429,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                        "x-dynamic-source": "item_ids"
                                     }
                                 },
                                 reset_growth: {
@@ -596,7 +597,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_family_ids
+                                        "x-dynamic-source": "entity_family_ids"
                                     }
                                 },
                                 calm_event: {
@@ -743,7 +744,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "Nom de l'effet appliqué à l'entité touchée.",
                                     default: "",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.effect_ids
+                                    "x-dynamic-source": "effect_ids"
                                 },
                                 effect_amplifier: {
                                     description: "Définit le niveau d'amplification de l'effet.",
@@ -840,7 +841,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "La Loot Table utilisée pour déterminer les items à lâcher lors du troc.",
                                     type: "string",
                                     pattern: schemaPatterns.loot_tables_file,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.loot_table_file_paths
+                                    "x-dynamic-source": "loot_table_paths"
                                 },
                                 cooldown_after_being_attacked: {
                                     description: "Durée en secondes pendant laquelle l'Entité ne fera pas de troc si elle a été attaquée.",
@@ -867,7 +868,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 type: "array",
                                                 items: {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 }
                                             },
                                             on_block_broken: {
@@ -918,7 +919,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             item: {
                                                 description: "L'item qui peut être utilisé pour booster l'Entité.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                "x-dynamic-source": "item_ids"
                                             },
                                             damage: {
                                                 description: "Le montant de dégâts infligés à l'item lorsqu'il est utilisé pour booster l'Entité.",
@@ -928,7 +929,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             replace_item: {
                                                 description: "L'item qui remplacera l'item utilisé pour booster l'Entité.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                "x-dynamic-source": "item_ids"
                                             }
                                         }
                                     }
@@ -975,7 +976,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     }
                                 },
                             }
@@ -989,7 +990,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     }
                                 },
                                 breathes_air: {
@@ -1032,7 +1033,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     }
                                 },
                                 suffocate_time: {
@@ -1068,7 +1069,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         oneOf: [
                                             {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                "x-dynamic-source": "item_ids"
                                             },
                                             {
                                                 type: "object",
@@ -1076,12 +1077,12 @@ const baseSchema: MinecraftJsonSchema = {
                                                     item: {
                                                         description: "L'item qui peut être utilisé pour amener l'Entité dans l'état d'amour.",
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                        "x-dynamic-source": "item_ids"
                                                     },
                                                     result_item: {
                                                         description: "Définit en quel item cet `item` se transforme après avoir été utilisé pour la reproduction de l'Entité.",
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                        "x-dynamic-source": "item_ids"
                                                     }
                                                 }
                                             }
@@ -1092,7 +1093,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "Définit les événements qui seront déclenché sur cette Entité en fonction du type du partenaire de reproduction.",
                                     type: "object",
                                     propertyNames: {
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                        "x-dynamic-source": "entity_ids"
                                     },
                                     additionalProperties: {
                                         ...commonSchemas.entity_event_trigger
@@ -1114,7 +1115,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 type: "array",
                                                 items: {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 }
                                             },
                                             count: {
@@ -1154,7 +1155,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 transform_to_item: {
                                     description: "L'item utilisé pour la reproduction se transformera en cet item une fois utilisé.",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                    "x-dynamic-source": "item_ids"
                                 }
                             }
                         },
@@ -1172,7 +1173,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                        "x-dynamic-source": "item_ids"
                                     }
                                 }
                             }
@@ -1218,7 +1219,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     }
                                 },
                                 simulate_waves: {
@@ -1821,7 +1822,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "Chemin relatif à la racine du pack de comportement pour les échanges de cette Entité.",
                                     type: "string",
                                     pattern: schemaPatterns.trading_file,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.trading_file_paths
+                                    "x-dynamic-source": "trading_paths"
                                 },
                                 use_legacy_price_formula: {
                                     description: "Détermine si la formule ancienne est utilisée pour déterminer les prix de commerce.",
@@ -1847,7 +1848,8 @@ const baseSchema: MinecraftJsonSchema = {
                             properties: {
                                 event: {
                                     description: "L'événement à déclencher quand les conditions sont remplies.",
-                                    type: "string"
+                                    type: "string",
+                                    "x-dynamic-source": DynamicSource.document("minecraft:entity/events")
                                 },
                                 event_filters: {
                                     description: "L'ensemble de conditions qui doivent être satisfaites pour que l'événement soit déclenché.",
@@ -1938,7 +1940,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                        "x-dynamic-source": "item_ids"
                                     }
                                 }
                             }
@@ -1973,7 +1975,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "Le chemin relatif à la racine du pack de comportement de la Loot Table à utiliser pour l'équipement de l'Entité.",
                                     type: "string",
                                     pattern: schemaPatterns.loot_tables_file,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.loot_table_file_paths
+                                    "x-dynamic-source": "loot_table_paths"
                                 }
                             }
                         },
@@ -1992,7 +1994,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 type: "array",
                                                 items: {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                    "x-dynamic-source": "item_ids"
                                                 }
                                             },
                                             interact_text: {
@@ -2003,7 +2005,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             item: {
                                                 description: "Identifiant de l'item qui peut être équipé pour le slot.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                "x-dynamic-source": "item_ids"
                                             },
                                             on_equip: {
                                                 description: "Evénement à executer lorsque l'item est équipé.",
@@ -2550,7 +2552,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "array",
                                             items: {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                "x-dynamic-source": "item_ids"
                                             }
                                         },
                                         on_give: {
@@ -2639,7 +2641,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                         name: {
                                                             description: "Le nom de l'effet à appliquer à l'Entité.",
                                                             type: "string",
-                                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.effect_ids
+                                                            "x-dynamic-source": "effect_ids"
                                                         },
                                                         chance: {
                                                             description: "La chance que l'effet soit appliqué à l'Entité.",
@@ -2675,12 +2677,12 @@ const baseSchema: MinecraftJsonSchema = {
                                             item: {
                                                 description: "L'item qui peut être utilisé pour soigner l'Entité.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                "x-dynamic-source": "item_ids"
                                             },
                                             result_item: {
                                                 description: "Définit en quel item cet `item` se transforme après avoir été utilisé pour soigner l'Entité.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                "x-dynamic-source": "item_ids"
                                             }
                                         }
                                     }
@@ -2751,7 +2753,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     }
                                 },
                                 restriction_radius: {
@@ -2855,7 +2857,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 oneOf: [
                                                     {
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                        "x-dynamic-source": "block_ids"
                                                     },
                                                     commonSchemas.block_descriptor
                                                 ]
@@ -2923,7 +2925,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                         description: "Le chemin de la Loot Table.",
                                                         type: "string",
                                                         pattern: schemaPatterns.loot_tables_file,
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.loot_table_file_paths
+                                                        "x-dynamic-source": "loot_table_paths"
                                                     }
                                                 }
                                             },
@@ -3028,7 +3030,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             spawn_entities: {
                                                 description: "Entité à faire apparaître lorsqu'une interaction réussie se produit.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                                "x-dynamic-source": "entity_ids"
                                             },
                                             spawn_items: {
                                                 description: "Loot table avec les items à faire apparaître lors d'une interaction réussie.",
@@ -3038,7 +3040,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                         description: "Le chemin de la Loot Table.",
                                                         type: "string",
                                                         pattern: schemaPatterns.loot_tables_file,
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.loot_table_file_paths
+                                                        "x-dynamic-source": "loot_table_paths"
                                                     },
                                                     y_offset: {
                                                         description: "Décalage vertical pour les items qui apparaissent.",
@@ -3055,7 +3057,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             transform_to_item: {
                                                 description: "L'item utilisé dans cette interaction réussi se transformera en un cet item.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                "x-dynamic-source": "item_ids"
                                             },
                                             take_item: {
                                                 description: "Définit si l'item tenu par le joueur sera pris par l'Entité lors d'une interaction réussie.",
@@ -3189,7 +3191,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 control_items: {
                                     description: "Liste des items qui peuvent être utilisés pour contrôler l'Entité.",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                    "x-dynamic-source": "item_ids"
                                 }
                             }
                         },
@@ -3511,7 +3513,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "Le chemin de la Loot Table.",
                                     type: "string",
                                     pattern: schemaPatterns.loot_tables_file,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.loot_table_file_paths
+                                    "x-dynamic-source": "loot_table_paths"
                                 }
                             }
                         },
@@ -3587,7 +3589,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 mob_effect: {
                                     description: "L'effet à appliquer.",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.effect_ids
+                                    "x-dynamic-source": "effect_ids"
                                 }
                             }
                         },
@@ -3600,7 +3602,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.effect_ids
+                                        "x-dynamic-source": "effect_ids"
                                     }
                                 }
                             }
@@ -3831,7 +3833,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     }
                                 },
                                 can_breach: {
@@ -3935,7 +3937,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     }
                                 },
                                 can_breach: {
@@ -4039,7 +4041,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     }
                                 },
                                 can_breach: {
@@ -4143,7 +4145,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     }
                                 },
                                 can_breach: {
@@ -4247,7 +4249,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     }
                                 },
                                 can_breach: {
@@ -4351,7 +4353,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     }
                                 },
                                 can_breach: {
@@ -4455,7 +4457,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     }
                                 },
                                 can_breach: {
@@ -4675,11 +4677,11 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "Contient des paires clés/valeurs où chaque clé est un type d'entité avec lequel cette entité peut se reproduire, et la valeur est le type d'entité de la progéniture résultante. Par exemple, un âne et un cheval peuvent se reproduire pour créer une mule.",
                                     type: "object",
                                     propertyNames: {
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                        "x-dynamic-source": "entity_ids"
                                     },
                                     additionalProperties: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                        "x-dynamic-source": "entity_ids"
                                     }
                                 },
                                 parent_centric_attribute_blending: {
@@ -5004,7 +5006,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 type: "array",
                                                 items: {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 }
                                             }
                                         }
@@ -5049,7 +5051,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 filter: {
                                     description: "Définit les entités qui ne peuvent être touchées par le projectile.",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                    "x-dynamic-source": "entity_ids"
                                 },
                                 fire_affected_by_griefing: {
                                     description: "Définit si le projectile qui cause le feu est affecté par la règle de jeu de griefing des entités.",
@@ -5084,7 +5086,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                        "x-dynamic-source": "entity_ids"
                                     }
                                 },
                                 inertia: {
@@ -5282,7 +5284,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 filter: {
                                                     description: "L'identifiant de l'entité qui peut être touchée par le projectile.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                                    "x-dynamic-source": "entity_ids"
                                                 },
                                                 knockback: {
                                                     description: "Définit si le projectile doit repousser l'entité touchée.",
@@ -5393,7 +5395,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 effect: {
                                                     description: "L'effet à appliquer.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.effect_ids
+                                                    "x-dynamic-source": "effect_ids"
                                                 },
                                                 visible: {
                                                     description: "Définit si l'effet est visible.",
@@ -5537,7 +5539,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 spawn_definition: {
                                                     description: "Définit les entités à faire apparaître.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                                    "x-dynamic-source": "entity_ids"
                                                 },
                                                 spawn_baby: {
                                                     description: "Définit si l'entité apparue est un bébé.",
@@ -5806,7 +5808,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                        "x-dynamic-source": "entity_ids"
                                     }
                                 },
                                 reflection_scale: {
@@ -5857,7 +5859,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_family_ids
+                                        "x-dynamic-source": "entity_family_ids"
                                     }
                                 },
                                 interact_text: {
@@ -6072,12 +6074,12 @@ const baseSchema: MinecraftJsonSchema = {
                                             craft_into: {
                                                 description: "Définit l'item que l'entité veut fabriquer avec l'item défini par `item`. Devrait être un nom d'item.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                "x-dynamic-source": "item_ids"
                                             },
                                             item: {
                                                 description: "Le nom de l'item que l'entité veut partager. Peut être aussi un tag d'item.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": [dynamicExamplesSourceKeys.item_ids, dynamicExamplesSourceKeys.item_tags]
+                                                "x-dynamic-source": ["item_ids", "item_tags"]
                                             },
                                             max_amount: {
                                                 description: "Nombre maximum d'items que l'Entité tiendra.",
@@ -6130,7 +6132,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 def: {
                                     description: "Définit l'entité projectile à utiliser pour l'attaque à distance. L'entité doit avoir un composant 'minecraft:projectile'.",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                    "x-dynamic-source": "entity_ids"
                                 },
                                 magic: {
                                     description: "Définit si les projectiles utilisés sont marqués comme magiques. Si défini, l'objectif d'attaque à distance ne sera pas utilisé en même temps que d'autres objectifs magiques, tels que minecraft:behavior.drink_potion.",
@@ -6151,7 +6153,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             def: {
                                                 description: "L'entité projectile à utiliser pour l'attaque à distance. Note: L'entité doit avoir un composant `minecraft:projectile`.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                                "x-dynamic-source": "entity_ids"
                                             },
                                             aux_val: {
                                                 description: "ID de l'effet de potion pour le projectile par défaut à appliquer lorsqu'il touche.",
@@ -6266,7 +6268,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             spawn_entity: {
                                                 description: "Identifiant de l'entité à générer. Laisser vide pour générer l'item défini par 'spawn_item' à la place.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                                "x-dynamic-source": "entity_ids"
                                             },
                                             spawn_event: {
                                                 description: "L'événement à déclencher lorsque l'entité est générée.",
@@ -6282,7 +6284,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 description: "Identifiant de l'item à générer.",
                                                 default: "egg",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                "x-dynamic-source": "item_ids"
                                             },
                                             spawn_item_event: {
                                                 description: "L'événement à déclencher lorsque l'item est généré.",
@@ -6316,7 +6318,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 entity_to_spawn: {
                                     description: "Identifiant de l'entité à faire apparaître à la mort de l'entité parente. Par défaut, celà fera apparaitre une entité du même type.",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                    "x-dynamic-source": "entity_ids"
                                 },
                                 spawn_method: {
                                     description: "La méthode à utiliser pour générer l'entité.",
@@ -6377,7 +6379,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             effect: {
                                                 description: "L'effet de statut à ajouter.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.effect_ids
+                                                "x-dynamic-source": "effect_ids"
                                             },
                                             duration: {
                                                 description: "Le temps en secondes que l'effet doit durer.",
@@ -6420,13 +6422,13 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.effect_ids
+                                            "x-dynamic-source": "effect_ids"
                                         },
                                         {
                                             type: "array",
                                             items: {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.effect_ids
+                                                "x-dynamic-source": "effect_ids"
                                             }
                                         }
                                     ]
@@ -6476,7 +6478,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                            "x-dynamic-source": "item_ids"
                                         },
                                         {
                                             type: "array",
@@ -6484,7 +6486,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 oneOf: [
                                                     {
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                        "x-dynamic-source": "item_ids"
                                                     },
                                                     {
                                                         type: "object",
@@ -6492,12 +6494,12 @@ const baseSchema: MinecraftJsonSchema = {
                                                             item: {
                                                                 description: "L'item qui peut être utilisé pour apprivoiser l'entité.",
                                                                 type: "string",
-                                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                                "x-dynamic-source": "item_ids"
                                                             },
                                                             result_item: {
                                                                 description: "Définit en quel item cet `item` se transforme après avoir été utilisé pour apprivoiser l'Entité.",
                                                                 type: "string",
-                                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                                "x-dynamic-source": "item_ids"
                                                             }
                                                         }
                                                     }
@@ -6526,7 +6528,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             item: {
                                                 description: "L'item qui énervera l'entité.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                "x-dynamic-source": "item_ids"
                                             }
                                         }
                                     }
@@ -6540,7 +6542,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             item: {
                                                 description: "L'item qui peut être utilisé pour nourrir l'entité.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                "x-dynamic-source": "item_ids"
                                             }
                                         }
                                     }
@@ -6800,7 +6802,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "Chemin de la Trade Table à utiliser pour les échanges.",
                                     type: "string",
                                     pattern: schemaPatterns.trading_file,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.trading_file_paths
+                                    "x-dynamic-source": "trading_paths"
                                 }
                             }
                         },
@@ -6812,7 +6814,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "Le type de bloc que vous souhaitez voir apparaître lorsque l'entité se déplace dans le monde. Les blocs solides ne peuvent pas apparaître avec un décalage de (0,0,0).",
                                     default: "air",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                    "x-dynamic-source": "block_ids"
                                 },
                                 spawn_filter: {
                                     description: "Un ou plusieurs filtres qui doivent être remplis pour que le type de bloc choisi apparaisse.",
@@ -6864,7 +6866,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 into: {
                                     description: "L'identifiant de l'entité dans laquelle l'entité se transformera.",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                    "x-dynamic-source": "entity_ids"
                                 },
                                 keep_level: {
                                     description: "Si l'entité a des échanges et a monté de niveau, elle doit conserver ce niveau après la transformation.",
@@ -6920,7 +6922,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "array",
                                             items: {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                "x-dynamic-source": "block_ids"
                                             }
                                         },
                                         range_max: {
@@ -6976,7 +6978,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                        "x-dynamic-source": "item_ids"
                                     }
                                 }
                             }
@@ -6990,7 +6992,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_family_ids
+                                        "x-dynamic-source": "entity_family_ids"
                                     }
                                 }
                             }
@@ -7207,7 +7209,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     }
                                 },
                                 target_selection_method: {
@@ -7394,7 +7396,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                        "x-dynamic-source": "item_ids"
                                     }
                                 },
                                 look_distance: {
@@ -7597,7 +7599,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     minItems: 1,
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                        "x-dynamic-source": "item_ids"
                                     }
                                 },
                                 priority: {
@@ -7898,7 +7900,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                        "x-dynamic-source": "entity_ids"
                                     }
                                 },
                                 hit_delay_pct: {
@@ -8366,7 +8368,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "La Loot Table qui contient le butin possible que l'Entité peut déposer avec cet objectif.",
                                     type: "string",
                                     pattern: schemaPatterns.loot_tables_file,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.loot_table_file_paths
+                                    "x-dynamic-source": "loot_table_paths"
                                 },
                                 max_head_look_at_height: {
                                     description: "La hauteur maximale à laquelle la tête de l'entité regardera lorsqu'elle déposera l'item. L'Entité regardera toujours sa cible.",
@@ -8466,12 +8468,12 @@ const baseSchema: MinecraftJsonSchema = {
                                             eat_block: {
                                                 description: "Le bloc que l'Entité devrait manger.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                "x-dynamic-source": "block_ids"
                                             },
                                             replace_block: {
                                                 description: "Le bloc qui devrait remplacer le bloc mangé.",
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                "x-dynamic-source": "block_ids"
                                             }
                                         }
                                     }
@@ -8539,7 +8541,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "La Loot Table qui contient le butin possible que l'Entité peut laisser tomber lorsqu'elle mange une entité.",
                                     type: "string",
                                     pattern: schemaPatterns.loot_tables_file,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.loot_table_file_paths
+                                    "x-dynamic-source": "loot_table_paths"
                                 },
                                 priority: {
                                     description: "Plus la priorité est haute, plus vite cet objectif sera exécuté.",
@@ -8944,7 +8946,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                        "x-dynamic-source": "item_ids"
                                     }
                                 },
                                 on_start: {
@@ -9154,7 +9156,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 preferred_actor_type: {
                                     description: "Permet de préciser le type d’entité que l’Entité préfère suivre. Si ce champ n’est pas défini, un mob aléatoire à proximité (parmi les valides) sera choisi.",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                    "x-dynamic-source": "entity_ids"
                                 },
                                 priority: {
                                     description: "Plus la priorité est haute, plus vite cet objectif sera exécuté.",
@@ -9822,7 +9824,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     }
                                 },
                                 max_velocity: {
@@ -9845,7 +9847,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     }
                                 },
                                 preferred_blocks_chance: {
@@ -10312,7 +10314,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                        "x-dynamic-source": "entity_ids"
                                     }
                                 },
                                 can_spread_on_fire: {
@@ -10451,7 +10453,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                        "x-dynamic-source": "entity_ids"
                                     }
                                 },
                                 can_spread_on_fire: {
@@ -10596,7 +10598,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                        "x-dynamic-source": "entity_ids"
                                     }
                                 },
                                 priority: {
@@ -10828,7 +10830,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     }
                                 },
                                 target_offset: {
@@ -11714,7 +11716,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                        "x-dynamic-source": "item_ids"
                                     }
                                 },
                                 goal_radius: {
@@ -11824,7 +11826,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 oneOf: [
                                                     {
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                        "x-dynamic-source": "block_ids"
                                                     },
                                                     commonSchemas.block_descriptor
                                                 ]
@@ -11901,7 +11903,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                        "x-dynamic-source": "entity_ids"
                                     }
                                 },
                                 max_play_duration_seconds: {
@@ -12010,7 +12012,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     }
                                 },
                                 eat_delay: {
@@ -12453,7 +12455,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     }
                                 },
                                 target_dig_position_offset:{
@@ -13067,7 +13069,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                        "x-dynamic-source": "item_ids"
                                     }
                                 },
                                 priority: {
@@ -13154,7 +13156,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "Loot Table à partir de laquelle sélectionner les items laissés tomber.",
                                     type: "string",
                                     pattern: schemaPatterns.loot_tables_file,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.loot_table_file_paths
+                                    "x-dynamic-source": "loot_table_paths"
                                 },
                                 prepare_sound: {
                                     description: "Le son à jouer lorsque l'éternuement est sur le point de se produire.",
@@ -13448,7 +13450,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "array",
                                     items: {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                        "x-dynamic-source": "entity_ids"
                                     }
                                 },
                                 can_spread_on_fire: {
@@ -13997,7 +13999,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         oneOf: [
                                             {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                "x-dynamic-source": "block_ids"
                                             },
                                             commonSchemas.block_descriptor
                                         ]
@@ -14550,7 +14552,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         oneOf: [
                                             {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                "x-dynamic-source": "item_ids"
                                             },
                                             commonSchemas.item_descriptor
                                         ]
@@ -14563,7 +14565,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         oneOf: [
                                             {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                "x-dynamic-source": "block_ids"
                                             },
                                             commonSchemas.block_descriptor
                                         ]
@@ -14577,7 +14579,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         oneOf: [
                                             {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                                "x-dynamic-source": "item_ids"
                                             },
                                             commonSchemas.item_descriptor
                                         ]
@@ -14641,7 +14643,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         oneOf: [
                                             {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                "x-dynamic-source": "block_ids"
                                             },
                                             commonSchemas.block_descriptor
                                         ]
@@ -16576,7 +16578,7 @@ const versionedChanges: SchemaChange[] = [
                     type: "array",
                     items: {
                         type: "string",
-                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                        "x-dynamic-source": "entity_ids"
                     }
                 }
             },
@@ -16727,7 +16729,7 @@ const versionedChanges: SchemaChange[] = [
                                     effect: {
                                         description: "L'effet à appliquer.",
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.effect_ids
+                                        "x-dynamic-source": "effect_ids"
                                     },
                                     visible: {
                                         description: "Définit si l'effet est visible.",
@@ -16993,7 +16995,7 @@ const versionedChanges: SchemaChange[] = [
                         oneOf: [
                             {
                                 type: "string",
-                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                "x-dynamic-source": "block_ids"
                             },
                             commonSchemas.block_descriptor
                         ]
@@ -17043,7 +17045,7 @@ const versionedChanges: SchemaChange[] = [
                     type: "array",
                     items: {
                         type: "string",
-                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.effect_ids
+                        "x-dynamic-source": "effect_ids"
                     }
                 }
             },
@@ -17173,7 +17175,7 @@ const versionedChanges: SchemaChange[] = [
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor
                                     ]

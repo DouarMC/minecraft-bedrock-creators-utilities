@@ -1,5 +1,5 @@
 import { commonSchemas } from "../../../shared/commonSchemas";
-import { dynamicExamplesSourceKeys } from "../../../shared/schemaEnums";
+import { DynamicSource } from "../../../shared/DynamicSource";
 import { schemaPatterns } from "../../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../../../common/types/VersionedSchema";
@@ -30,7 +30,7 @@ const baseSchema: MinecraftJsonSchema = {
                             description: "L'identifiant de la structure Jigsaw.",
                             type: "string",
                             pattern: schemaPatterns.identifier_with_namespace,
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_jigsaw_structure_ids
+                            "x-dynamic-source": DynamicSource.game("jigsaw_structure_ids")
                         }
                     }
                 },
@@ -66,7 +66,7 @@ const baseSchema: MinecraftJsonSchema = {
                 start_pool: {
                     description: "Le premier Pool de modèle à utiliser lors de la génération de la structure Jigsaw.",
                     type: "string",
-                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.template_pool_ids
+                    "x-dynamic-source": "template_pool_ids"
                 },
                 max_distance_from_center: {
                     description: "Définit la distance maximale des pièces de la structure Jigsaw par rapport au début de la structure.",

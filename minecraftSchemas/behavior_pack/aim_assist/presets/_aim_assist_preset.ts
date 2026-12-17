@@ -1,4 +1,4 @@
-import { dynamicExamplesSourceKeys } from "../../../shared/schemaEnums";
+import { DynamicSource } from "../../../shared/DynamicSource";
 import { schemaPatterns } from "../../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../../../common/types/VersionedSchema";
@@ -24,35 +24,35 @@ const baseSchema: MinecraftJsonSchema = {
                     description: "L'identifiant du preset d'Aim-Assist.",
                     type: "string",
                     pattern: schemaPatterns.identifier_with_namespace,
-                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_aim_assist_preset_ids
+                    "x-dynamic-source": DynamicSource.game("aim_assist_preset_ids")
                 },
                 item_settings: {
                     description: "La catégorie d'Aim-Assist à utiliser pour des items spécifiques que le joueur tient dans sa main.",
                     type: "object",
                     propertyNames: {
-                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                        "x-dynamic-source": "item_ids"
                     },
                     additionalProperties: {
                         type: "string",
-                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.aim_assist_category_ids
+                        "x-dynamic-source": "aim_assist_category_ids"
                     }
                 },
                 default_item_settings: {
                     description: "La catégorie d'Aim-Assist à utiliser pour les items qui ne sont pas définis dans `item_settings` que le joueur tient dans sa main.",
                     type: "string",
-                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.aim_assist_category_ids
+                    "x-dynamic-source": "aim_assist_category_ids"
                 },
                 hand_settings: {
                     description: "La catégorie d'Aim-Assist à utiliser pour les joueurs qui n'ont pas d'item dans leur main.",
                     type: "string",
-                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.aim_assist_category_ids
+                    "x-dynamic-source": "aim_assist_category_ids"
                 },
                 exclusion_list: {
                     description: "Liste des blocs/entités qui ne doivent pas être affectés par l'Aim-Assist.",
                     type: "array",
                     items: {
                         type: "string",
-                        "x-dynamic-examples-source": [dynamicExamplesSourceKeys.block_ids, dynamicExamplesSourceKeys.entity_ids]
+                        "x-dynamic-source": ["block_ids", "entity_ids"]
                     }
                 },
                 liquid_targeting_list: {
@@ -60,7 +60,7 @@ const baseSchema: MinecraftJsonSchema = {
                     type: "array",
                     items: {
                         type: "string",
-                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                        "x-dynamic-source": "item_ids"
                     }
                 }
             }

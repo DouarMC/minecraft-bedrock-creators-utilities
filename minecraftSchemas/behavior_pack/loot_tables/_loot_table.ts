@@ -1,4 +1,3 @@
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
 import { schemaPatterns } from "../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../../common/types/VersionedSchema";
@@ -246,7 +245,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     enchantment: {
                                                         description: "Le type d'enchantement.",
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.vanilla_enchantment_ids
+                                                        "x-dynamic-source": "enchantment_ids"
                                                     },
                                                     levels: {
                                                         description: "Le niveau de l'enchantement.",
@@ -275,14 +274,14 @@ const baseSchema: MinecraftJsonSchema = {
                                         item: {
                                             description: "Le nom de l'item.",
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                                            "x-dynamic-source": "item_ids"
                                         },
                                         "minecraft:match_tool_filter_all": {
                                             description: "Les items qui ont tous les tags ici seront acceptés.",
                                             type: "array",
                                             items: {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_tags
+                                                "x-dynamic-source": "item_tags"
                                             }
                                         },
                                         "minecraft:match_tool_filter_any": {
@@ -290,7 +289,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "array",
                                             items: {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_tags
+                                                "x-dynamic-source": "item_tags"
                                             }
                                         },
                                         "minecraft:match_tool_filter_none": {
@@ -298,7 +297,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "array",
                                             items: {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_tags
+                                                "x-dynamic-source": "item_tags"
                                             }
                                         }
                                     }
@@ -321,7 +320,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         entity_type: {
                                             description: "Le type d'entité.",
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                            "x-dynamic-source": "entity_ids"
                                         }
                                     }
                                 },
@@ -520,7 +519,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     id: {
                                                         description: "L'identifiant de la potion.",
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.effect_ids
+                                                        "x-dynamic-source": "effect_ids"
                                                     }
                                                 }
                                             },
@@ -540,7 +539,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.vanilla_enchantment_ids
+                                                                    "x-dynamic-source": "enchantment_ids"
                                                                 },
                                                                 {
                                                                     type: "object",
@@ -549,7 +548,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                         id: {
                                                                             description: "L'identifiant de l'enchantement.",
                                                                             type: "string",
-                                                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.vanilla_enchantment_ids
+                                                                            "x-dynamic-source": "enchantment_ids"
                                                                         },
                                                                         level: {
                                                                             description: "Le niveau de l'enchantement. \nType: `Integer`",
@@ -664,7 +663,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     id: {
                                                         description: "L'identifiant de l'entité.",
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.entity_ids
+                                                        "x-dynamic-source": "entity_ids"
                                                     }
                                                 }
                                             },
@@ -895,7 +894,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     loot_table: {
                                                         description: "Le chemin d'accès de la Loot Table utilisé.",
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.loot_table_file_paths
+                                                        "x-dynamic-source": "loot_table_paths"
                                                     }
                                                 }
                                             },

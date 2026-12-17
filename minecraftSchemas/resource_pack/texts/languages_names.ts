@@ -1,4 +1,3 @@
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../../common/types/VersionedSchema";
 
@@ -11,7 +10,7 @@ const baseSchema: MinecraftJsonSchema = {
             items: [
                 {
                     type: "string",
-                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.language_ids
+                    "x-dynamic-source": "language_ids"
                 },
                 {
                     type: "string"

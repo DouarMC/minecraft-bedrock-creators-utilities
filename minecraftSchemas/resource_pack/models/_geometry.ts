@@ -1,4 +1,4 @@
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
+import { DynamicSource } from "../../shared/DynamicSource";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema, SchemaChange } from "../../../common/types/VersionedSchema";
 
@@ -20,7 +20,7 @@ const baseSchema: MinecraftJsonSchema = {
     },
     propertyNames: {
         pattern: "geometry.[a-zA-Z0-9_.'-:]+",
-        "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_model_ids
+        "x-dynamic-source": DynamicSource.game("model_ids")
     },
     additionalProperties: {
         type: "object",
@@ -344,7 +344,7 @@ const versionedChanges: SchemaChange[] = [
                                     identifier: {
                                         description: "L'identifiant du modèle. \nType: `String`",
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_model_ids
+                                        "x-dynamic-source": DynamicSource.game("model_ids")
                                     },
                                     visible_bounds_width: {
                                         description: "Largeur de la boîte de visibilité du modèle (en unités d'espace modèle). \nType: `Number`",

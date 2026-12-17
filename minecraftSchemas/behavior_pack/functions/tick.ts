@@ -1,4 +1,3 @@
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../../common/types/VersionedSchema";
 
@@ -12,7 +11,7 @@ const baseSchema: MinecraftJsonSchema = {
             type: "array",
             items: {
                 type: "string",
-                "x-dynamic-examples-source": dynamicExamplesSourceKeys.mcfunction_file_paths_without_extension
+                "x-dynamic-source": "mcfunction_paths"
             }
         }
     }

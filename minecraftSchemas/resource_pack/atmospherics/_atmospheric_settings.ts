@@ -1,4 +1,4 @@
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
+import { DynamicSource } from "../../shared/DynamicSource";
 import { schemaPatterns } from "../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../../common/types/VersionedSchema";
@@ -27,7 +27,7 @@ const baseSchema: MinecraftJsonSchema = {
                             description: "L'identifiant unique de ces paramètres d'atmosphères.",
                             type: "string",
                             pattern: schemaPatterns.identifier_with_namespace,
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_atmosphere_settings_ids
+                            "x-dynamic-source": DynamicSource.game("atmosphere_settings_ids")
                         }
                     }
                 },

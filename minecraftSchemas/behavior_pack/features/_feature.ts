@@ -1,5 +1,5 @@
 import { schemaPatterns } from "../../shared/schemaPatterns";
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
+import { DynamicSource } from "../../shared/DynamicSource";
 import { commonSchemas } from "../../shared/commonSchemas";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema, SchemaChange } from "../../../common/types/VersionedSchema";
@@ -35,7 +35,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la Feature.",
                                     type: "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_feature_ids
+                                    "x-dynamic-source": DynamicSource.game("feature_ids")
                                 }
                             }
                         },
@@ -45,7 +45,7 @@ const baseSchema: MinecraftJsonSchema = {
                             minItems: 1,
                             items: {
                                 type: "string",
-                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.feature_ids
+                                "x-dynamic-source": "feature_ids"
                             }
                         },
                         early_out: {
@@ -79,7 +79,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la Feature. Doit être de la forme 'namespace:feature_id' où feature_id doit correspondre au nom du fichier.",
                                     type: "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_feature_ids
+                                    "x-dynamic-source": DynamicSource.game("feature_ids")
                                 }
                             }
                         },
@@ -88,7 +88,7 @@ const baseSchema: MinecraftJsonSchema = {
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                    "x-dynamic-source": "block_ids"
                                 },
                                 commonSchemas.block_descriptor
                             ]
@@ -143,7 +143,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la Feature. Doit être de la forme 'namespace:feature_id' où feature_id doit correspondre au nom du fichier.",
                                     type: "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_feature_ids
+                                    "x-dynamic-source": DynamicSource.game("feature_ids")
                                 }
                             }
                         },
@@ -152,7 +152,7 @@ const baseSchema: MinecraftJsonSchema = {
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                    "x-dynamic-source": "block_ids"
                                 },
                                 commonSchemas.block_descriptor
                             ]
@@ -182,7 +182,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la Feature. Doit être de la forme 'namespace:feature_id' où feature_id doit correspondre au nom du fichier.",
                                     "type": "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_feature_ids
+                                    "x-dynamic-source": DynamicSource.game("feature_ids")
                                 }
                             }
                         },
@@ -191,7 +191,7 @@ const baseSchema: MinecraftJsonSchema = {
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                    "x-dynamic-source": "block_ids"
                                 },
                                 commonSchemas.block_descriptor
                             ]
@@ -201,7 +201,7 @@ const baseSchema: MinecraftJsonSchema = {
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                    "x-dynamic-source": "block_ids"
                                 },
                                 commonSchemas.block_descriptor
                             ]
@@ -211,7 +211,7 @@ const baseSchema: MinecraftJsonSchema = {
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                    "x-dynamic-source": "block_ids"
                                 },
                                 commonSchemas.block_descriptor
                             ]
@@ -221,7 +221,7 @@ const baseSchema: MinecraftJsonSchema = {
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                    "x-dynamic-source": "block_ids"
                                 },
                                 commonSchemas.block_descriptor
                             ]
@@ -231,7 +231,7 @@ const baseSchema: MinecraftJsonSchema = {
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                    "x-dynamic-source": "block_ids"
                                 },
                                 commonSchemas.block_descriptor
                             ]
@@ -243,7 +243,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                    "x-dynamic-source": "block_ids"
                                 },
                                 commonSchemas.block_descriptor
                             ]
@@ -352,7 +352,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la Feature. Doit être de la forme 'namespace:feature_id' où feature_id doit correspondre au nom du fichier.",
                                     type: "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_feature_ids
+                                    "x-dynamic-source": DynamicSource.game("feature_ids")
                                 }
                             }
                         },
@@ -417,7 +417,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         oneOf: [
                                             {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                "x-dynamic-source": "block_ids"
                                             },
                                             commonSchemas.block_descriptor
                                         ]
@@ -440,7 +440,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         oneOf: [
                                             {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                "x-dynamic-source": "block_ids"
                                             },
                                             commonSchemas.block_descriptor
                                         ]
@@ -476,7 +476,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la Feature. Doit être de la forme 'namespace:feature_id' où feature_id doit correspondre au nom du fichier.",
                                     type: "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_feature_ids
+                                    "x-dynamic-source": DynamicSource.game("feature_ids")
                                 }
                             }
                         },
@@ -485,7 +485,7 @@ const baseSchema: MinecraftJsonSchema = {
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                    "x-dynamic-source": "block_ids"
                                 },
                                 commonSchemas.block_descriptor
                             ]
@@ -522,7 +522,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     },
                                     commonSchemas.block_descriptor
                                 ]
@@ -549,7 +549,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la Feature. Doit être de la forme 'namespace:feature_id' où feature_id doit correspondre au nom du fichier.",
                                     "type": "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_feature_ids
+                                    "x-dynamic-source": DynamicSource.game("feature_ids")
                                 }
                             }
                         },
@@ -558,7 +558,7 @@ const baseSchema: MinecraftJsonSchema = {
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                    "x-dynamic-source": "block_ids"
                                 },
                                 commonSchemas.block_descriptor
                             ]
@@ -613,7 +613,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la Feature. Doit être de la forme 'namespace:feature_id' où feature_id doit correspondre au nom du fichier.",
                                     type: "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_feature_ids
+                                    "x-dynamic-source": DynamicSource.game("feature_ids")
                                 }
                             }
                         },
@@ -641,7 +641,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         oneOf: [
                                             {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                "x-dynamic-source": "block_ids"
                                             },
                                             commonSchemas.block_descriptor
                                         ]
@@ -653,7 +653,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor
                                             ]
@@ -708,7 +708,7 @@ const baseSchema: MinecraftJsonSchema = {
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                    "x-dynamic-source": "block_ids"
                                 },
                                 commonSchemas.block_descriptor
                             ]
@@ -734,14 +734,14 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la Feature. Doit être de la forme 'namespace:feature_id' où feature_id doit correspondre au nom du fichier.",
                                     type: "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_feature_ids
+                                    "x-dynamic-source": DynamicSource.game("feature_ids")
                                 }
                             }
                         },
                         places_feature: {
                             description: "La Feature à placer.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.feature_ids
+                            "x-dynamic-source": "feature_ids"
                         },
                         project_input_to_floor: {
                             description: "Si vrai, projette l'entrée de la Feature sur le sol avant de placer la Feature. Si faux ou non défini, l'entrée de la Feature est utilisée telle quelle.",
@@ -910,14 +910,14 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la Feature. Doit être de la forme 'namespace:feature_id' où feature_id doit correspondre au nom du fichier.",
                                     type: "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_feature_ids
+                                    "x-dynamic-source": DynamicSource.game("feature_ids")
                                 }
                             }
                         },
                         places_feature: {
                             description: "La Feature à placer.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.feature_ids
+                            "x-dynamic-source": "feature_ids"
                         },
                         search_volume: {
                             description: "Boîte de collision alignée sur les axes qui sera recherchée pour des positions de placement valides. Exprimé comme des décalages par rapport à la position d'entrée.",
@@ -984,7 +984,7 @@ const baseSchema: MinecraftJsonSchema = {
                             minItems: 1,
                             items: {
                                 type: "string",
-                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.feature_ids
+                                "x-dynamic-source": "feature_ids"
                             }
                         }
                     }
@@ -1016,7 +1016,7 @@ const baseSchema: MinecraftJsonSchema = {
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                    "x-dynamic-source": "block_ids"
                                 },
                                 commonSchemas.block_descriptor
                             ]
@@ -1048,7 +1048,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor,
                                         {
@@ -1057,7 +1057,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 oneOf: [
                                                     {
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                        "x-dynamic-source": "block_ids"
                                                     },
                                                     commonSchemas.block_descriptor
                                                 ]
@@ -1070,7 +1070,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor,
                                         {
@@ -1079,7 +1079,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 oneOf: [
                                                     {
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                        "x-dynamic-source": "block_ids"
                                                     },
                                                     commonSchemas.block_descriptor
                                                 ]
@@ -1092,7 +1092,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor,
                                         {
@@ -1101,7 +1101,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 oneOf: [
                                                     {
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                        "x-dynamic-source": "block_ids"
                                                     },
                                                     commonSchemas.block_descriptor
                                                 ]
@@ -1114,7 +1114,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor,
                                         {
@@ -1123,7 +1123,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 oneOf: [
                                                     {
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                        "x-dynamic-source": "block_ids"
                                                     },
                                                     commonSchemas.block_descriptor
                                                 ]
@@ -1136,7 +1136,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor,
                                         {
@@ -1145,7 +1145,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 oneOf: [
                                                     {
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                        "x-dynamic-source": "block_ids"
                                                     },
                                                     commonSchemas.block_descriptor
                                                 ]
@@ -1158,7 +1158,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor,
                                         {
@@ -1167,7 +1167,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 oneOf: [
                                                     {
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                        "x-dynamic-source": "block_ids"
                                                     },
                                                     commonSchemas.block_descriptor
                                                 ]
@@ -1180,7 +1180,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor,
                                         {
@@ -1189,7 +1189,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 oneOf: [
                                                     {
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                        "x-dynamic-source": "block_ids"
                                                     },
                                                     commonSchemas.block_descriptor
                                                 ]
@@ -1202,7 +1202,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor,
                                         {
@@ -1211,7 +1211,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 oneOf: [
                                                     {
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                        "x-dynamic-source": "block_ids"
                                                     },
                                                     commonSchemas.block_descriptor
                                                 ]
@@ -1228,7 +1228,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     },
                                     commonSchemas.block_descriptor
                                 ]
@@ -1261,7 +1261,7 @@ const baseSchema: MinecraftJsonSchema = {
                         feature_to_snap: {
                             description: "La Feature à placer.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.feature_ids
+                            "x-dynamic-source": "feature_ids"
                         },
                         search_range: {
                             description: "La plage de recherche verticale pour un sol ou un plafond pour accrocher la Feature.",
@@ -1354,7 +1354,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 oneOf: [
                                                     {
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                        "x-dynamic-source": "block_ids"
                                                     },
                                                     commonSchemas.block_descriptor
                                                 ]
@@ -1418,7 +1418,7 @@ const baseSchema: MinecraftJsonSchema = {
                         feature_to_place: {
                             description: "La Feature à placer si la position de placement est au-dessus ou au-dessous du niveau de surface estimé du monde.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.feature_ids
+                            "x-dynamic-source": "feature_ids"
                         },
                         minimum_distance_below_surface: {
                             description: "La distance minimale en blocs que la position de placement doit être en dessous du niveau de surface estimé du monde pour que la Feature soit placée",
@@ -1446,7 +1446,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la Feature. Doit être de la forme 'namespace:feature_id' où feature_id doit correspondre au nom du fichier.",
                                     type: "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_feature_ids
+                                    "x-dynamic-source": DynamicSource.game("feature_ids")
                                 }
                             }
                         },
@@ -1455,7 +1455,7 @@ const baseSchema: MinecraftJsonSchema = {
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                    "x-dynamic-source": "block_ids"
                                 },
                                 commonSchemas.block_descriptor,
                                 {
@@ -1464,7 +1464,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         oneOf: [
                                             {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                "x-dynamic-source": "block_ids"
                                             },
                                             commonSchemas.block_descriptor
                                         ]
@@ -1484,7 +1484,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         oneOf: [
                                             {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                "x-dynamic-source": "block_ids"
                                             },
                                             commonSchemas.block_descriptor
                                         ]
@@ -1509,7 +1509,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     },
                                     commonSchemas.block_descriptor
                                 ]
@@ -1522,7 +1522,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     },
                                     commonSchemas.block_descriptor
                                 ]
@@ -1535,7 +1535,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     },
                                     commonSchemas.block_descriptor
                                 ]
@@ -1654,7 +1654,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor
                                     ]
@@ -1706,7 +1706,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -1799,7 +1799,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -1829,7 +1829,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     oneOf: [
                                                                         {
                                                                             type: "string",
-                                                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                            "x-dynamic-source": "block_ids"
                                                                         },
                                                                         commonSchemas.block_descriptor
                                                                     ]
@@ -1841,7 +1841,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                         oneOf: [
                                                                             {
                                                                                 type: "string",
-                                                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                                "x-dynamic-source": "block_ids"
                                                                             },
                                                                             commonSchemas.block_descriptor,
                                                                             {
@@ -1852,7 +1852,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                                         oneOf: [
                                                                                             {
                                                                                                 type: "string",
-                                                                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                                                "x-dynamic-source": "block_ids"
                                                                                             },
                                                                                             commonSchemas.block_descriptor
                                                                                         ]
@@ -1918,7 +1918,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -2018,7 +2018,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -2055,7 +2055,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                         oneOf: [
                                                                             {
                                                                                 type: "string",
-                                                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                                "x-dynamic-source": "block_ids"
                                                                             },
                                                                             commonSchemas.block_descriptor
                                                                         ]
@@ -2091,7 +2091,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     oneOf: [
                                                                         {
                                                                             type: "string",
-                                                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                            "x-dynamic-source": "block_ids"
                                                                         },
                                                                         commonSchemas.block_descriptor
                                                                     ]
@@ -2112,7 +2112,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -2162,7 +2162,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -2198,7 +2198,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -2224,7 +2224,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -2261,7 +2261,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -2291,7 +2291,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -2314,7 +2314,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor
                                     ]
@@ -2397,7 +2397,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -2490,7 +2490,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -2520,7 +2520,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     oneOf: [
                                                                         {
                                                                             type: "string",
-                                                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                            "x-dynamic-source": "block_ids"
                                                                         },
                                                                         commonSchemas.block_descriptor
                                                                     ]
@@ -2548,7 +2548,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -2648,7 +2648,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -2685,7 +2685,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                         oneOf: [
                                                                             {
                                                                                 type: "string",
-                                                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                                "x-dynamic-source": "block_ids"
                                                                             },
                                                                             commonSchemas.block_descriptor
                                                                         ]
@@ -2721,7 +2721,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     oneOf: [
                                                                         {
                                                                             type: "string",
-                                                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                            "x-dynamic-source": "block_ids"
                                                                         },
                                                                         commonSchemas.block_descriptor
                                                                     ]
@@ -2742,7 +2742,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -2792,7 +2792,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -2828,7 +2828,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -2854,7 +2854,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -2891,7 +2891,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -2921,7 +2921,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -2956,7 +2956,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor
                                     ]
@@ -2964,7 +2964,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 log_decoration_feature: {
                                     description: "Feature qui peut être utilisée pour décorer le tronc tombé.",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.feature_ids
+                                    "x-dynamic-source": "feature_ids"
                                 },
                                 trunk_decoration: {
                                     description: "Configuration de la décoration du tronc tombé.",
@@ -2991,7 +2991,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor
                                             ]
@@ -3067,7 +3067,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor
                                     ]
@@ -3121,7 +3121,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor
                                     ]
@@ -3181,7 +3181,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor
                                             ]
@@ -3258,7 +3258,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor
                                     ]
@@ -3288,7 +3288,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor
                                             ]
@@ -3359,7 +3359,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -3452,7 +3452,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -3482,7 +3482,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     oneOf: [
                                                                         {
                                                                             type: "string",
-                                                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                            "x-dynamic-source": "block_ids"
                                                                         },
                                                                         commonSchemas.block_descriptor
                                                                     ]
@@ -3510,7 +3510,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -3610,7 +3610,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -3647,7 +3647,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                         oneOf: [
                                                                             {
                                                                                 type: "string",
-                                                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                                "x-dynamic-source": "block_ids"
                                                                             },
                                                                             commonSchemas.block_descriptor
                                                                         ]
@@ -3683,7 +3683,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     oneOf: [
                                                                         {
                                                                             type: "string",
-                                                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                            "x-dynamic-source": "block_ids"
                                                                         },
                                                                         commonSchemas.block_descriptor
                                                                     ]
@@ -3704,7 +3704,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -3754,7 +3754,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -3790,7 +3790,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -3816,7 +3816,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -3853,7 +3853,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -3883,7 +3883,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             oneOf: [
                                                                 {
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 commonSchemas.block_descriptor
                                                             ]
@@ -3933,7 +3933,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor
                                     ]
@@ -3963,7 +3963,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor
                                             ]
@@ -3996,7 +3996,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor
                                     ]
@@ -4089,7 +4089,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor
                                     ]
@@ -4119,7 +4119,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor
                                             ]
@@ -4147,7 +4147,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor
                                     ]
@@ -4247,7 +4247,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor
                                     ]
@@ -4284,7 +4284,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 oneOf: [
                                                     {
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                        "x-dynamic-source": "block_ids"
                                                     },
                                                     commonSchemas.block_descriptor
                                                 ]
@@ -4320,7 +4320,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor
                                             ]
@@ -4341,7 +4341,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor
                                     ]
@@ -4391,7 +4391,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor
                                     ]
@@ -4427,7 +4427,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor
                                     ]
@@ -4453,7 +4453,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor
                                     ]
@@ -4490,7 +4490,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor
                                     ]
@@ -4519,7 +4519,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor
                                     ]
@@ -4556,7 +4556,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 oneOf: [
                                                     {
                                                         type: "string",
-                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                        "x-dynamic-source": "block_ids"
                                                     },
                                                     commonSchemas.block_descriptor
                                                 ]
@@ -4589,7 +4589,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor
                                     ]
@@ -4618,7 +4618,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor
                                             ]
@@ -4630,7 +4630,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor
                                     ]
@@ -4640,7 +4640,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor
                                     ]
@@ -4656,7 +4656,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         oneOf: [
                                             {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                "x-dynamic-source": "block_ids"
                                             },
                                             commonSchemas.block_descriptor
                                         ]
@@ -4687,7 +4687,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor
                                             ]
@@ -4715,7 +4715,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor
                                     ]
@@ -4798,7 +4798,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 log_decoration_feature: {
                                     description: "La Feature de décoration du tronc de peuplier.",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.feature_ids
+                                    "x-dynamic-source": "feature_ids"
                                 }
                             }
                         },
@@ -4840,7 +4840,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor
                                     ]
@@ -4850,7 +4850,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor
                                     ]
@@ -4878,7 +4878,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la Feature. Doit être de la forme 'namespace:feature_id' où feature_id doit correspondre au nom du fichier.",
                                     type: "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_feature_ids
+                                    "x-dynamic-source": DynamicSource.game("feature_ids")
                                 }
                             }
                         },
@@ -4887,7 +4887,7 @@ const baseSchema: MinecraftJsonSchema = {
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                    "x-dynamic-source": "block_ids"
                                 },
                                 commonSchemas.block_descriptor
                             ]
@@ -4926,7 +4926,7 @@ const baseSchema: MinecraftJsonSchema = {
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                    "x-dynamic-source": "block_ids"
                                 },
                                 commonSchemas.block_descriptor
                             ]
@@ -4952,7 +4952,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la Feature. Doit être de la forme 'namespace:feature_id' où feature_id doit correspondre au nom du fichier.",
                                     type: "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_feature_ids
+                                    "x-dynamic-source": DynamicSource.game("feature_ids")
                                 }
                             }
                         },
@@ -4963,7 +4963,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     },
                                     commonSchemas.block_descriptor
                                 ]
@@ -4974,7 +4974,7 @@ const baseSchema: MinecraftJsonSchema = {
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                    "x-dynamic-source": "block_ids"
                                 },
                                 commonSchemas.block_descriptor
                             ]
@@ -4982,7 +4982,7 @@ const baseSchema: MinecraftJsonSchema = {
                         vegetation_feature: {
                             description: "La Feature qui sera placée par le patch.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.feature_ids
+                            "x-dynamic-source": "feature_ids"
                         },
                         surface: {
                             description: "Détermine si un patch de végétation poussera du plafond ou du sol.",
@@ -5038,7 +5038,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la Feature. Doit être de la forme 'namespace:feature_id' où feature_id doit correspondre au nom du fichier.",
                                     type: "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_feature_ids
+                                    "x-dynamic-source": DynamicSource.game("feature_ids")
                                 }
                             }
                         },
@@ -5052,7 +5052,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 items: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.feature_ids
+                                        "x-dynamic-source": "feature_ids"
                                     },
                                     {
                                         type: "number"
@@ -5081,14 +5081,14 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la Feature. Doit être de la forme 'namespace:feature_id' où feature_id doit correspondre au nom du fichier.",
                                     type: "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_feature_ids
+                                    "x-dynamic-source": DynamicSource.game("feature_ids")
                                 }
                             }
                         },
                         places_feature: {
                             description: "La Feature à placer.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.feature_ids
+                            "x-dynamic-source": "feature_ids"
                         },
                         min_required_upward_height_diff: {
                             description: "Spécifie la différence de hauteur minimale requise vers le haut",
@@ -5131,7 +5131,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la Feature. Doit être de la forme 'namespace:feature_id' où feature_id doit correspondre au nom du fichier.",
                                     type: "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_feature_ids
+                                    "x-dynamic-source": DynamicSource.game("feature_ids")
                                 }
                             }
                         },
@@ -5140,7 +5140,7 @@ const baseSchema: MinecraftJsonSchema = {
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                    "x-dynamic-source": "block_ids"
                                 },
                                 commonSchemas.block_descriptor
                             ]
@@ -5174,7 +5174,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la Feature. Doit être de la forme 'namespace:feature_id' où feature_id doit correspondre au nom du fichier.",
                                     type: "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_feature_ids
+                                    "x-dynamic-source": DynamicSource.game("feature_ids")
                                 }
                             }
                         },
@@ -5183,7 +5183,7 @@ const baseSchema: MinecraftJsonSchema = {
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                    "x-dynamic-source": "block_ids"
                                 },
                                 commonSchemas.block_descriptor
                             ]
@@ -5199,7 +5199,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     },
                                     commonSchemas.block_descriptor
                                 ]
@@ -5230,7 +5230,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la Feature. Doit être de la forme 'namespace:feature_id' où feature_id doit correspondre au nom du fichier.",
                                     type: "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_feature_ids
+                                    "x-dynamic-source": DynamicSource.game("feature_ids")
                                 }
                             }
                         },
@@ -5245,7 +5245,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     places_feature: {
                                         description: "La Feature à placer.",
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.feature_ids
+                                        "x-dynamic-source": "feature_ids"
                                     },
                                     condition: {
                                         description: "La condition Molang à évaluer pour placer la feature.",
@@ -5286,7 +5286,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "L'identifiant de la Feature. Doit être de la forme 'namespace:feature_id' où feature_id doit correspondre au nom du fichier.",
                                     type: "string",
                                     pattern: schemaPatterns.identifier_with_namespace,
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_feature_ids
+                                    "x-dynamic-source": DynamicSource.game("feature_ids")
                                 }
                             }
                         },
@@ -5295,7 +5295,7 @@ const baseSchema: MinecraftJsonSchema = {
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                    "x-dynamic-source": "block_ids"
                                 },
                                 commonSchemas.block_descriptor
                             ]
@@ -5305,7 +5305,7 @@ const baseSchema: MinecraftJsonSchema = {
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                    "x-dynamic-source": "block_ids"
                                 },
                                 commonSchemas.block_descriptor
                             ]
@@ -5315,7 +5315,7 @@ const baseSchema: MinecraftJsonSchema = {
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                    "x-dynamic-source": "block_ids"
                                 },
                                 commonSchemas.block_descriptor
                             ]
@@ -5325,7 +5325,7 @@ const baseSchema: MinecraftJsonSchema = {
                             oneOf: [
                                 {
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                    "x-dynamic-source": "block_ids"
                                 },
                                 commonSchemas.block_descriptor
                             ]
@@ -5360,7 +5360,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     },
                                     commonSchemas.block_descriptor
                                 ]
@@ -5373,7 +5373,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 oneOf: [
                                     {
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                        "x-dynamic-source": "block_ids"
                                     },
                                     commonSchemas.block_descriptor
                                 ]
@@ -5410,14 +5410,14 @@ const versionedChanges: SchemaChange[] = [
                                             description: "L'identifiant de la Feature. Doit être de la forme 'namespace:feature_id' où feature_id doit correspondre au nom du fichier.",
                                             type: "string",
                                             pattern: schemaPatterns.identifier_with_namespace,
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_feature_ids
+                                            "x-dynamic-source": DynamicSource.game("feature_ids")
                                         }
                                     }
                                 },
                                 places_feature: {
                                     description: "La Feature à placer.`",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.feature_ids
+                                    "x-dynamic-source": "feature_ids"
                                 },
                                 project_input_to_floor: {
                                     description: "Si vrai, projette l'entrée de la Feature sur le sol avant de placer la Feature. Si faux ou non défini, l'entrée de la Feature est utilisée telle quelle.",
@@ -5608,7 +5608,7 @@ const versionedChanges: SchemaChange[] = [
                                             description: "L'identifiant de la Feature. Doit être de la forme 'namespace:feature_id' où feature_id doit correspondre au nom du fichier.",
                                             type: "string",
                                             pattern: schemaPatterns.identifier_with_namespace,
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_feature_ids
+                                            "x-dynamic-source": DynamicSource.game("feature_ids")
                                         }
                                     }
                                 },
@@ -5617,7 +5617,7 @@ const versionedChanges: SchemaChange[] = [
                                     oneOf: [
                                         {
                                             type: "string",
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                            "x-dynamic-source": "block_ids"
                                         },
                                         commonSchemas.block_descriptor,
                                         {
@@ -5631,7 +5631,7 @@ const versionedChanges: SchemaChange[] = [
                                                         oneOf: [
                                                             {
                                                                 type: "string",
-                                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                "x-dynamic-source": "block_ids"
                                                             },
                                                             commonSchemas.block_descriptor
                                                         ]
@@ -5672,7 +5672,7 @@ const versionedChanges: SchemaChange[] = [
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor,
                                                 {
@@ -5686,7 +5686,7 @@ const versionedChanges: SchemaChange[] = [
                                                                 oneOf: [
                                                                     {
                                                                         type: "string",
-                                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                        "x-dynamic-source": "block_ids"
                                                                     },
                                                                     commonSchemas.block_descriptor
                                                                 ]
@@ -5705,7 +5705,7 @@ const versionedChanges: SchemaChange[] = [
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor,
                                                 {
@@ -5719,7 +5719,7 @@ const versionedChanges: SchemaChange[] = [
                                                                 oneOf: [
                                                                     {
                                                                         type: "string",
-                                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                        "x-dynamic-source": "block_ids"
                                                                     },
                                                                     commonSchemas.block_descriptor
                                                                 ]
@@ -5738,7 +5738,7 @@ const versionedChanges: SchemaChange[] = [
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor,
                                                 {
@@ -5752,7 +5752,7 @@ const versionedChanges: SchemaChange[] = [
                                                                 oneOf: [
                                                                     {
                                                                         type: "string",
-                                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                        "x-dynamic-source": "block_ids"
                                                                     },
                                                                     commonSchemas.block_descriptor
                                                                 ]
@@ -5771,7 +5771,7 @@ const versionedChanges: SchemaChange[] = [
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor,
                                                 {
@@ -5785,7 +5785,7 @@ const versionedChanges: SchemaChange[] = [
                                                                 oneOf: [
                                                                     {
                                                                         type: "string",
-                                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                        "x-dynamic-source": "block_ids"
                                                                     },
                                                                     commonSchemas.block_descriptor
                                                                 ]
@@ -5804,7 +5804,7 @@ const versionedChanges: SchemaChange[] = [
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor,
                                                 {
@@ -5818,7 +5818,7 @@ const versionedChanges: SchemaChange[] = [
                                                                 oneOf: [
                                                                     {
                                                                         type: "string",
-                                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                        "x-dynamic-source": "block_ids"
                                                                     },
                                                                     commonSchemas.block_descriptor
                                                                 ]
@@ -5837,7 +5837,7 @@ const versionedChanges: SchemaChange[] = [
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor,
                                                 {
@@ -5851,7 +5851,7 @@ const versionedChanges: SchemaChange[] = [
                                                                 oneOf: [
                                                                     {
                                                                         type: "string",
-                                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                        "x-dynamic-source": "block_ids"
                                                                     },
                                                                     commonSchemas.block_descriptor
                                                                 ]
@@ -5870,7 +5870,7 @@ const versionedChanges: SchemaChange[] = [
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor,
                                                 {
@@ -5884,7 +5884,7 @@ const versionedChanges: SchemaChange[] = [
                                                                 oneOf: [
                                                                     {
                                                                         type: "string",
-                                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                        "x-dynamic-source": "block_ids"
                                                                     },
                                                                     commonSchemas.block_descriptor
                                                                 ]
@@ -5903,7 +5903,7 @@ const versionedChanges: SchemaChange[] = [
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor,
                                                 {
@@ -5917,7 +5917,7 @@ const versionedChanges: SchemaChange[] = [
                                                                 oneOf: [
                                                                     {
                                                                         type: "string",
-                                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                        "x-dynamic-source": "block_ids"
                                                                     },
                                                                     commonSchemas.block_descriptor
                                                                 ]
@@ -5936,7 +5936,7 @@ const versionedChanges: SchemaChange[] = [
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor,
                                                 {
@@ -5950,7 +5950,7 @@ const versionedChanges: SchemaChange[] = [
                                                                 oneOf: [
                                                                     {
                                                                         type: "string",
-                                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                        "x-dynamic-source": "block_ids"
                                                                     },
                                                                     commonSchemas.block_descriptor
                                                                 ]
@@ -5973,7 +5973,7 @@ const versionedChanges: SchemaChange[] = [
                                         oneOf: [
                                             {
                                                 type: "string",
-                                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                "x-dynamic-source": "block_ids"
                                             },
                                             commonSchemas.block_descriptor
                                         ]
@@ -5992,7 +5992,7 @@ const versionedChanges: SchemaChange[] = [
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor,
                                                 {
@@ -6006,7 +6006,7 @@ const versionedChanges: SchemaChange[] = [
                                                                 oneOf: [
                                                                     {
                                                                         type: "string",
-                                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                        "x-dynamic-source": "block_ids"
                                                                     },
                                                                     commonSchemas.block_descriptor
                                                                 ]
@@ -6025,7 +6025,7 @@ const versionedChanges: SchemaChange[] = [
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor,
                                                 {
@@ -6039,7 +6039,7 @@ const versionedChanges: SchemaChange[] = [
                                                                 oneOf: [
                                                                     {
                                                                         type: "string",
-                                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                        "x-dynamic-source": "block_ids"
                                                                     },
                                                                     commonSchemas.block_descriptor
                                                                 ]
@@ -6058,7 +6058,7 @@ const versionedChanges: SchemaChange[] = [
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor,
                                                 {
@@ -6072,7 +6072,7 @@ const versionedChanges: SchemaChange[] = [
                                                                 oneOf: [
                                                                     {
                                                                         type: "string",
-                                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                        "x-dynamic-source": "block_ids"
                                                                     },
                                                                     commonSchemas.block_descriptor
                                                                 ]
@@ -6091,7 +6091,7 @@ const versionedChanges: SchemaChange[] = [
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor,
                                                 {
@@ -6105,7 +6105,7 @@ const versionedChanges: SchemaChange[] = [
                                                                 oneOf: [
                                                                     {
                                                                         type: "string",
-                                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                        "x-dynamic-source": "block_ids"
                                                                     },
                                                                     commonSchemas.block_descriptor
                                                                 ]
@@ -6124,7 +6124,7 @@ const versionedChanges: SchemaChange[] = [
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor,
                                                 {
@@ -6138,7 +6138,7 @@ const versionedChanges: SchemaChange[] = [
                                                                 oneOf: [
                                                                     {
                                                                         type: "string",
-                                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                        "x-dynamic-source": "block_ids"
                                                                     },
                                                                     commonSchemas.block_descriptor
                                                                 ]
@@ -6157,7 +6157,7 @@ const versionedChanges: SchemaChange[] = [
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor,
                                                 {
@@ -6171,7 +6171,7 @@ const versionedChanges: SchemaChange[] = [
                                                                 oneOf: [
                                                                     {
                                                                         type: "string",
-                                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                        "x-dynamic-source": "block_ids"
                                                                     },
                                                                     commonSchemas.block_descriptor
                                                                 ]
@@ -6190,7 +6190,7 @@ const versionedChanges: SchemaChange[] = [
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor,
                                                 {
@@ -6204,7 +6204,7 @@ const versionedChanges: SchemaChange[] = [
                                                                 oneOf: [
                                                                     {
                                                                         type: "string",
-                                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                        "x-dynamic-source": "block_ids"
                                                                     },
                                                                     commonSchemas.block_descriptor
                                                                 ]
@@ -6223,7 +6223,7 @@ const versionedChanges: SchemaChange[] = [
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor,
                                                 {
@@ -6237,7 +6237,7 @@ const versionedChanges: SchemaChange[] = [
                                                                 oneOf: [
                                                                     {
                                                                         type: "string",
-                                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                        "x-dynamic-source": "block_ids"
                                                                     },
                                                                     commonSchemas.block_descriptor
                                                                 ]
@@ -6256,7 +6256,7 @@ const versionedChanges: SchemaChange[] = [
                                             oneOf: [
                                                 {
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                    "x-dynamic-source": "block_ids"
                                                 },
                                                 commonSchemas.block_descriptor,
                                                 {
@@ -6270,7 +6270,7 @@ const versionedChanges: SchemaChange[] = [
                                                                 oneOf: [
                                                                     {
                                                                         type: "string",
-                                                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                        "x-dynamic-source": "block_ids"
                                                                     },
                                                                     commonSchemas.block_descriptor
                                                                 ]

@@ -1,4 +1,4 @@
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
+import { DynamicSource } from "../../shared/DynamicSource";
 import { schemaPatterns } from "../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema, SchemaChange } from "../../../common/types/VersionedSchema";
@@ -29,7 +29,7 @@ const baseSchema: MinecraftJsonSchema = {
                             description: "L'identifiant de cet Attachable. Cet Attachable sera associé automatiquement à l'Item avec le même identifiant.",
                             type: "string",
                             pattern: schemaPatterns.identifier_with_namespace,
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_attachable_ids
+                            "x-dynamic-source": DynamicSource.game("attachable_ids")
                         },
                         materials: {
                             description: "Les Materiels à référencer pour cet Attachable.",
@@ -57,18 +57,18 @@ const baseSchema: MinecraftJsonSchema = {
                                 default: {
                                     description: "La Texture par défaut de l'Attachable.",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.texture_file_paths
+                                    "x-dynamic-source": "texture_paths"
                                 },
                                 enchanted: {
                                     description: "La Texture enchantée de l'Attachable. \n Type: `String`",
                                     type: "string",
                                     examples: ["textures/misc/enchanted_item_glint", "textures/misc/enchanted_actor_glint"],
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.texture_file_paths
+                                    "x-dynamic-source": "texture_paths"
                                 }
                             },
                             additionalProperties: {
                                 type: "string",
-                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.texture_file_paths
+                                "x-dynamic-source": "texture_paths"
                             }
                         },
                         geometry: {
@@ -78,7 +78,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 default: {
                                     description: "Le Modèle par défaut de l'Attachable.",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.model_ids
+                                    "x-dynamic-source": "model_ids"
                                 }
                             },
                             additionalProperties: {
@@ -92,7 +92,7 @@ const baseSchema: MinecraftJsonSchema = {
                             additionalProperties: {
                                 type: "string",
                                 pattern: [schemaPatterns.animation_identifier, schemaPatterns.animation_controller_identifier],
-                                "x-dynamic-examples-source": [dynamicExamplesSourceKeys.resource_animation_ids, dynamicExamplesSourceKeys.resource_animation_controller_ids]
+                                "x-dynamic-source": ["resource_animation_ids", "resource_animation_controller_ids"]
                             }
                         },
                         render_controllers: {
@@ -104,7 +104,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         type: "string",
                                         pattern: schemaPatterns.render_controller_identifier,
                                         examples: ["controller.render.armor", "controller.render.item_default"],
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.render_controller_ids
+                                        "x-dynamic-source": "render_controller_ids"
                                     },
                                     {
                                         type: "object",
@@ -112,7 +112,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             pattern: "^controller\\.render\\..*",
                                             examples: ["controller.render.armor", "controller.render.item_default"],
-                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.render_controller_ids
+                                            "x-dynamic-source": "render_controller_ids"
                                         },
                                         additionalProperties: {
                                             type: "string"

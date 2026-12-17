@@ -1,4 +1,4 @@
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
+import { DynamicSource } from "../../shared/DynamicSource";
 import { schemaPatterns } from "../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema, SchemaChange } from "../../../common/types/VersionedSchema";
@@ -28,7 +28,7 @@ const baseSchema: MinecraftJsonSchema = {
                         identifier: {
                             description: "L'identifiant du biome.",
                             type: "string",
-                            "x-dynamic-examples-source": [dynamicExamplesSourceKeys.biome_ids, dynamicExamplesSourceKeys.vanilla_biome_ids_without_namespace]
+                            "x-dynamic-source": ["biome_ids", DynamicSource.vanilla("biome_ids", { stripNamespace: true })]
                         }
                     }
                 },
@@ -77,7 +77,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 fog_identifier: {
                                     description: "Identifier du brouillard à utiliser.",
                                     type: "string",
-                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.fog_ids
+                                    "x-dynamic-source": "fog_ids"
                                 }
                             }
                         },
@@ -241,7 +241,7 @@ const versionedChanges: SchemaChange[] = [
                             description: "Identifiant de l'atmosphère à utiliser.",
                             default: "minecraft:default_atmospherics",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.atmosphere_settings_ids
+                            "x-dynamic-source": "atmosphere_settings_ids"
                         }
                     }
                 }
@@ -252,7 +252,7 @@ const versionedChanges: SchemaChange[] = [
                 value: {
                     description: "Définit la musique à jouer dans le biome. Si ce n'est pas définit ou si la musique n'est pas trouvée, une musique par défaut détérminée par la dimension sera jouée. Si des strings vides sont fournies, aucune musique ne sera jouée. La référence doit être une musique définie dans le fichier `music_definitions.json`. Les sons doivent êtres de type `.ogg`.",
                     type: "string",
-                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.music_references
+                    "x-dynamic-source": "music_references"
                 }
             },
             {
@@ -267,7 +267,7 @@ const versionedChanges: SchemaChange[] = [
                             description: "Identifiant du color grading à utiliser.",
                             default: "minecraft:default_color_grading",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.color_grading_settings_ids
+                            "x-dynamic-source": "color_grading_settings_ids"
                         }
                     }
                 }
@@ -313,7 +313,7 @@ const versionedChanges: SchemaChange[] = [
                         lighting_identifier: {
                             description: "Identifiant des paramètres d'éclairage à utiliser.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.lighting_settings_ids
+                            "x-dynamic-source": "lighting_settings_ids"
                         }
                     }
                 }
@@ -329,7 +329,7 @@ const versionedChanges: SchemaChange[] = [
                         water_identifier: {
                             description: "Identifiant des paramètres d'eau à utiliser.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.water_settings_ids
+                            "x-dynamic-source": "water_settings_ids"
                         }
                     }
                 }
@@ -346,7 +346,7 @@ const versionedChanges: SchemaChange[] = [
                     description: "L'identifiant du biome.",
                     type: "string",
                     pattern: schemaPatterns.identifier_with_namespace,
-                    "x-dynamic-examples-source": [dynamicExamplesSourceKeys.biome_ids]
+                    "x-dynamic-source": ["biome_ids"]
                 }
             }
         ]
@@ -494,7 +494,7 @@ const versionedChanges: SchemaChange[] = [
                         cubemap_identifier: {
                             description: "Identifiant des paramètres de cubemap à utiliser.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.cubemap_settings_ids
+                            "x-dynamic-source": "cubemap_settings_ids"
                         }
                     }
                 }

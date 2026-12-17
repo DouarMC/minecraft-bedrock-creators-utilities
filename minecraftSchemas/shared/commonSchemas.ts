@@ -1,5 +1,5 @@
 import { MinecraftJsonSchema } from "../../common/types/MinecraftJsonSchema";
-import { dynamicExamplesSourceKeys, schemaEnums } from "./schemaEnums";
+import { schemaEnums } from "./schemaEnums";
 
 // Fonction helper pour créer les schémas avec références
 function createCommonSchemas() {
@@ -16,7 +16,7 @@ function createCommonSchemas() {
             name: {
                 description: "L'identifiant du bloc.",
                 type: "string",
-                "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                "x-dynamic-source": "block_ids"
             },
             states: {
                 description: "Les états du bloc.",
@@ -43,7 +43,7 @@ function createCommonSchemas() {
             name: {
                 description: "L'identifiant de l'item.",
                 type: "string",
-                "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                "x-dynamic-source": "item_ids"
             },
             data: {
                 description: "La valeur aux value de l'item.",
@@ -331,7 +331,7 @@ export function getCommonDefinitions(): Record<string, MinecraftJsonSchema> {
                         value: {
                             description: "La valeur à comparer (type varie selon le test)",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.biome_tags
+                            "x-dynamic-source": "biome_tags"
                         }
                     }
                 },
@@ -419,7 +419,7 @@ export function getCommonDefinitions(): Record<string, MinecraftJsonSchema> {
                         value: {
                             description: "La valeur à comparer (type varie selon le test)",
                             type: "string",
-                            "x-dynamic-examples-source": schemaEnums.entity_damage_causes
+                            "x-dynamic-source": schemaEnums.entity_damage_causes
                         }
                     }
                 },
@@ -449,7 +449,7 @@ export function getCommonDefinitions(): Record<string, MinecraftJsonSchema> {
                         value: {
                             description: "La valeur à comparer (type varie selon le test)",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_ids
+                            "x-dynamic-source": "item_ids"
                         },
                         domain: {
                             description: "Le domaine de l'équipement (hand, head, torso, leg, feet, armor, body)",
@@ -486,7 +486,7 @@ export function getCommonDefinitions(): Record<string, MinecraftJsonSchema> {
                         value: {
                             description: "La valeur à comparer (type varie selon le test)",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.item_tags
+                            "x-dynamic-source": "item_tags"
                         },
                         domain: {
                             description: "Le domaine de l'équipement (hand, head, torso, leg, feet, armor, body)",
@@ -595,7 +595,7 @@ export function getCommonDefinitions(): Record<string, MinecraftJsonSchema> {
                         value: {
                             description: "La valeur à comparer (type varie selon le test)",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.effect_ids
+                            "x-dynamic-source": "effect_ids"
                         }
                     }
                 },
@@ -656,7 +656,7 @@ export function getCommonDefinitions(): Record<string, MinecraftJsonSchema> {
                         value: {
                             description: "La valeur à comparer (type varie selon le test)",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                            "x-dynamic-source": "block_ids"
                         }
                     }
                 },
@@ -719,7 +719,7 @@ export function getCommonDefinitions(): Record<string, MinecraftJsonSchema> {
                         value: {
                             description: "La valeur à comparer (type varie selon le test)",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.biome_ids
+                            "x-dynamic-source": "biome_ids"
                         }
                     }
                 },

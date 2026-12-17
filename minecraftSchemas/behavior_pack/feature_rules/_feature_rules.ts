@@ -1,5 +1,5 @@
 import { commonSchemas, getCommonDefinitions } from "../../shared/commonSchemas";
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
+import { DynamicSource } from "../../shared/DynamicSource";
 import { schemaPatterns } from "../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../../common/types/VersionedSchema";
@@ -32,12 +32,12 @@ const baseSchema: MinecraftJsonSchema = {
                             description: "L'identifiant de la Feature Rules. Est de la forme `namespace:name` où name doit correspondre au nom du fichier.",
                             type: "string",
                             pattern: schemaPatterns.identifier_with_namespace,
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_feature_rules_ids
+                            "x-dynamic-source": DynamicSource.game("feature_rules_ids")
                         },
                         places_feature: {
                             description: "L'identifiant de la Feature à placer.",
                             type: "string",
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.feature_ids
+                            "x-dynamic-source": "feature_ids"
                         }
                     }
                 },

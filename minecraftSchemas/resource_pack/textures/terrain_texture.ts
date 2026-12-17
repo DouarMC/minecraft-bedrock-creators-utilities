@@ -1,4 +1,4 @@
-import { dynamicExamplesSourceKeys } from "../../shared/schemaEnums";
+import { DynamicSource } from "../../shared/DynamicSource";
 import { schemaPatterns } from "../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../../common/types/VersionedSchema";
@@ -42,7 +42,7 @@ const baseSchema: MinecraftJsonSchema = {
             description: "Contient les références de textures pour les blocs.",
             type: "object",
             propertyNames: {
-                "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_block_texture_references
+                "x-dynamic-source": DynamicSource.game("block_texture_references")
             },
             additionalProperties: {
                 type: "object",
@@ -58,7 +58,7 @@ const baseSchema: MinecraftJsonSchema = {
                         oneOf: [
                             {
                                 type: "string",
-                                "x-dynamic-examples-source": dynamicExamplesSourceKeys.texture_file_paths
+                                "x-dynamic-source": "texture_paths"
                             },
                             {
                                 type: "object",
@@ -67,7 +67,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     path: {
                                         description: "Le chemin d'accès de la Texture.",
                                         type: "string",
-                                        "x-dynamic-examples-source": dynamicExamplesSourceKeys.texture_file_paths
+                                        "x-dynamic-source": "texture_paths"
                                     },
                                     overlay_color: {
                                         description: "Ajoute une couleur par-dessus la texture, en utilisant la transparence de la texture pour doser l'intensité de la couleur. Rend la texture finale totalement opaque, même si la texture d'origine était transparente.",
@@ -113,7 +113,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 path: {
                                                     description: "Le chemin d'accès de la Texture.",
                                                     type: "string",
-                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.texture_file_paths
+                                                    "x-dynamic-source": "texture_paths"
                                                 },
                                                 overlay_color: {
                                                     description: "Ajoute une couleur par-dessus la texture, en utilisant la transparence de la texture pour doser l'intensité de la couleur. Rend la texture finale totalement opaque, même si la texture d'origine était transparente.",

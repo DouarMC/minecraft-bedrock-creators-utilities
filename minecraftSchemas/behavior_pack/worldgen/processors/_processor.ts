@@ -1,5 +1,5 @@
 import { commonSchemas } from "../../../shared/commonSchemas";
-import { dynamicExamplesSourceKeys } from "../../../shared/schemaEnums";
+import { DynamicSource } from "../../../shared/DynamicSource";
 import { schemaPatterns } from "../../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../../../common/types/VersionedSchema";
@@ -30,7 +30,7 @@ const baseSchema: MinecraftJsonSchema = {
                             description: "L'identifiant de la liste de processeurs. Cet identifiant peut être référencé par les Template Pools lors de l'appariement des processeurs avec les Modèles de Structure.",
                             type: "string",
                             pattern: schemaPatterns.identifier_with_namespace,
-                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.data_driven_processor_ids
+                            "x-dynamic-source": DynamicSource.game("processor_ids")
                         }
                     }
                 },
@@ -87,7 +87,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                 block: {
                                                                     description: "Le bloc à évaluer.",
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 }
                                                             }
                                                         },
@@ -106,7 +106,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                 block: {
                                                                     description: "Le bloc à évaluer.",
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 probability: {
                                                                     description: "Probabilité d'évaluation à vrai lorsque le bloc correspond.",
@@ -151,7 +151,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     oneOf: [
                                                                         {
                                                                             type: "string",
-                                                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                            "x-dynamic-source": "block_ids"
                                                                         },
                                                                         commonSchemas.block_descriptor
                                                                     ]
@@ -175,7 +175,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     oneOf: [
                                                                         {
                                                                             type: "string",
-                                                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                            "x-dynamic-source": "block_ids"
                                                                         },
                                                                         commonSchemas.block_descriptor
                                                                     ]
@@ -216,7 +216,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                 loot_table: {
                                                                     description: "La table de butin à ajouter.",
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.loot_table_file_paths
+                                                                    "x-dynamic-source": "loot_table_paths"
                                                                 }
                                                             }
                                                         }
@@ -254,7 +254,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                 block: {
                                                                     description: "Le bloc à évaluer.",
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 }
                                                             }
                                                         },
@@ -273,7 +273,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                 block: {
                                                                     description: "Le bloc à évaluer.",
                                                                     type: "string",
-                                                                    "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                    "x-dynamic-source": "block_ids"
                                                                 },
                                                                 probability: {
                                                                     description: "Probabilité d'évaluation à vrai lorsque le bloc correspond.",
@@ -318,7 +318,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     oneOf: [
                                                                         {
                                                                             type: "string",
-                                                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                            "x-dynamic-source": "block_ids"
                                                                         },
                                                                         commonSchemas.block_descriptor
                                                                     ]
@@ -342,7 +342,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     oneOf: [
                                                                         {
                                                                             type: "string",
-                                                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                                            "x-dynamic-source": "block_ids"
                                                                         },
                                                                         commonSchemas.block_descriptor
                                                                     ]
@@ -411,7 +411,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     oneOf: [
                                                         {
                                                             type: "string",
-                                                            "x-dynamic-examples-source": dynamicExamplesSourceKeys.block_ids
+                                                            "x-dynamic-source": "block_ids"
                                                         },
                                                         commonSchemas.block_descriptor
                                                     ]
