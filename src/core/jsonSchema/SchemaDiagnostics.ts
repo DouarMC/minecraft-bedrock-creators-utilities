@@ -26,6 +26,12 @@ export class SchemaDiagnostics {
     }
 
     public static toDiagnostics(result: ValidationResult, severity: vscode.DiagnosticSeverity): vscode.Diagnostic[] {
-        return result.problems.map(problem => new vscode.Diagnostic(problem.location, problem.message, problem.severity || severity));
+        return result.problems.map(problem => {
+            const diagnostic = new vscode.Diagnostic(problem.location, problem.message, problem.severity ?? severity);
+            if (problem.tags) {
+                diagnostic.tags = problem.tags;
+            }
+            return diagnostic;
+        });
     }
 }

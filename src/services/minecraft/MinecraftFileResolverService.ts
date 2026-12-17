@@ -1,5 +1,6 @@
 import * as path from 'path';
 import * as vscode from 'vscode';
+import { ExtensionLogger } from '../logging/ExtensionLogger';
 import * as JsonParser from 'jsonc-parser';
 import { minimatch } from 'minimatch';
 import { MinecraftFileType } from '../../core/minecraft/fileTypes/MinecraftFileType';
@@ -89,13 +90,13 @@ export class MinecraftFileResolverService implements vscode.Disposable {
      */
     public async resolveFileType(fileUri: vscode.Uri): Promise<MinecraftFileType | undefined> {
         if (!await VscodeUtils.isFile(fileUri)) {
-            console.log("L'URI fourni ne correspond pas à un fichier.", fileUri.fsPath);
+            ExtensionLogger.warn(`L'URI fourni ne correspond pas à un fichier : ${fileUri.fsPath}`);
             return undefined;
         }
 
         const pack = await this.resolvePack(fileUri);
         if (!pack) {
-            console.log("Ce fichier ne fait partie d'aucun pack Minecraft connu (pas de manifest).");
+            ExtensionLogger.info("Ce fichier ne fait partie d'aucun pack Minecraft connu (pas de manifest).");
             return undefined;
         }
 
@@ -108,7 +109,7 @@ export class MinecraftFileResolverService implements vscode.Disposable {
             }
         }
 
-        console.log("Aucun type de fichier Minecraft ne correspond à ce fichier :", relativePath);
+        ExtensionLogger.info(`Aucun type de fichier Minecraft ne correspond à ce fichier : ${relativePath}`);
         return undefined;
     }
 
@@ -205,7 +206,7 @@ export class MinecraftFileResolverService implements vscode.Disposable {
         }
 
         if (!(target instanceof AddonMinecraftProject)) {
-            console.warn("Le projet fourni n'est pas un AddonMinecraftProject. Impossible de récupérer les fichiers data-driven.");
+            ExtensionLogger.warn("Le projet fourni n'est pas un AddonMinecraftProject. Impossible de récupérer les fichiers data-driven.");
             return [];
         }
 
@@ -285,7 +286,7 @@ export class MinecraftFileResolverService implements vscode.Disposable {
                     }
                 }
             } catch (error) {
-                console.error(`Erreur lors de la lecture du répertoire ${currentUri.fsPath}:`, error);
+                ExtensionLogger.error(`Erreur lors de la lecture du répertoire ${currentUri.fsPath}`, error);
             }
         };
 

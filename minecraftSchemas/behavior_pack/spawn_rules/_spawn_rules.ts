@@ -1,4 +1,4 @@
-import { commonSchemas } from "../../shared/commonSchemas";
+import { CommonSchemas } from "../../shared/CommonSchemas";
 import { DynamicSource } from "../../shared/DynamicSource";
 import { schemaPatterns } from "../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
@@ -49,12 +49,12 @@ const baseSchema: MinecraftJsonSchema = {
                                 description: "Ce composant permet de spécifier dans quels biomes l'entité peut apparaitre.",
                                 oneOf: [
                                     {
-                                        ...commonSchemas.minecraft_filter
+                                        ...CommonSchemas.minecraftFilter
                                     },
                                     {
                                         type: "array",
                                         items: {
-                                            ...commonSchemas.minecraft_filter
+                                            ...CommonSchemas.minecraftFilter
                                         }
                                     }
                                 ]
@@ -278,7 +278,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         type: "string",
                                         "x-dynamic-source": "block_ids"
                                     },
-                                    commonSchemas.block_descriptor,
+                                    CommonSchemas.blockDescriptor,
                                     {
                                         type: "array",
                                         items: {
@@ -287,7 +287,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor
+                                                CommonSchemas.blockDescriptor
                                             ]
                                         }
                                     }
@@ -304,7 +304,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 type: "string",
                                                 "x-dynamic-source": "block_ids"
                                             },
-                                            commonSchemas.block_descriptor,
+                                            CommonSchemas.blockDescriptor,
                                             {
                                                 type: "array",
                                                 items: {
@@ -313,7 +313,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 }
                                             }
@@ -332,7 +332,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         type: "string",
                                         "x-dynamic-source": "block_ids"
                                     },
-                                    commonSchemas.block_descriptor,
+                                    CommonSchemas.blockDescriptor,
                                     {
                                         type: "array",
                                         items: {
@@ -341,7 +341,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor
+                                                CommonSchemas.blockDescriptor
                                             ]
                                         }
                                     }

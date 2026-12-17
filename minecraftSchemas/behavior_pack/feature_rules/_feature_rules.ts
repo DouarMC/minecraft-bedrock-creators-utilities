@@ -1,11 +1,11 @@
-import { commonSchemas, getCommonDefinitions } from "../../shared/commonSchemas";
+import { CommonSchemas } from "../../shared/CommonSchemas";
 import { DynamicSource } from "../../shared/DynamicSource";
 import { schemaPatterns } from "../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema } from "../../../common/types/VersionedSchema";
 
 const baseSchema: MinecraftJsonSchema = {
-    definitions: getCommonDefinitions(),
+    definitions: CommonSchemas.getDefinitions(),
 
     description: "Ce fichier définit des règles de décoration (Feature Rules) qui servent à contrôler une décoration en l'attachant à un biome en utilisant des conditions.",
     type: "object",
@@ -67,12 +67,12 @@ const baseSchema: MinecraftJsonSchema = {
                             description: "Liste des tests de filtre pour déterminer à quels biomes cette règle sera attachée.",
                             oneOf: [
                                 {
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 {
                                     type: "array",
                                     items: {
-                                        ...commonSchemas.minecraft_filter,
+                                        ...CommonSchemas.minecraftFilter,
                                     }
                                 }
                             ]

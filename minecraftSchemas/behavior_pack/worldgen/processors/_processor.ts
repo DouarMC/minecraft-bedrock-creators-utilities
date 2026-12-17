@@ -1,4 +1,4 @@
-import { commonSchemas } from "../../../shared/commonSchemas";
+import { CommonSchemas } from "../../../shared/CommonSchemas";
 import { DynamicSource } from "../../../shared/DynamicSource";
 import { schemaPatterns } from "../../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../../common/types/MinecraftJsonSchema";
@@ -153,7 +153,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                             type: "string",
                                                                             "x-dynamic-source": "block_ids"
                                                                         },
-                                                                        commonSchemas.block_descriptor
+                                                                        CommonSchemas.blockDescriptor
                                                                     ]
                                                                 }
                                                             }
@@ -177,7 +177,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                             type: "string",
                                                                             "x-dynamic-source": "block_ids"
                                                                         },
-                                                                        commonSchemas.block_descriptor
+                                                                        CommonSchemas.blockDescriptor
                                                                     ]
                                                                 },
                                                                 probability: {
@@ -320,7 +320,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                             type: "string",
                                                                             "x-dynamic-source": "block_ids"
                                                                         },
-                                                                        commonSchemas.block_descriptor
+                                                                        CommonSchemas.blockDescriptor
                                                                     ]
                                                                 }
                                                             }
@@ -344,7 +344,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                             type: "string",
                                                                             "x-dynamic-source": "block_ids"
                                                                         },
-                                                                        commonSchemas.block_descriptor
+                                                                        CommonSchemas.blockDescriptor
                                                                     ]
                                                                 },
                                                                 probability: {
@@ -413,7 +413,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 }
                                             }

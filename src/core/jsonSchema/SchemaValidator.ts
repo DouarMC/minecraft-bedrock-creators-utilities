@@ -27,6 +27,14 @@ export class SchemaValidator {
         }
 
         if (node.type === 'property') {
+            if (schema["x-deprecated"] && node.children?.[0]) {
+                validationResult.problems.push({
+                    location: this.getNodeRange(validationContext.document, node.children[0]),
+                    severity: vscode.DiagnosticSeverity.Hint,
+                    message: `"${String(node.children[0].value)}" est obsolète.`,
+                    tags: [vscode.DiagnosticTag.Deprecated]
+                });
+            }
             this.validate(node.children![1], schema, validationResult, validationContext);
             return;
         }

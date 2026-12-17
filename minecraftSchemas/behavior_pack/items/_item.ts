@@ -1,7 +1,7 @@
 import { schemaPatterns } from "../../shared/schemaPatterns";
 import { schemaEnums } from "../../shared/schemaEnums";
 import { DynamicSource } from "../../shared/DynamicSource";
-import { commonSchemas } from "../../shared/commonSchemas";
+import { CommonSchemas } from "../../shared/CommonSchemas";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema, SchemaChange } from "../../../common/types/VersionedSchema";
 
@@ -371,7 +371,7 @@ const versionedChanges: SchemaChange[] = [
                                         type: "string",
                                         "x-dynamic-source": "block_ids"
                                     },
-                                    commonSchemas.block_descriptor
+                                    CommonSchemas.blockDescriptor
                                 ]
                             }
                         },
@@ -389,7 +389,7 @@ const versionedChanges: SchemaChange[] = [
                                         type: "string",
                                         "x-dynamic-source": "block_ids"
                                     },
-                                    commonSchemas.block_descriptor
+                                    CommonSchemas.blockDescriptor
                                 ]
                             }
                         }
@@ -463,7 +463,7 @@ const versionedChanges: SchemaChange[] = [
                                         type: "string",
                                         "x-dynamic-source": "block_ids"
                                     },
-                                    commonSchemas.block_descriptor
+                                    CommonSchemas.blockDescriptor
                                 ]
                             }
                         }
@@ -643,7 +643,7 @@ const versionedChanges: SchemaChange[] = [
                                                     type: "string",
                                                     "x-dynamic-source": "item_ids"
                                                 },
-                                                commonSchemas.item_descriptor
+                                                CommonSchemas.itemDescriptor
                                             ]
                                         }
                                     },
@@ -660,12 +660,12 @@ const versionedChanges: SchemaChange[] = [
                                                             type: "string",
                                                             "x-dynamic-source": "item_ids"
                                                         },
-                                                        commonSchemas.item_descriptor
+                                                        CommonSchemas.itemDescriptor
                                                     ]
                                                 }
                                             },
                                             repair_amount: {
-                                                markdownDescription:
+                                                description:
                                                 "**ℹ️ Expression Molang supportée.**\n\n" +
                                                 "La quantité de durabilité restaurée par l'utilisation de ces items pour réparer cet Item.",
                                                 type: "molang"
@@ -698,7 +698,7 @@ const versionedChanges: SchemaChange[] = [
                                                 type: "string",
                                                 "x-dynamic-source": "item_ids"
                                             },
-                                            commonSchemas.item_descriptor
+                                            CommonSchemas.itemDescriptor
                                         ]
                                     },
                                     use_offhand: {
@@ -1071,7 +1071,7 @@ const versionedChanges: SchemaChange[] = [
                                                 type: "string",
                                                 "x-dynamic-source": "block_ids"
                                             },
-                                            commonSchemas.block_descriptor
+                                            CommonSchemas.blockDescriptor
                                         ]
                                     },
                                     speed: {
@@ -1150,7 +1150,7 @@ const versionedChanges: SchemaChange[] = [
                 action: "add",
                 target: ["properties", "minecraft:item", "properties", "components", "properties", "minecraft:interact_button"],
                 value: {
-                    markdownDescription:
+                    description:
                     "**ℹ️ Texte traduisable**\n\n" +
                     "Définit si le bouton d'interaction doit être affiché lorsque l'Item est utilisé et peut définir quel texte doit être affiché.",
                     oneOf: [
@@ -1328,7 +1328,7 @@ const versionedChanges: SchemaChange[] = [
                 action: "add",
                 target: ["properties", "minecraft:item", "properties", "components", "properties", "minecraft:damage_absorption"],
                 value: {
-                    markdownDescription: "Permet à l'Item d'absorber les dégâts destinés au porteur de cet Item. Celà consomme de la durabilité à l'Item donc l'item doit avoir le composant `minecraft:durability`.",
+                    description: "Permet à l'Item d'absorber les dégâts destinés au porteur de cet Item. Celà consomme de la durabilité à l'Item donc l'item doit avoir le composant `minecraft:durability`.",
                     type: "object",
                     required: ["absorbable_causes"],
                     properties: {
@@ -1415,7 +1415,7 @@ const versionedChanges: SchemaChange[] = [
                 action: "add",
                 target: ["properties", "minecraft:item", "properties", "components", "properties", "minecraft:rarity"],
                 value: {
-                    markdownDescription: "Définit la rareté de l'Item. Le composant `minecraft:hover_text_color` a la priorité sur la couleur du texte de l'Item.",
+                    description: "Définit la rareté de l'Item. Le composant `minecraft:hover_text_color` a la priorité sur la couleur du texte de l'Item.",
                     oneOf: [
                         {
                             type: "string",
@@ -1448,7 +1448,7 @@ const versionedChanges: SchemaChange[] = [
                 action: "add",
                 target: ["properties", "minecraft:item", "properties", "components", "properties", "minecraft:bundle_interaction"],
                 value: {
-                    markdownDescription: "Active l'interaction de l'Item avec les items qu'il contient. L'Item doit avoir le composant `minecraft:storage_item`.",
+                    description: "Active l'interaction de l'Item avec les items qu'il contient. L'Item doit avoir le composant `minecraft:storage_item`.",
                     type: "object",
                     required: ["num_viewable_slots"],
                     properties: {
@@ -1481,7 +1481,7 @@ const versionedChanges: SchemaChange[] = [
                                         type: "string",
                                         "x-dynamic-source": "item_ids"
                                     },
-                                    commonSchemas.item_descriptor
+                                    CommonSchemas.itemDescriptor
                                 ]
                             }
                         },
@@ -1494,7 +1494,7 @@ const versionedChanges: SchemaChange[] = [
                                         type: "string",
                                         "x-dynamic-source": "item_ids"
                                     },
-                                    commonSchemas.item_descriptor
+                                    CommonSchemas.itemDescriptor
                                 ]
                             }
                         },
@@ -1546,7 +1546,7 @@ const versionedChanges: SchemaChange[] = [
                 action: "modify",
                 target: ["properties", "minecraft:item", "properties", "components", "properties", "minecraft:block_placer"],
                 value: {
-                    markdownDescription: "Permet de placer un bloc lorsque l'Item est utilisé. Si l'item ne possède pas le composant `minecraft:icon`, le bloc définit dans `block` sera utilisé comme icône de l'Item.",
+                    description: "Permet de placer un bloc lorsque l'Item est utilisé. Si l'item ne possède pas le composant `minecraft:icon`, le bloc définit dans `block` sera utilisé comme icône de l'Item.",
                     type: "object",
                     required: ["block"],
                     properties: {
@@ -1568,7 +1568,7 @@ const versionedChanges: SchemaChange[] = [
                                         type: "string",
                                         "x-dynamic-source": "block_ids"
                                     },
-                                    commonSchemas.block_descriptor
+                                    CommonSchemas.blockDescriptor
                                 ]
                             }
                         }

@@ -7,6 +7,7 @@ interface HoverInfo {
     description?: string;
     experimentalOptions?: string[];
     localized?: boolean;
+    deprecated?: boolean;
 }
 
 export class SchemaHover {
@@ -40,6 +41,9 @@ export class SchemaHover {
 
         const markdownLines: string[] = [];
         for (const info of infos) {
+            if (info?.deprecated) {
+                markdownLines.push("**Obsolète**");
+            }
             if (info?.experimentalOptions) {
                 markdownLines.push(`**Options expérimentales** : ${info.experimentalOptions.join(", ")}`);
             }
@@ -67,6 +71,10 @@ export class SchemaHover {
 
         if (schema["x-localized"]) {
             info.localized = true;
+        }
+
+        if (schema["x-deprecated"]) {
+            info.deprecated = true;
         }
 
         return Object.keys(info).length ? info : null;

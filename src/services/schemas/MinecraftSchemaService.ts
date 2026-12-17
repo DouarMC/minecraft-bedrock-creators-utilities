@@ -1,4 +1,5 @@
 import * as vscode from "vscode";
+import { ExtensionLogger } from "../logging/ExtensionLogger";
 import * as JsonParser from "jsonc-parser";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionResolver } from "../../core/minecraft/versioning/VersionResolver";
@@ -32,7 +33,7 @@ export class MinecraftSchemaService {
 
         const versionedSchema = await this.remoteDataService.fetchVersionedSchema(fileType.schemaPath);
         if (!versionedSchema) {
-            console.log(`Aucun schéma versionné trouvé pour le chemin : ${fileType.schemaPath}`);
+            ExtensionLogger.warn(`Aucun schéma versionné trouvé pour le chemin : ${fileType.schemaPath}`);
             return undefined;
         }
 

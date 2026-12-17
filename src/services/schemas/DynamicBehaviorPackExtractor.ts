@@ -1,4 +1,5 @@
 import { VersionResolver } from "../../core/minecraft/versioning/VersionResolver";
+import { ExtensionLogger } from "../logging/ExtensionLogger";
 import { DynamicFileSource, DynamicSourceReader } from "./DynamicSourceReader";
 
 /**
@@ -283,7 +284,7 @@ export class DynamicBehaviorPackExtractor {
 
                 itemIds.push(id);
             } catch (error) {
-                console.warn(`⚠️ Failed to read or parse item from ${file.toString()}:`, error);
+                ExtensionLogger.warn(`Impossible de lire ou parser l'item depuis ${file.toString()}`, error);
             }
         }
 

@@ -6,4 +6,5 @@ export interface ValidationProblem {
     severity?: vscode.DiagnosticSeverity;
     code?: ErrorCode;
     message: string;
+    tags?: vscode.DiagnosticTag[];
 }

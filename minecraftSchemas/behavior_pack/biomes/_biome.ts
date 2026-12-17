@@ -1,4 +1,4 @@
-import { commonSchemas } from "../../shared/commonSchemas";
+import { CommonSchemas } from "../../shared/CommonSchemas";
 import { DynamicSource } from "../../shared/DynamicSource";
 import { schemaPatterns } from "../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
@@ -172,7 +172,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor
+                                                CommonSchemas.blockDescriptor
                                             ]
                                         },
                                         east_slopes: {
@@ -490,7 +490,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 },
                                                 mid_material: {
@@ -500,7 +500,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 },
                                                 sea_floor_depth: {
@@ -514,7 +514,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 },
                                                 sea_material: {
@@ -524,7 +524,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 },
                                                 top_material: {
@@ -534,7 +534,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 },
                                                 type: {
@@ -558,7 +558,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 },
                                                 mid_material: {
@@ -568,7 +568,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 },
                                                 sea_floor_depth: {
@@ -582,7 +582,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 },
                                                 sea_material: {
@@ -592,7 +592,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 },
                                                 top_material: {
@@ -602,7 +602,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 },
                                                 type: {
@@ -630,7 +630,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 },
                                                 foundation_material: {
@@ -640,7 +640,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 },
                                                 hard_clay_material: {
@@ -650,7 +650,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 },
                                                 has_forest: {
@@ -664,7 +664,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 },
                                                 sea_floor_depth: {
@@ -678,7 +678,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 },
                                                 sea_material: {
@@ -688,7 +688,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 },
                                                 top_material: {
@@ -698,7 +698,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 },
                                                 type: {
@@ -722,7 +722,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 },
                                                 max_puddle_depth_below_sea_level: {
@@ -738,7 +738,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 },
                                                 sea_floor_depth: {
@@ -752,7 +752,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 },
                                                 sea_material: {
@@ -762,7 +762,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 },
                                                 top_material: {
@@ -772,7 +772,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 },
                                                 type: {
@@ -796,7 +796,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 },
                                                 ceiling_materials: {
@@ -809,7 +809,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                 type: "string",
                                                                 "x-dynamic-source": "block_ids"
                                                             },
-                                                            commonSchemas.block_descriptor
+                                                            CommonSchemas.blockDescriptor
                                                         ]
                                                     }
                                                 },
@@ -823,7 +823,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                 type: "string",
                                                                 "x-dynamic-source": "block_ids"
                                                             },
-                                                            commonSchemas.block_descriptor
+                                                            CommonSchemas.blockDescriptor
                                                         ]
                                                     }
                                                 },
@@ -834,7 +834,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 },
                                                 sea_material: {
@@ -844,7 +844,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 },
                                                 type: {
@@ -899,7 +899,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         },
                                                         foundation_material: {
@@ -909,7 +909,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         },
                                                         top_material: {
@@ -919,7 +919,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         },
                                                         mid_material: {
@@ -929,7 +929,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         },
                                                         sea_floor_material: {
@@ -939,7 +939,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         },
                                                     }
@@ -1052,7 +1052,7 @@ export const versionedSchema: VersionedSchema = {
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor
+                                                CommonSchemas.blockDescriptor
                                             ]
                                         },
                                         noise: {
@@ -1122,7 +1122,7 @@ export const versionedSchema: VersionedSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor
+                                        CommonSchemas.blockDescriptor
                                     ]
                                 }
                             },
@@ -1159,7 +1159,7 @@ export const versionedSchema: VersionedSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             mid_material: {
@@ -1169,7 +1169,7 @@ export const versionedSchema: VersionedSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             sea_floor_depth: {
@@ -1183,7 +1183,7 @@ export const versionedSchema: VersionedSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             sea_material: {
@@ -1193,7 +1193,7 @@ export const versionedSchema: VersionedSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             top_material: {
@@ -1203,7 +1203,7 @@ export const versionedSchema: VersionedSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             type: {
@@ -1227,7 +1227,7 @@ export const versionedSchema: VersionedSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             mid_material: {
@@ -1237,7 +1237,7 @@ export const versionedSchema: VersionedSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             sea_floor_depth: {
@@ -1251,7 +1251,7 @@ export const versionedSchema: VersionedSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             sea_material: {
@@ -1261,7 +1261,7 @@ export const versionedSchema: VersionedSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             top_material: {
@@ -1271,7 +1271,7 @@ export const versionedSchema: VersionedSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             type: {
@@ -1299,7 +1299,7 @@ export const versionedSchema: VersionedSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             foundation_material: {
@@ -1309,7 +1309,7 @@ export const versionedSchema: VersionedSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             hard_clay_material: {
@@ -1319,7 +1319,7 @@ export const versionedSchema: VersionedSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             has_forest: {
@@ -1333,7 +1333,7 @@ export const versionedSchema: VersionedSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             sea_floor_depth: {
@@ -1347,7 +1347,7 @@ export const versionedSchema: VersionedSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             sea_material: {
@@ -1357,7 +1357,7 @@ export const versionedSchema: VersionedSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             top_material: {
@@ -1367,7 +1367,7 @@ export const versionedSchema: VersionedSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             type: {
@@ -1391,7 +1391,7 @@ export const versionedSchema: VersionedSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             max_puddle_depth_below_sea_level: {
@@ -1407,7 +1407,7 @@ export const versionedSchema: VersionedSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             sea_floor_depth: {
@@ -1421,7 +1421,7 @@ export const versionedSchema: VersionedSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             sea_material: {
@@ -1431,7 +1431,7 @@ export const versionedSchema: VersionedSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             top_material: {
@@ -1441,7 +1441,7 @@ export const versionedSchema: VersionedSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             type: {
@@ -1465,7 +1465,7 @@ export const versionedSchema: VersionedSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             ceiling_materials: {
@@ -1478,7 +1478,7 @@ export const versionedSchema: VersionedSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 }
                                             },
@@ -1492,7 +1492,7 @@ export const versionedSchema: VersionedSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 }
                                             },
@@ -1503,7 +1503,7 @@ export const versionedSchema: VersionedSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             sea_material: {
@@ -1513,7 +1513,7 @@ export const versionedSchema: VersionedSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             type: {
@@ -1559,7 +1559,7 @@ export const versionedSchema: VersionedSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         },
                                                         noise: {
@@ -1629,7 +1629,7 @@ export const versionedSchema: VersionedSchema = {
                                                             type: "string",
                                                             "x-dynamic-source": "block_ids"
                                                         },
-                                                        commonSchemas.block_descriptor
+                                                        CommonSchemas.blockDescriptor
                                                     ]
                                                 }
                                             },

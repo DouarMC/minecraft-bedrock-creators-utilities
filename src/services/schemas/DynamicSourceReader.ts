@@ -1,4 +1,5 @@
 import * as vscode from "vscode";
+import { ExtensionLogger } from "../logging/ExtensionLogger";
 import { BrArchiveUtils } from "../../core/minecraft/BrArchiveUtils";
 import { MinecraftFileId } from "../../core/minecraft/fileTypes/MinecraftFileId";
 import { MinecraftGame } from "../../core/minecraft/models/games/MinecraftGame";
@@ -80,7 +81,7 @@ export class DynamicSourceReader {
                     }
                 }
             } catch (error) {
-                console.warn(`⚠️ Failed to read or parse ${label} from ${file.toString()}:`, error);
+                ExtensionLogger.warn(`Impossible de lire ou parser ${label} depuis ${file.toString()}`, error);
             }
         }
 

@@ -1,7 +1,7 @@
 import { schemaPatterns } from "../../shared/schemaPatterns";
 import { schemaEnums } from "../../shared/schemaEnums";
 import { DynamicSource } from "../../shared/DynamicSource";
-import { commonSchemas } from "../../shared/commonSchemas";
+import { CommonSchemas } from "../../shared/CommonSchemas";
 import { VersionedSchema, SchemaChange } from "../../../common/types/VersionedSchema";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 
@@ -1079,7 +1079,7 @@ const versionedChanges: SchemaChange[] = [
                                                     type: "string",
                                                     "x-dynamic-source": ["block_ids", DynamicSource.vanilla("block_ids", { stripNamespace: true })]
                                                 },
-                                                commonSchemas.block_descriptor
+                                                CommonSchemas.blockDescriptor
                                             ]
                                         }
                                     }
@@ -1350,7 +1350,7 @@ const versionedChanges: SchemaChange[] = [
                                                 type: "string",
                                                 "x-dynamic-source": ["block_ids", DynamicSource.vanilla("block_ids", { stripNamespace: true })]
                                             },
-                                            commonSchemas.block_descriptor
+                                            CommonSchemas.blockDescriptor
                                         ]
                                     }
                                 }
@@ -1418,7 +1418,7 @@ const versionedChanges: SchemaChange[] = [
                                         type: "string",
                                         "x-dynamic-source": "item_ids"
                                     },
-                                    commonSchemas.item_descriptor
+                                    CommonSchemas.itemDescriptor
                                 ]
                             },
                             destroy_speed: {

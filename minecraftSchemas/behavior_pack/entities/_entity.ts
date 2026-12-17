@@ -1,4 +1,4 @@
-import { commonSchemas, getCommonDefinitions } from "../../shared/commonSchemas";
+import { CommonSchemas } from "../../shared/CommonSchemas";
 import { schemaEnums } from "../../shared/schemaEnums";
 import { DynamicSource } from "../../shared/DynamicSource";
 import { schemaPatterns } from "../../shared/schemaPatterns";
@@ -6,7 +6,7 @@ import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema, SchemaChange } from "../../../common/types/VersionedSchema";
 
 const baseSchema: MinecraftJsonSchema = {
-    definitions: getCommonDefinitions(),
+    definitions: CommonSchemas.getDefinitions(),
     
     type: "object",
     required: ["format_version", "minecraft:entity"],
@@ -409,12 +409,12 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 interact_filters: {
                                     description: "Liste des conditions à remplir pour que l'Entité soit nourrie.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 pause_growth_items: {
                                     description: "Liste des items qui peuvent être donnés à l'Entité pour faire une pause dans sa croissance.",
@@ -438,7 +438,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 pause_growth: {
@@ -447,7 +447,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 }
                             }
@@ -529,7 +529,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 nuisance_filter: {
                                     description: "Filtre qui est appliqué pour déterminer si un mob peut être une nuisance.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 on_increase_sounds: {
                                     description: "Sons à jouer lorsque l'Entité est provoquée. Évalué dans l'ordre; la première condition correspondante gagne.",
@@ -585,7 +585,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 broadcast_filters: {
                                     description: "Conditions qui doivent être remplies pour que l'Entité diffuse sa colère.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 broadcast_range: {
                                     description: "Distance en blocs où les autres entités de la même définition de cette Entité deviendront en colère.",
@@ -606,7 +606,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 duration: {
@@ -621,7 +621,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 filters: {
                                     description: "Filtre qui est appliqué pour déterminer les types de mobs qui ne doivent pas être attaqués pendant que l'Entité est en colère.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 sound_interval: {
                                     description: "La plage de temps en secondes à attendre avant de rejouer le son de colère.",
@@ -689,7 +689,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 entity_filter: {
                                     description: "L'ensemble d'entités valides sur lesquelles appliquer des dégâts dans la zone.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 play_attack_sound: {
                                     description: "Définit si l'Entité doit jouer son son d'attaque lorsqu'elle attaque une cible.",
@@ -763,7 +763,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 attack_cooldown_time: {
@@ -814,7 +814,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 on_unballoon: {
@@ -823,7 +823,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 soft_distance: {
@@ -877,7 +877,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     {
                                                         type: "string"
                                                     },
-                                                    commonSchemas.entity_event_trigger
+                                                    CommonSchemas.entityEventTrigger
                                                 ]
                                             }
                                         }
@@ -893,7 +893,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     description: "Liste des sources de cassage blocs qui déclencheront l'événement. Si aucune n'est spécifiée, tous les blocs cassés déclencheront l'événement. Si aucun n'est spécifié, tous les blocs cassés déclencheront l'événement. Les élements de la liste sont sous la forme de filtres de conditions.",
                                     type: "array",
                                     items: {
-                                        ...commonSchemas.minecraft_filter
+                                        ...CommonSchemas.minecraftFilter
                                     }
                                 },
                             }
@@ -1096,7 +1096,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         "x-dynamic-source": "entity_ids"
                                     },
                                     additionalProperties: {
-                                        ...commonSchemas.entity_event_trigger
+                                        ...CommonSchemas.entityEventTrigger
                                     }
                                 },
                                 causes_pregnancy: {
@@ -1140,7 +1140,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 love_filters: {
                                     description: "Les filtres à exécuter lors de la tentative de tomber amoureux.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 require_full_health: {
                                     description: "Définit si l'Entité doit être en pleine santé pour se reproduire.",
@@ -1286,7 +1286,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 celebration_targets: {
                                     description: "Liste des conditions que la cible d'une chasse doit satisfaire pour initier la célébration.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 celebrate_sound: {
                                     description: "L'événement sonore à jouer lorsque l'Entité célèbre.",
@@ -1406,7 +1406,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         properties: {
                                             conditional_values: {
                                                 description: "Conditions qui doivent être remplies pour que les valeurs d'optimisation soient appliquées.",
-                                                ...commonSchemas.minecraft_filter
+                                                ...CommonSchemas.minecraftFilter
                                             },
                                             max_dropped_ticks: {
                                                 description: "En relation avec la valeur d'optimisation, détermine le nombre maximum de ticks que les paquets de mise à jour spatiale peuvent être abandonnés.",
@@ -1541,7 +1541,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                         {
                                                             type: "string"
                                                         },
-                                                        commonSchemas.entity_event_trigger
+                                                        CommonSchemas.entityEventTrigger
                                                     ]
                                                 },
                                                 on_damage_sound_event: {
@@ -1643,7 +1643,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 filters: {
                                     description: "La liste des conditions qui doivent être satisfaites pour que l'Entité despawn. Si un filtre est défini, les règles de despawn standard sont ignorées.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 min_range_inactivity_timer: {
                                     description: "Le temps en secondes que l'Entité doit être inactive avant de despawn.",
@@ -1681,7 +1681,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 recover_after_dried_out_event: {
@@ -1690,7 +1690,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 stopped_drying_out_event: {
@@ -1699,7 +1699,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 water_bottle_refill_time: {
@@ -1853,7 +1853,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 event_filters: {
                                     description: "L'ensemble de conditions qui doivent être satisfaites pour que l'événement soit déclenché.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 maximum_count: {
                                     description: "Le nombre maximum d'entités qui peuvent être détectées. ",
@@ -1903,7 +1903,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 },
                                                 filters: {
                                                     description: "L'ensemble de conditions qui doivent être satisfaites pour que l'événement soit déclenché.",
-                                                    ...commonSchemas.minecraft_filter
+                                                    ...CommonSchemas.minecraftFilter
                                                 }
                                             }
                                         },
@@ -1918,7 +1918,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     },
                                                     filters: {
                                                         description: "L'ensemble de conditions qui doivent être satisfaites pour que l'événement soit déclenché.",
-                                                        ...commonSchemas.minecraft_filter
+                                                        ...CommonSchemas.minecraftFilter
                                                     }
                                                 }
                                             }
@@ -2013,7 +2013,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     {
                                                         type: "string"
                                                     },
-                                                    commonSchemas.entity_event_trigger
+                                                    CommonSchemas.entityEventTrigger
                                                 ]
                                             },
                                             on_unequip: {
@@ -2022,7 +2022,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     {
                                                         type: "string"
                                                     },
-                                                    commonSchemas.entity_event_trigger
+                                                    CommonSchemas.entityEventTrigger
                                                 ]
                                             },
                                             slot: {
@@ -2417,7 +2417,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                 {
                                                                     type: "string"
                                                                 },
-                                                                commonSchemas.entity_event_trigger
+                                                                CommonSchemas.entityEventTrigger
                                                             ]
                                                         },
                                                         both_allele: {
@@ -2561,7 +2561,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 {
                                                     type: "string"
                                                 },
-                                                commonSchemas.entity_event_trigger
+                                                CommonSchemas.entityEventTrigger
                                             ]
                                         }
                                     }
@@ -2585,7 +2585,7 @@ const baseSchema: MinecraftJsonSchema = {
                             properties: {
                                 filters: {
                                     description: "La liste des conditions qui doivent être satisfaites pour que l'Entité soit comptée dans la taille du groupe.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 radius: {
                                     description: "Rayon autour de l'Entité pour compter les entités dans le groupe.",
@@ -2618,7 +2618,7 @@ const baseSchema: MinecraftJsonSchema = {
                             properties: {
                                 filters: {
                                     description: "La liste des conditions qui doivent être satisfaites pour que l'Entité puisse être soignée.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 force_use: {
                                     description: "Détermine si un item peut être utilisé indépendamment de l'Entité étant en pleine santé.",
@@ -2821,7 +2821,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             },
                                             filters: {
                                                 description: "Liste des conditions qui doivent être satisfaites pour que l'Entité prenne des dégâts.",
-                                                ...commonSchemas.minecraft_filter
+                                                ...CommonSchemas.minecraftFilter
                                             }
                                         }
                                     }
@@ -2834,7 +2834,7 @@ const baseSchema: MinecraftJsonSchema = {
                             properties: {
                                 filters: {
                                     description: "Définit quelles entités peuvent attaquer l'Entité. Si cette propriété n'est pas définie, toutes les attaques sont autorisées.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 }
                             }
                         },
@@ -2859,7 +2859,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             entered_block_event: {
@@ -2868,7 +2868,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     {
                                                         type: "string"
                                                     },
-                                                    commonSchemas.entity_event_trigger
+                                                    CommonSchemas.entityEventTrigger
                                                 ]
                                             },
                                             exited_block_event: {
@@ -2877,7 +2877,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     {
                                                         type: "string"
                                                     },
-                                                    commonSchemas.entity_event_trigger
+                                                    CommonSchemas.entityEventTrigger
                                                 ]
                                             }
                                         }
@@ -2983,7 +2983,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     {
                                                         type: "string"
                                                     },
-                                                    commonSchemas.entity_event_trigger
+                                                    CommonSchemas.entityEventTrigger
                                                 ]
                                             },
                                             particle_on_start: {
@@ -3315,7 +3315,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 on_unleash: {
@@ -3324,7 +3324,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 presets: {
@@ -3335,7 +3335,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         properties: {
                                             filter: {
                                                 description: "Définit les conditions qui doivent être satisfaites pour que le préréglage soit utilisé.",
-                                                ...commonSchemas.minecraft_filter
+                                                ...CommonSchemas.minecraftFilter
                                             },
                                             soft_distance: {
                                                 description: "Distance en blocs à laquelle l'effet de 'ressort' commence à agir pour garder cette Entité proche de l'Entité qui l'a attachée.",
@@ -3409,7 +3409,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 filters: {
                                     description: "Définit quels entités peuvent être considérées comme regardant l'Entité propriétaire.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 find_players_only: {
                                     description: "Limite la recherche uniquement au joueur le plus proche qui répond aux critères spécifiés plutôt qu'à toutes les entités à proximité.",
@@ -3466,7 +3466,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 min_looked_at_duration: {
@@ -3480,7 +3480,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 scale_fov_by_distance: {
@@ -3566,7 +3566,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 entity_filter: {
                                     description: "L'ensemble d'entités qui peuvent être affectées par l'effet.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 effect_range: {
                                     description: "De combien de blocs l'entité doit être proche pour que l'effet soit appliqué.",
@@ -3780,7 +3780,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 name_actions: {
@@ -3797,7 +3797,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 {
                                                     type: "string"
                                                 },
-                                                commonSchemas.entity_event_trigger
+                                                CommonSchemas.entityEventTrigger
                                             ]
                                         }
                                     }
@@ -4749,7 +4749,7 @@ const baseSchema: MinecraftJsonSchema = {
                         },
                         "minecraft:on_death": {
                             description: "Ajoute un déclencheur d'événement lors de la mort de l'Entité.",
-                            ...commonSchemas.entity_event_trigger
+                            ...CommonSchemas.entityEventTrigger
                         },
                         "minecraft:on_equipment_changed": {
                             description: "Permet de déclencher un événement lorsqu'une entité s'équipe ou se déséquipe d'un item dans un slot donné. Ne fonctionne pas avec le composant `minecraft:inventory` mais plutot avec `minecraft:equippable`",
@@ -4767,7 +4767,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     {
                                                         type: "string"
                                                     },
-                                                    commonSchemas.entity_event_trigger
+                                                    CommonSchemas.entityEventTrigger
                                                 ]
                                             },
                                             on_unequip: {
@@ -4776,7 +4776,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     {
                                                         type: "string"
                                                     },
-                                                    commonSchemas.entity_event_trigger
+                                                    CommonSchemas.entityEventTrigger
                                                 ]
                                             },
                                             slot: {
@@ -4800,39 +4800,39 @@ const baseSchema: MinecraftJsonSchema = {
                         },
                         "minecraft:on_friendly_anger": {
                             description: "Ajoute un déclencheur d'événement lorsqu'une entité amicale de même type entre dans un état de colère.",
-                            ...commonSchemas.entity_event_trigger
+                            ...CommonSchemas.entityEventTrigger
                         },
                         "minecraft:on_hurt_by_player": {
                             description: "Ajoute un déclencheur d'événement lorsqu'une entité est blessée par un joueur.",
-                            ...commonSchemas.entity_event_trigger
+                            ...CommonSchemas.entityEventTrigger
                         },
                         "minecraft:on_hurt": {
                             description: "Ajoute un déclencheur d'événement lorsqu'une entité est blessée.",
-                            ...commonSchemas.entity_event_trigger
+                            ...CommonSchemas.entityEventTrigger
                         },
                         "minecraft:on_ignite": {
                             description: "Ajoute un déclencheur d'événement lorsqu'une entité est enflammée.",
-                            ...commonSchemas.entity_event_trigger
+                            ...CommonSchemas.entityEventTrigger
                         },
                         "minecraft:on_start_landing": {
                             description: "Ajoute un déclencheur d'événement lorsque l'entité commence à atterrir. Note: minecraft:on_start_landing ne peut être utilisé que par l'entité ender_dragon.",
-                            ...commonSchemas.entity_event_trigger
+                            ...CommonSchemas.entityEventTrigger
                         },
                         "minecraft:on_start_takeoff": {
                             description: "Ajoute un déclencheur d'événement lorsque l'entité commence à décoller. Note: minecraft:on_start_takeoff ne peut être utilisé que par l'entité ender_dragon.",
-                            ...commonSchemas.entity_event_trigger
+                            ...CommonSchemas.entityEventTrigger
                         },
                         "minecraft:on_target_acquired": {
                             description: "Ajoute un déclencheur d'événement lorsqu'une entité acquiert une cible. Ce composant nécessite que l'entité peut avoir une cible pour fonctionner.",
-                            ...commonSchemas.minecraft_filter
+                            ...CommonSchemas.minecraftFilter
                         },
                         "minecraft:on_target_escape": {
                             description: "Ajoute un déclencheur d'événement lorsqu'une entité perd sa cible. Ce composant nécessite que l'entité peut avoir une cible pour fonctionner.",
-                            ...commonSchemas.minecraft_filter
+                            ...CommonSchemas.minecraftFilter
                         },
                         "minecraft:on_wake_with_owner": {
                             description: "Ajoute un déclencheur d'événement lorsque le propriétaire de l'entité se réveille après avoir dormi avec l'entité. Note: minecraft:on_wake_with_owner nécessite qu'un joueur soit étiqueté comme propriétaire de l'entité, via le dressage ou la commande console.",
-                            ...commonSchemas.entity_event_trigger
+                            ...CommonSchemas.entityEventTrigger
                         },
                         "minecraft:out_of_control": {
                             description: "Définit l'état 'hors de contrôle' de l'Entité.",
@@ -4848,7 +4848,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 on_open: {
@@ -4857,7 +4857,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 on_target_open: {
@@ -4866,7 +4866,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 }
                             }
@@ -5182,7 +5182,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                         {
                                                             type: "string"
                                                         },
-                                                        commonSchemas.entity_event_trigger
+                                                        CommonSchemas.entityEventTrigger
                                                     ]
                                                 }
                                             }
@@ -5436,7 +5436,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     description: "Sélectionne le nom de la particule à utiliser si les filtres sont valides.",
                                                     type: "object",
                                                     additionalProperties: {
-                                                        ...commonSchemas.minecraft_filter
+                                                        ...CommonSchemas.minecraftFilter
                                                     }
                                                 }
                                             }
@@ -5522,7 +5522,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                             {
                                                                 type: "string"
                                                             },
-                                                            commonSchemas.entity_event_trigger
+                                                            CommonSchemas.entityEventTrigger
                                                         ]
                                                     }
                                                 },
@@ -5690,7 +5690,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 }
                             }
@@ -5731,7 +5731,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 on_deactivate: {
@@ -5740,7 +5740,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 tick_command_block_on_activate: {
@@ -5781,7 +5781,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     {
                                                         type: "string"
                                                     },
-                                                    commonSchemas.entity_event_trigger
+                                                    CommonSchemas.entityEventTrigger
                                                 ]
                                             }
                                         }
@@ -5873,7 +5873,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 on_rider_exit_event: {
@@ -5882,7 +5882,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 passenger_max_width: {
@@ -6010,7 +6010,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             {
                                                 type: "string"
                                             },
-                                            commonSchemas.entity_event_trigger
+                                            CommonSchemas.entityEventTrigger
                                         ]
                                     }
                                 },
@@ -6162,7 +6162,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             },
                                             filters: {
                                                 description: "Les filtres qui déterminent si le projectile doit être utilisé. Si le filtre est évalué à false, le projectile est ignoré.",
-                                                ...commonSchemas.minecraft_filter
+                                                ...CommonSchemas.minecraftFilter
                                             },
                                             lose_target: {
                                                 type: "boolean"
@@ -6186,7 +6186,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 stand_event: {
@@ -6195,7 +6195,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 }
                             }
@@ -6238,7 +6238,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         properties: {
                                             filters: {
                                                 description: "Si présent, l'entité spécifiée ne sera générée que si le filtre est évalué à true.",
-                                                ...commonSchemas.minecraft_filter
+                                                ...CommonSchemas.minecraftFilter
                                             },
                                             max_wait_time: {
                                                 description: "Le temps maximum aléatoire en secondes à attendre avant de générer l'entité.",
@@ -6277,7 +6277,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     {
                                                         type: "string"
                                                     },
-                                                    commonSchemas.entity_event_trigger
+                                                    CommonSchemas.entityEventTrigger
                                                 ]
                                             },
                                             spawn_item: {
@@ -6292,7 +6292,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     {
                                                         type: "string"
                                                     },
-                                                    commonSchemas.entity_event_trigger
+                                                    CommonSchemas.entityEventTrigger
                                                 ]
                                             },
                                             spawn_method: {
@@ -6361,7 +6361,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 filters: {
                                     description: "Si présent, les entités spécifiées ne seront générées à la mort de l'entité parente que si le filtre est évalué à true.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 }
                             }
                         },
@@ -6470,7 +6470,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 tame_items: {
@@ -6572,7 +6572,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 }
                             }
@@ -6597,7 +6597,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 on_outside_range: {
@@ -6606,7 +6606,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 on_vision_lost_inside_range: {
@@ -6615,7 +6615,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 outside_range: {
@@ -6683,7 +6683,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 projectile_filter: {
                                     description: "Si présent, l'entité ne se téléportera que lorsqu'elle est touchée par un projectile qui satisfait le filtre.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 }
                             }
                         },
@@ -6765,7 +6765,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 }
                             }
@@ -6818,7 +6818,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 spawn_filter: {
                                     description: "Un ou plusieurs filtres qui doivent être remplis pour que le type de bloc choisi apparaisse.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 spawn_offset: {
                                     description: "La distance entre la position actuelle de l'entité et l'apparition du bloc. Limité à 16 blocs. La valeur X est gauche/droite (-/+), la valeur Z est en arrière/en avant (-/+), la valeur Y est en dessous/au-dessus (-/+).`",
@@ -6970,7 +6970,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 trust_items: {
@@ -7132,7 +7132,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 on_admire_item_stop: {
@@ -7141,7 +7141,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 priority: {
@@ -7164,7 +7164,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 priority: {
@@ -7255,7 +7255,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         properties: {
                                             filters: {
                                                 description: "Les filtres à appliquer pour sélectionner les entités à éviter.",
-                                                ...commonSchemas.minecraft_filter
+                                                ...CommonSchemas.minecraftFilter
                                             },
                                             avoid_mob_sound: {
                                                 $ref: "#/properties/minecraft:entity/properties/components/properties/minecraft:behavior.avoid_mob_type/properties/avoid_mob_sound"
@@ -7323,7 +7323,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 priority: {
@@ -7490,7 +7490,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 priority: {
@@ -7550,7 +7550,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 priority: {
@@ -7726,7 +7726,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 filters: {
                                     description: "Les filtres à appliquer pour sélectionner les entités à croasser.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 interval: {
                                     description: "Plage de temps en secondes entre les croassements de l'entité.",
@@ -7775,7 +7775,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         },
                                         filters: {
                                             description: "Les filtres à appliquer pour sélectionner les entités à attaquer.",
-                                            ...commonSchemas.minecraft_filter
+                                            ...CommonSchemas.minecraftFilter
                                         },
                                         max_dist: {
                                             description: "Distance maximale à laquelle l'entité doit être pour être sélectionnée comme cible.",
@@ -7825,7 +7825,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 priority: {
@@ -7859,7 +7859,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     properties: {
                                         filters: {
                                             description: "Les filtres à appliquer pour sélectionner les entités à attaquer.",
-                                            ...commonSchemas.minecraft_filter
+                                            ...CommonSchemas.minecraftFilter
                                         }
                                     }
                                 },
@@ -7940,7 +7940,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 outer_boundary_time_increase: {
@@ -8042,7 +8042,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 priority: {
@@ -8291,7 +8291,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 filters: {
                                     description: "Les filtres à appliquer pour sélectionner les entités à boire du lait.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 priority: {
                                     description: "Plus la priorité est haute, plus vite ce comportement sera exécuté en tant qu'objectif.",
@@ -8318,7 +8318,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             },
                                             filters: {
                                                 description: "Les filtres à appliquer pour sélectionner les entités à boire cette potion.",
-                                                ...commonSchemas.minecraft_filter
+                                                ...CommonSchemas.minecraftFilter
                                             },
                                             id: {
                                                 description: "L'identifiant de la potion à boire.",
@@ -8357,7 +8357,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 entity_types: {
                                     description: "La liste des conditions qu'une autre entité doit remplir pour être une cible valide pour laquelle déposer un objet.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 goal_radius: {
                                     description: "La distance en blocs à laquelle l'Entité considère qu'elle a atteint sa position cible.",
@@ -8391,7 +8391,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 priority: {
@@ -8484,7 +8484,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 priority: {
@@ -8584,7 +8584,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 priority: {
@@ -8819,7 +8819,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 filters: {
                                     description: "Les filtres à appliquer pour sélectionner les entités à attaquer.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 max_head_rotation_x: {
                                     description: "La rotation maximale de la tête (en degrés) sur l'axe X que cette Entité peut appliquer tout en essayant de regarder la cible.",
@@ -8955,7 +8955,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 on_end: {
@@ -8964,7 +8964,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 priority: {
@@ -9104,7 +9104,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         },
                                         filters: {
                                             description: "Les filtres à appliquer pour sélectionner les entités à suivre.",
-                                            ...commonSchemas.minecraft_filter
+                                            ...CommonSchemas.minecraftFilter
                                         },
                                         max_dist: {
                                             description: "Distance maximale à laquelle l'entité doit être pour être sélectionnée comme cible.",
@@ -9151,7 +9151,7 @@ const baseSchema: MinecraftJsonSchema = {
                             properties: {
                                 filters: {
                                     description: "Permet de filtrer précisément quels types d’entités peuvent être suivis. Si vide, les critères par défaut sont appliqués : exclut joueurs, poissons, calamars, têtards, dauphins, et les entités du même type que l’Entité.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 preferred_actor_type: {
                                     description: "Permet de préciser le type d’entité que l’Entité préfère suivre. Si ce champ n’est pas défini, un mob aléatoire à proximité (parmi les valides) sera choisi.",
@@ -9279,7 +9279,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 leader_filters: {
                                     description: "Filtres à appliquer pour sélectionner les leaders à suivre. Si aucun leader valide n'est trouvé, l'Entité ne suivra personne.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 priority: {
                                     description: "Plus la priorité est haute, plus vite cet objectif sera exécuté.",
@@ -9312,7 +9312,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 priority: {
@@ -9355,7 +9355,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 priority: {
@@ -9414,7 +9414,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 on_home: {
@@ -9423,7 +9423,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 priority: {
@@ -9590,7 +9590,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 }
                             }
@@ -9615,7 +9615,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         },
                                         filters: {
                                             description: "Les filtres à appliquer pour sélectionner les entités à attaquer.",
-                                            ...commonSchemas.minecraft_filter
+                                            ...CommonSchemas.minecraftFilter
                                         },
                                         max_dist: {
                                             description: "Distance maximale à laquelle l'entité doit être pour être sélectionnée comme cible.",
@@ -9727,7 +9727,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 filters: {
                                     description: "Les filtres à appliquer pour sélectionner les entités à sauter autour.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 jump_angles: {
                                     description: "Les angles de saut en degrés flottants autorisés lors de l'exécution du saut. L'ordre dans lequel les angles sont choisis est aléatoire.",
@@ -9898,7 +9898,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 damage_filters: {
                                     description: "La liste des conditions qu'une autre entité doit remplir pour être une cible valide pour infliger des dégâts.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 duration: {
                                     description: "La durée maximale du rugissement (en secondes).",
@@ -9912,7 +9912,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 knockback_filters: {
                                     description: "La liste des conditions qu'une autre entité doit remplir pour être une cible valide pour appliquer un knockback.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 knockback_height_cap: {
                                     description: "La hauteur maximale pour le knockback.",
@@ -9940,7 +9940,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 priority: {
@@ -10005,7 +10005,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 priority: {
@@ -10097,7 +10097,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 filters: {
                                     description: "Les filtres à appliquer pour sélectionner les entités à regarder.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 look_distance: {
                                     description: "La distance en blocs à laquelle l'Entité regardera une autre Entité.",
@@ -10357,7 +10357,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 on_kill: {
@@ -10366,7 +10366,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 outer_boundary_time_increase: {
@@ -10501,7 +10501,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 outer_boundary_time_increase: {
@@ -10658,7 +10658,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 filters: {
                                     description: "Les conditions qui doivent être remplies pour que le comportement commence.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 height_difference_limit: {
                                     description: "La distance en hauteur (en blocs) entre l'entité propriétaire et la cible doit être inférieure à cette valeur lorsque l'entité propriétaire vérifie si elle est trop proche et doit s'éloigner de la cible.",
@@ -10782,7 +10782,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 on_stay_completed: {
@@ -10791,7 +10791,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 priority: {
@@ -11132,7 +11132,7 @@ const baseSchema: MinecraftJsonSchema = {
                             properties: {
                                 can_nap_filters: {
                                     description: "Les conditions qui doivent être remplies pour que l'entité puisse faire une sieste.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 cooldown_max: {
                                     description: "Le temps maximum en secondes que l'entité doit attendre avant de réutiliser l'objectif.",
@@ -11156,7 +11156,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 wake_mob_exceptions: {
                                     description: "Les conditions qui doivent être remplies pour que l'entité se réveille de sa sieste.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 }
                             }
                         },
@@ -11202,7 +11202,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     properties: {
                                         filters: {
                                             description: "Les filtres à appliquer pour sélectionner les entités à attaquer.",
-                                            ...commonSchemas.minecraft_filter
+                                            ...CommonSchemas.minecraftFilter
                                         },
                                         max_dist: {
                                             description: "Distance maximale à laquelle l'entité doit être pour être sélectionnée comme cible.",
@@ -11314,7 +11314,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     properties: {
                                         filters: {
                                             description: "Les filtres à appliquer pour sélectionner les entités à attaquer.",
-                                            ...commonSchemas.minecraft_filter
+                                            ...CommonSchemas.minecraftFilter
                                         },
                                         max_dist: {
                                             description: "Distance maximale à laquelle l'entité doit être pour être sélectionnée comme cible.",
@@ -11506,7 +11506,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         },
                                         filters: {
                                             description: "Les filtres à appliquer pour sélectionner les entités à attaquer.",
-                                            ...commonSchemas.minecraft_filter
+                                            ...CommonSchemas.minecraftFilter
                                         },
                                         max_dist: {
                                             description: "Distance maximale à laquelle l'entité doit être pour être sélectionnée comme cible.",
@@ -11561,7 +11561,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         },
                                         filters: {
                                             description: "Les filtres à appliquer pour sélectionner les entités à attaquer.",
-                                            ...commonSchemas.minecraft_filter
+                                            ...CommonSchemas.minecraftFilter
                                         },
                                         max_dist: {
                                             description: "Distance maximale à laquelle l'entité doit être pour être sélectionnée comme cible.",
@@ -11754,7 +11754,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 on_pickup_item_end: {
@@ -11763,7 +11763,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 stop_if_holding_item: {
@@ -11783,7 +11783,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 can_place: {
                                     description: "Filtres pour définir si l'Entité devrait essayer de placer son bloc.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 chance: {
                                     description: "La chance en pourcentage que le mob place un bloc.",
@@ -11797,7 +11797,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 placeable_carried_blocks: {
@@ -11808,7 +11808,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             {
                                                 type: "string"
                                             },
-                                            commonSchemas.block_descriptor
+                                            CommonSchemas.blockDescriptor
                                         ]
                                     }
                                 },
@@ -11828,12 +11828,12 @@ const baseSchema: MinecraftJsonSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             filter: {
                                                 description: "Filtres pour définir si l'Entité devrait essayer de placer ce bloc.",
-                                                ...commonSchemas.minecraft_filter
+                                                ...CommonSchemas.minecraftFilter
                                             }
                                         }
                                     }
@@ -11963,7 +11963,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 filters: {
                                     description: "Les conditions requises pour que l'entité joue la morte.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 force_below_health: {
                                     description: "La quantité de santé à laquelle les dégâts feront jouer l'entité morte.",
@@ -12102,7 +12102,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 pre_ram_sound: {
@@ -12377,7 +12377,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 on_fail_during_digging: {
@@ -12386,7 +12386,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 on_fail_during_searching: {
@@ -12395,7 +12395,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 on_item_found: {
@@ -12404,7 +12404,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 on_searching_start: {
@@ -12413,7 +12413,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 on_success: {
@@ -12422,7 +12422,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 search_range_xz: {
@@ -12834,7 +12834,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         },
                                         filters: {
                                             description: "Les filtres à appliquer pour sélectionner les entités à attaquer.",
-                                            ...commonSchemas.minecraft_filter
+                                            ...CommonSchemas.minecraftFilter
                                         },
                                         max_dist: {
                                             description: "Distance maximale à laquelle l'entité doit être pour être sélectionnée comme cible.",
@@ -13118,7 +13118,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         },
                                         filters: {
                                             description: "Les filtres à appliquer pour sélectionner les entités à attaquer.",
-                                            ...commonSchemas.minecraft_filter
+                                            ...CommonSchemas.minecraftFilter
                                         },
                                         max_dist: {
                                             description: "Distance maximale à laquelle l'entité doit être pour être sélectionnée comme cible.",
@@ -13498,7 +13498,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 on_kill: {
@@ -13507,7 +13507,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 outer_boundary_time_increase: {
@@ -13687,7 +13687,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             },
                                             filters: {
                                                 description: "Les filtres permettent aux objets de données de spécifier des critères de test.",
-                                                ...commonSchemas.minecraft_filter
+                                                ...CommonSchemas.minecraftFilter
                                             },
                                             max_activation_range: {
                                                 description: "La limite supérieure de la distance d'activation en blocs pour ce sort, ne doit pas être négative.",
@@ -13914,7 +13914,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     properties: {
                                         filters: {
                                             description: "Les filtres permettent aux objets de données de spécifier des critères de test.",
-                                            ...commonSchemas.minecraft_filter
+                                            ...CommonSchemas.minecraftFilter
                                         }
                                     }
                                 },
@@ -14001,13 +14001,13 @@ const baseSchema: MinecraftJsonSchema = {
                                                 type: "string",
                                                 "x-dynamic-source": "block_ids"
                                             },
-                                            commonSchemas.block_descriptor
+                                            CommonSchemas.blockDescriptor
                                         ]
                                     }
                                 },
                                 can_take: {
                                     description: "Filtres pour définir quand l'Entité peut prendre un bloc.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 chance: {
                                     description: "Probabilité par tick que l'Entité essaie et prenne un bloc.",
@@ -14021,7 +14021,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 priority: {
@@ -14072,7 +14072,7 @@ const baseSchema: MinecraftJsonSchema = {
                             properties: {
                                 filters: {
                                     description: "Les filtres permettent aux objets de données de spécifier des critères de test.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 max_head_rotation_y: {
                                     description: "La rotation maximale (en degrés) sur l'axe Y que cette entité peut tourner la tête lorsqu'elle tente de regarder la cible.",
@@ -14130,7 +14130,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     properties: {
                                         filters: {
                                             description: "Les filtres à appliquer pour sélectionner les entités à attaquer.",
-                                            ...commonSchemas.minecraft_filter
+                                            ...CommonSchemas.minecraftFilter
                                         },
                                         max_dist: {
                                             description: "Distance maximale à laquelle l'entité doit être pour être sélectionnée comme cible.",
@@ -14181,7 +14181,7 @@ const baseSchema: MinecraftJsonSchema = {
                                 },
                                 filters: {
                                     description: "Les filtres permettent aux objets de données de spécifier des critères de test.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 priority: {
                                     description: "La priorité de l'objectif.",
@@ -14221,7 +14221,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 on_end: {
@@ -14230,7 +14230,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 priority: {
@@ -14320,7 +14320,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 on_start: {
@@ -14329,7 +14329,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 trigger_on_end_when_interrupted: {
@@ -14391,7 +14391,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 on_start: {
@@ -14400,7 +14400,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 trigger_on_end_when_interrupted: {
@@ -14462,7 +14462,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 on_start: {
@@ -14471,7 +14471,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 trigger_on_end_when_interrupted: {
@@ -14522,7 +14522,7 @@ const baseSchema: MinecraftJsonSchema = {
                             properties: {
                                 filters: {
                                     description: "Les filtres permettent aux objets de données de spécifier des critères de test.",
-                                    ...commonSchemas.minecraft_filter
+                                    ...CommonSchemas.minecraftFilter
                                 },
                                 max_distance_from_player: {
                                     description: "La distance maximale à laquelle le joueur peut être de ce mob pour que le mob soit intéressé par le commerce.",
@@ -14554,7 +14554,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 type: "string",
                                                 "x-dynamic-source": "item_ids"
                                             },
-                                            commonSchemas.item_descriptor
+                                            CommonSchemas.itemDescriptor
                                         ]
                                     }
                                 },
@@ -14567,7 +14567,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 type: "string",
                                                 "x-dynamic-source": "block_ids"
                                             },
-                                            commonSchemas.block_descriptor
+                                            CommonSchemas.blockDescriptor
                                         ]
                                     }
                                 },
@@ -14581,7 +14581,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 type: "string",
                                                 "x-dynamic-source": "item_ids"
                                             },
-                                            commonSchemas.item_descriptor
+                                            CommonSchemas.itemDescriptor
                                         ]
                                     }
                                 },
@@ -14645,7 +14645,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 type: "string",
                                                 "x-dynamic-source": "block_ids"
                                             },
-                                            commonSchemas.block_descriptor
+                                            CommonSchemas.blockDescriptor
                                         ]
                                     }
                                 }
@@ -14858,7 +14858,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         },
                                         filters: {
                                             description: "Les filtres à appliquer pour sélectionner les entités à attaquer.",
-                                            ...commonSchemas.minecraft_filter
+                                            ...CommonSchemas.minecraftFilter
                                         },
                                         max_dist: {
                                             description: "Distance maximale à laquelle l'entité doit être pour être sélectionnée comme cible.",
@@ -14933,7 +14933,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         },
                                         filters: {
                                             description: "Les filtres à appliquer pour sélectionner les entités à attaquer.",
-                                            ...commonSchemas.minecraft_filter
+                                            ...CommonSchemas.minecraftFilter
                                         },
                                         max_dist: {
                                             description: "Distance maximale à laquelle l'entité doit être pour être sélectionnée comme cible.",
@@ -14998,7 +14998,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 priority: {
@@ -15077,7 +15077,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         {
                                             type: "string"
                                         },
-                                        commonSchemas.entity_event_trigger
+                                        CommonSchemas.entityEventTrigger
                                     ]
                                 },
                                 priority: {
@@ -15180,7 +15180,7 @@ const baseSchema: MinecraftJsonSchema = {
                             },
                             filters: {
                                 description: "Principalement utilisé pour les réponses 'sequences'. Sert de conditions pour déterminer si l'événement doit être déclenché.",
-                                ...commonSchemas.minecraft_filter
+                                ...CommonSchemas.minecraftFilter
                             },
                             first_valid: {
                                 description: "Exécute le premier événement valide dans la liste.",
@@ -15403,7 +15403,7 @@ const baseSchema: MinecraftJsonSchema = {
                             },
                             filters: {
                                 description: "Principalement utilisé pour les réponses 'sequences'. Sert de conditions pour déterminer si l'événement doit être déclenché.",
-                                ...commonSchemas.minecraft_filter
+                                ...CommonSchemas.minecraftFilter
                             },
                             first_valid: {
                                 description: "Exécute le premier événement valide dans la liste.",
@@ -16204,7 +16204,7 @@ const versionedChanges: SchemaChange[] = [
                         properties: {
                             filters: {
                                 description: "Un filtre qui définit les critères pour que les règles de poussée soient appliquées à une entité.",
-                                ...commonSchemas.minecraft_filter
+                                ...CommonSchemas.minecraftFilter
                             },
                             push_mode: {
                                 description: "Définit le type de poussée appliqué à l'Entité lorsqu'elle est poussée par une autre entité.",
@@ -16297,7 +16297,7 @@ const versionedChanges: SchemaChange[] = [
                                 properties: {
                                     filter: {
                                         description: "Un filtre qui définit les critères pour que les règles de recul soient appliquées à une entité attaquée.",
-                                        ...commonSchemas.minecraft_filter
+                                        ...CommonSchemas.minecraftFilter
                                     },
                                     horizontal_power: {
                                         description: "Définit la puissance du recul horizontal appliqué à l'entité attaquée.",
@@ -16825,7 +16825,7 @@ const versionedChanges: SchemaChange[] = [
                                     {
                                         type: "string",
                                     },
-                                    commonSchemas.block_descriptor
+                                    CommonSchemas.blockDescriptor
                                 ]
                             }
                         }
@@ -16997,7 +16997,7 @@ const versionedChanges: SchemaChange[] = [
                                 type: "string",
                                 "x-dynamic-source": "block_ids"
                             },
-                            commonSchemas.block_descriptor
+                            CommonSchemas.blockDescriptor
                         ]
                     }
                 }
@@ -17177,7 +17177,7 @@ const versionedChanges: SchemaChange[] = [
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor
+                                        CommonSchemas.blockDescriptor
                                     ]
                                 }
                             },
@@ -17197,7 +17197,7 @@ const versionedChanges: SchemaChange[] = [
                 target: ["properties", "minecraft:entity", "properties", "components", "properties", "minecraft:trail", "properties", "placement_filter"],
                 value: {
                     description: "Les filtres d'entités à valider pour que le bloc choisi se place.",
-                    ...commonSchemas.minecraft_filter
+                    ...CommonSchemas.minecraftFilter
                 }
             },
             {
@@ -17303,7 +17303,7 @@ const versionedChanges: SchemaChange[] = [
                                     },
                                     on_time_tracker: {
                                         description: "L'événement à déclencher.",
-                                        ...commonSchemas.entity_event_trigger
+                                        ...CommonSchemas.entityEventTrigger
                                     },
                                     time_marker: {
                                         description: "Le nom du marqueur de temps de la World Clock."

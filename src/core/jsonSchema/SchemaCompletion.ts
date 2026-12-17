@@ -137,7 +137,8 @@ export class SchemaCompletion {
                                 label: key,
                                 insertText: this.getInsertTextForProperty(key, propertySchema, addValue, separatorAfter),
                                 filterText: this.getFilterTextForValue(key),
-                                documentation: this.fromMarkup(propertySchema.description) || ''
+                                documentation: this.fromMarkup(propertySchema.description) || '',
+                                tags: propertySchema["x-deprecated"] ? [vscode.CompletionItemTag.Deprecated] : undefined
                             };
                             if (proposal.insertText && this.endsWith(proposal.insertText, `$1${separatorAfter}`)) {
                                 proposal.command = {

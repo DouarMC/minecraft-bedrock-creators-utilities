@@ -1,6 +1,6 @@
 import { schemaPatterns } from "../../shared/schemaPatterns";
 import { DynamicSource } from "../../shared/DynamicSource";
-import { commonSchemas } from "../../shared/commonSchemas";
+import { CommonSchemas } from "../../shared/CommonSchemas";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema, SchemaChange } from "../../../common/types/VersionedSchema";
 
@@ -90,7 +90,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "string",
                                     "x-dynamic-source": "block_ids"
                                 },
-                                commonSchemas.block_descriptor
+                                CommonSchemas.blockDescriptor
                             ]
                         },
                         width_modifier: {
@@ -154,7 +154,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "string",
                                     "x-dynamic-source": "block_ids"
                                 },
-                                commonSchemas.block_descriptor
+                                CommonSchemas.blockDescriptor
                             ]
                         },
                         max_empty_corners: {
@@ -193,7 +193,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "string",
                                     "x-dynamic-source": "block_ids"
                                 },
-                                commonSchemas.block_descriptor
+                                CommonSchemas.blockDescriptor
                             ]
                         },
                         inner_layer: {
@@ -203,7 +203,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "string",
                                     "x-dynamic-source": "block_ids"
                                 },
-                                commonSchemas.block_descriptor
+                                CommonSchemas.blockDescriptor
                             ]
                         },
                         alternate_inner_layer: {
@@ -213,7 +213,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "string",
                                     "x-dynamic-source": "block_ids"
                                 },
-                                commonSchemas.block_descriptor
+                                CommonSchemas.blockDescriptor
                             ]
                         },
                         middle_layer: {
@@ -223,7 +223,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "string",
                                     "x-dynamic-source": "block_ids"
                                 },
-                                commonSchemas.block_descriptor
+                                CommonSchemas.blockDescriptor
                             ]
                         },
                         outer_layer: {
@@ -233,7 +233,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "string",
                                     "x-dynamic-source": "block_ids"
                                 },
-                                commonSchemas.block_descriptor
+                                CommonSchemas.blockDescriptor
                             ]
                         },
                         inner_placements: {
@@ -245,7 +245,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "string",
                                     "x-dynamic-source": "block_ids"
                                 },
-                                commonSchemas.block_descriptor
+                                CommonSchemas.blockDescriptor
                             ]
                             }
                         },
@@ -419,7 +419,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 type: "string",
                                                 "x-dynamic-source": "block_ids"
                                             },
-                                            commonSchemas.block_descriptor
+                                            CommonSchemas.blockDescriptor
                                         ]
                                     },
                                     {
@@ -442,7 +442,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 type: "string",
                                                 "x-dynamic-source": "block_ids"
                                             },
-                                            commonSchemas.block_descriptor
+                                            CommonSchemas.blockDescriptor
                                         ]
                                     },
                                     {
@@ -487,7 +487,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "string",
                                     "x-dynamic-source": "block_ids"
                                 },
-                                commonSchemas.block_descriptor
+                                CommonSchemas.blockDescriptor
                             ]
                         },
                         search_range: {
@@ -524,7 +524,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         type: "string",
                                         "x-dynamic-source": "block_ids"
                                     },
-                                    commonSchemas.block_descriptor
+                                    CommonSchemas.blockDescriptor
                                 ]
                             }
                         }
@@ -560,7 +560,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "string",
                                     "x-dynamic-source": "block_ids"
                                 },
-                                commonSchemas.block_descriptor
+                                CommonSchemas.blockDescriptor
                             ]
                         },
                         width_modifier: {
@@ -643,7 +643,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 type: "string",
                                                 "x-dynamic-source": "block_ids"
                                             },
-                                            commonSchemas.block_descriptor
+                                            CommonSchemas.blockDescriptor
                                         ]
                                     },
                                     may_replace: {
@@ -655,7 +655,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor
+                                                CommonSchemas.blockDescriptor
                                             ]
                                         }
                                     }
@@ -710,7 +710,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "string",
                                     "x-dynamic-source": "block_ids"
                                 },
-                                commonSchemas.block_descriptor
+                                CommonSchemas.blockDescriptor
                             ]
                         }
                     }
@@ -1018,7 +1018,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "string",
                                     "x-dynamic-source": "block_ids"
                                 },
-                                commonSchemas.block_descriptor
+                                CommonSchemas.blockDescriptor
                             ]
                         },
                         enforce_placement_rules: {
@@ -1050,7 +1050,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor,
+                                        CommonSchemas.blockDescriptor,
                                         {
                                             type: "array",
                                             items: {
@@ -1059,7 +1059,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             }
                                         }
@@ -1072,7 +1072,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor,
+                                        CommonSchemas.blockDescriptor,
                                         {
                                             type: "array",
                                             items: {
@@ -1081,7 +1081,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             }
                                         }
@@ -1094,7 +1094,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor,
+                                        CommonSchemas.blockDescriptor,
                                         {
                                             type: "array",
                                             items: {
@@ -1103,7 +1103,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             }
                                         }
@@ -1116,7 +1116,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor,
+                                        CommonSchemas.blockDescriptor,
                                         {
                                             type: "array",
                                             items: {
@@ -1125,7 +1125,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             }
                                         }
@@ -1138,7 +1138,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor,
+                                        CommonSchemas.blockDescriptor,
                                         {
                                             type: "array",
                                             items: {
@@ -1147,7 +1147,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             }
                                         }
@@ -1160,7 +1160,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor,
+                                        CommonSchemas.blockDescriptor,
                                         {
                                             type: "array",
                                             items: {
@@ -1169,7 +1169,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             }
                                         }
@@ -1182,7 +1182,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor,
+                                        CommonSchemas.blockDescriptor,
                                         {
                                             type: "array",
                                             items: {
@@ -1191,7 +1191,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             }
                                         }
@@ -1204,7 +1204,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor,
+                                        CommonSchemas.blockDescriptor,
                                         {
                                             type: "array",
                                             items: {
@@ -1213,7 +1213,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             }
                                         }
@@ -1230,7 +1230,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         type: "string",
                                         "x-dynamic-source": "block_ids"
                                     },
-                                    commonSchemas.block_descriptor
+                                    CommonSchemas.blockDescriptor
                                 ]
                             }
                         }
@@ -1356,7 +1356,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             }
                                         },
@@ -1457,7 +1457,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "string",
                                     "x-dynamic-source": "block_ids"
                                 },
-                                commonSchemas.block_descriptor,
+                                CommonSchemas.blockDescriptor,
                                 {
                                     type: "array",
                                     items: {
@@ -1466,7 +1466,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 type: "string",
                                                 "x-dynamic-source": "block_ids"
                                             },
-                                            commonSchemas.block_descriptor
+                                            CommonSchemas.blockDescriptor
                                         ]
                                     }
                                 }
@@ -1486,7 +1486,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 type: "string",
                                                 "x-dynamic-source": "block_ids"
                                             },
-                                            commonSchemas.block_descriptor
+                                            CommonSchemas.blockDescriptor
                                         ]
                                     }
                                 },
@@ -1511,7 +1511,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         type: "string",
                                         "x-dynamic-source": "block_ids"
                                     },
-                                    commonSchemas.block_descriptor
+                                    CommonSchemas.blockDescriptor
                                 ]
                             }
                         },
@@ -1524,7 +1524,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         type: "string",
                                         "x-dynamic-source": "block_ids"
                                     },
-                                    commonSchemas.block_descriptor
+                                    CommonSchemas.blockDescriptor
                                 ]
                             }
                         },
@@ -1537,7 +1537,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         type: "string",
                                         "x-dynamic-source": "block_ids"
                                     },
-                                    commonSchemas.block_descriptor
+                                    CommonSchemas.blockDescriptor
                                 ]
                             }
                         },
@@ -1656,7 +1656,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor
+                                        CommonSchemas.blockDescriptor
                                     ]
                                 },
                                 branches: {
@@ -1708,7 +1708,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         },
                                                         simplify_canopy: {
@@ -1801,7 +1801,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         },
                                                         canopy_decoration: {
@@ -1831,7 +1831,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                             type: "string",
                                                                             "x-dynamic-source": "block_ids"
                                                                         },
-                                                                        commonSchemas.block_descriptor
+                                                                        CommonSchemas.blockDescriptor
                                                                     ]
                                                                 },
                                                                 decoration_blocks_sequence: {
@@ -1843,7 +1843,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                                 type: "string",
                                                                                 "x-dynamic-source": "block_ids"
                                                                             },
-                                                                            commonSchemas.block_descriptor,
+                                                                            CommonSchemas.blockDescriptor,
                                                                             {
                                                                                 type: "object",
                                                                                 properties: {
@@ -1854,7 +1854,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                                                 type: "string",
                                                                                                 "x-dynamic-source": "block_ids"
                                                                                             },
-                                                                                            commonSchemas.block_descriptor
+                                                                                            CommonSchemas.blockDescriptor
                                                                                         ]
                                                                                     },
                                                                                     count: {
@@ -1920,7 +1920,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         },
                                                         height: {
@@ -2020,7 +2020,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         }
                                                     }
@@ -2057,7 +2057,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                                 type: "string",
                                                                                 "x-dynamic-source": "block_ids"
                                                                             },
-                                                                            commonSchemas.block_descriptor
+                                                                            CommonSchemas.blockDescriptor
                                                                         ]
                                                                     },
                                                                     {
@@ -2093,7 +2093,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                             type: "string",
                                                                             "x-dynamic-source": "block_ids"
                                                                         },
-                                                                        commonSchemas.block_descriptor
+                                                                        CommonSchemas.blockDescriptor
                                                                     ]
                                                                 },
                                                                 num_steps: {
@@ -2114,7 +2114,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         },
                                                         hanging_block_placement_chance: {
@@ -2164,7 +2164,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         }
                                                     }
@@ -2200,7 +2200,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         }
                                                     }
@@ -2226,7 +2226,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         }
                                                     }
@@ -2263,7 +2263,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         }
                                                     }
@@ -2293,7 +2293,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         }
                                                     }
@@ -2316,7 +2316,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor
+                                        CommonSchemas.blockDescriptor
                                     ]
                                 },
                                 trunk_height: {
@@ -2399,7 +2399,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         },
                                                         simplify_canopy: {
@@ -2492,7 +2492,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         },
                                                         canopy_decoration: {
@@ -2522,7 +2522,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                             type: "string",
                                                                             "x-dynamic-source": "block_ids"
                                                                         },
-                                                                        commonSchemas.block_descriptor
+                                                                        CommonSchemas.blockDescriptor
                                                                     ]
                                                                 },
                                                                 num_steps: {
@@ -2550,7 +2550,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         },
                                                         height: {
@@ -2650,7 +2650,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         }
                                                     }
@@ -2687,7 +2687,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                                 type: "string",
                                                                                 "x-dynamic-source": "block_ids"
                                                                             },
-                                                                            commonSchemas.block_descriptor
+                                                                            CommonSchemas.blockDescriptor
                                                                         ]
                                                                     },
                                                                     {
@@ -2723,7 +2723,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                             type: "string",
                                                                             "x-dynamic-source": "block_ids"
                                                                         },
-                                                                        commonSchemas.block_descriptor
+                                                                        CommonSchemas.blockDescriptor
                                                                     ]
                                                                 },
                                                                 num_steps: {
@@ -2744,7 +2744,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         },
                                                         hanging_block_placement_chance: {
@@ -2794,7 +2794,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         }
                                                     }
@@ -2830,7 +2830,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         }
                                                     }
@@ -2856,7 +2856,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         }
                                                     }
@@ -2893,7 +2893,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         }
                                                     }
@@ -2923,7 +2923,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         }
                                                     }
@@ -2958,7 +2958,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor
+                                        CommonSchemas.blockDescriptor
                                     ]
                                 },
                                 log_decoration_feature: {
@@ -2993,7 +2993,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor
+                                                CommonSchemas.blockDescriptor
                                             ]
                                         },
                                         num_steps: {
@@ -3069,7 +3069,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor
+                                        CommonSchemas.blockDescriptor
                                     ]
                                 },
                                 width_scale: {
@@ -3123,7 +3123,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor
+                                        CommonSchemas.blockDescriptor
                                     ]
                                 },
                                 branches: {
@@ -3183,7 +3183,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor
+                                                CommonSchemas.blockDescriptor
                                             ]
                                         },
                                         num_steps: {
@@ -3260,7 +3260,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor
+                                        CommonSchemas.blockDescriptor
                                     ]
                                 },
                                 trunk_decoration: {
@@ -3290,7 +3290,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor
+                                                CommonSchemas.blockDescriptor
                                             ]
                                         },
                                         num_steps: {
@@ -3361,7 +3361,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         },
                                                         simplify_canopy: {
@@ -3454,7 +3454,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         },
                                                         canopy_decoration: {
@@ -3484,7 +3484,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                             type: "string",
                                                                             "x-dynamic-source": "block_ids"
                                                                         },
-                                                                        commonSchemas.block_descriptor
+                                                                        CommonSchemas.blockDescriptor
                                                                     ]
                                                                 },
                                                                 num_steps: {
@@ -3512,7 +3512,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         },
                                                         height: {
@@ -3612,7 +3612,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         }
                                                     }
@@ -3649,7 +3649,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                                 type: "string",
                                                                                 "x-dynamic-source": "block_ids"
                                                                             },
-                                                                            commonSchemas.block_descriptor
+                                                                            CommonSchemas.blockDescriptor
                                                                         ]
                                                                     },
                                                                     {
@@ -3685,7 +3685,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                             type: "string",
                                                                             "x-dynamic-source": "block_ids"
                                                                         },
-                                                                        commonSchemas.block_descriptor
+                                                                        CommonSchemas.blockDescriptor
                                                                     ]
                                                                 },
                                                                 num_steps: {
@@ -3706,7 +3706,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         },
                                                         hanging_block_placement_chance: {
@@ -3756,7 +3756,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         }
                                                     }
@@ -3792,7 +3792,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         }
                                                     }
@@ -3818,7 +3818,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         }
                                                     }
@@ -3855,7 +3855,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         }
                                                     }
@@ -3885,7 +3885,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                     type: "string",
                                                                     "x-dynamic-source": "block_ids"
                                                                 },
-                                                                commonSchemas.block_descriptor
+                                                                CommonSchemas.blockDescriptor
                                                             ]
                                                         }
                                                     }
@@ -3935,7 +3935,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor
+                                        CommonSchemas.blockDescriptor
                                     ]
                                 },
                                 trunk_decoration: {
@@ -3965,7 +3965,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor
+                                                CommonSchemas.blockDescriptor
                                             ]
                                         },
                                         num_steps: {
@@ -3998,7 +3998,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor
+                                        CommonSchemas.blockDescriptor
                                     ]
                                 },
                                 simplify_canopy: {
@@ -4091,7 +4091,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor
+                                        CommonSchemas.blockDescriptor
                                     ]
                                 },
                                 canopy_decoration: {
@@ -4121,7 +4121,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor
+                                                CommonSchemas.blockDescriptor
                                             ]
                                         },
                                         num_steps: {
@@ -4149,7 +4149,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor
+                                        CommonSchemas.blockDescriptor
                                     ]
                                 },
                                 height: {
@@ -4249,7 +4249,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor
+                                        CommonSchemas.blockDescriptor
                                     ]
                                 }
                             }
@@ -4286,7 +4286,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             {
@@ -4322,7 +4322,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor
+                                                CommonSchemas.blockDescriptor
                                             ]
                                         },
                                         num_steps: {
@@ -4343,7 +4343,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor
+                                        CommonSchemas.blockDescriptor
                                     ]
                                 },
                                 hanging_block_placement_chance: {
@@ -4393,7 +4393,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor
+                                        CommonSchemas.blockDescriptor
                                     ]
                                 }
                             }
@@ -4429,7 +4429,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor
+                                        CommonSchemas.blockDescriptor
                                     ]
                                 }
                             }
@@ -4455,7 +4455,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor
+                                        CommonSchemas.blockDescriptor
                                     ]
                                 }
                             }
@@ -4492,7 +4492,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor
+                                        CommonSchemas.blockDescriptor
                                     ]
                                 }
                             }
@@ -4521,7 +4521,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor
+                                        CommonSchemas.blockDescriptor
                                     ]
                                 }
                             }
@@ -4558,7 +4558,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                         type: "string",
                                                         "x-dynamic-source": "block_ids"
                                                     },
-                                                    commonSchemas.block_descriptor
+                                                    CommonSchemas.blockDescriptor
                                                 ]
                                             },
                                             {
@@ -4591,7 +4591,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor
+                                        CommonSchemas.blockDescriptor
                                     ]
                                 },
                                 above_root: {
@@ -4620,7 +4620,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor
+                                                CommonSchemas.blockDescriptor
                                             ]
                                         }
                                     }
@@ -4632,7 +4632,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor
+                                        CommonSchemas.blockDescriptor
                                     ]
                                 },
                                 mud_block: {
@@ -4642,7 +4642,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor
+                                        CommonSchemas.blockDescriptor
                                     ]
                                 },
                                 y_offset: {
@@ -4658,7 +4658,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                 type: "string",
                                                 "x-dynamic-source": "block_ids"
                                             },
-                                            commonSchemas.block_descriptor
+                                            CommonSchemas.blockDescriptor
                                         ]
                                     }
                                 },
@@ -4689,7 +4689,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor
+                                                CommonSchemas.blockDescriptor
                                             ]
                                         },
                                         num_steps: {
@@ -4717,7 +4717,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor
+                                        CommonSchemas.blockDescriptor
                                     ]
                                 },
                                 trunk_height: {
@@ -4842,7 +4842,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor
+                                        CommonSchemas.blockDescriptor
                                     ]
                                 },
                                 branch_block: {
@@ -4852,7 +4852,7 @@ const baseSchema: MinecraftJsonSchema = {
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor
+                                        CommonSchemas.blockDescriptor
                                     ]
                                 }
                             }
@@ -4889,7 +4889,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "string",
                                     "x-dynamic-source": "block_ids"
                                 },
-                                commonSchemas.block_descriptor
+                                CommonSchemas.blockDescriptor
                             ]
                         },
                         width_modifier: {
@@ -4928,7 +4928,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "string",
                                     "x-dynamic-source": "block_ids"
                                 },
-                                commonSchemas.block_descriptor
+                                CommonSchemas.blockDescriptor
                             ]
                         }
                     }
@@ -4965,7 +4965,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         type: "string",
                                         "x-dynamic-source": "block_ids"
                                     },
-                                    commonSchemas.block_descriptor
+                                    CommonSchemas.blockDescriptor
                                 ]
                             }
                         },
@@ -4976,7 +4976,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "string",
                                     "x-dynamic-source": "block_ids"
                                 },
-                                commonSchemas.block_descriptor
+                                CommonSchemas.blockDescriptor
                             ]
                         },
                         vegetation_feature: {
@@ -5142,7 +5142,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "string",
                                     "x-dynamic-source": "block_ids"
                                 },
-                                commonSchemas.block_descriptor
+                                CommonSchemas.blockDescriptor
                             ]
                         },
                         allow_adjacent: {
@@ -5185,7 +5185,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "string",
                                     "x-dynamic-source": "block_ids"
                                 },
-                                commonSchemas.block_descriptor
+                                CommonSchemas.blockDescriptor
                             ]
                         },
                         enforce_placement_rules: {
@@ -5201,7 +5201,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         type: "string",
                                         "x-dynamic-source": "block_ids"
                                     },
-                                    commonSchemas.block_descriptor
+                                    CommonSchemas.blockDescriptor
                                 ]
                             }
                         },
@@ -5297,7 +5297,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "string",
                                     "x-dynamic-source": "block_ids"
                                 },
-                                commonSchemas.block_descriptor
+                                CommonSchemas.blockDescriptor
                             ]
                         },
                         frustum_block: {
@@ -5307,7 +5307,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "string",
                                     "x-dynamic-source": "block_ids"
                                 },
-                                commonSchemas.block_descriptor
+                                CommonSchemas.blockDescriptor
                             ]
                         },
                         base_block: {
@@ -5317,7 +5317,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "string",
                                     "x-dynamic-source": "block_ids"
                                 },
-                                commonSchemas.block_descriptor
+                                CommonSchemas.blockDescriptor
                             ]
                         },
                         middle_block: {
@@ -5327,7 +5327,7 @@ const baseSchema: MinecraftJsonSchema = {
                                     type: "string",
                                     "x-dynamic-source": "block_ids"
                                 },
-                                commonSchemas.block_descriptor
+                                CommonSchemas.blockDescriptor
                             ]
                         },
                         height_range: {
@@ -5362,7 +5362,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         type: "string",
                                         "x-dynamic-source": "block_ids"
                                     },
-                                    commonSchemas.block_descriptor
+                                    CommonSchemas.blockDescriptor
                                 ]
                             }
                         },
@@ -5375,7 +5375,7 @@ const baseSchema: MinecraftJsonSchema = {
                                         type: "string",
                                         "x-dynamic-source": "block_ids"
                                     },
-                                    commonSchemas.block_descriptor
+                                    CommonSchemas.blockDescriptor
                                 ]
                             }
                         }
@@ -5619,7 +5619,7 @@ const versionedChanges: SchemaChange[] = [
                                             type: "string",
                                             "x-dynamic-source": "block_ids"
                                         },
-                                        commonSchemas.block_descriptor,
+                                        CommonSchemas.blockDescriptor,
                                         {
                                             type: "array",
                                             items: {
@@ -5633,7 +5633,7 @@ const versionedChanges: SchemaChange[] = [
                                                                 type: "string",
                                                                 "x-dynamic-source": "block_ids"
                                                             },
-                                                            commonSchemas.block_descriptor
+                                                            CommonSchemas.blockDescriptor
                                                         ]
                                                     },
                                                     weight: {
@@ -5674,7 +5674,7 @@ const versionedChanges: SchemaChange[] = [
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor,
+                                                CommonSchemas.blockDescriptor,
                                                 {
                                                     type: "array",
                                                     items: {
@@ -5688,7 +5688,7 @@ const versionedChanges: SchemaChange[] = [
                                                                         type: "string",
                                                                         "x-dynamic-source": "block_ids"
                                                                     },
-                                                                    commonSchemas.block_descriptor
+                                                                    CommonSchemas.blockDescriptor
                                                                 ]
                                                             },
                                                             weight: {
@@ -5707,7 +5707,7 @@ const versionedChanges: SchemaChange[] = [
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor,
+                                                CommonSchemas.blockDescriptor,
                                                 {
                                                     type: "array",
                                                     items: {
@@ -5721,7 +5721,7 @@ const versionedChanges: SchemaChange[] = [
                                                                         type: "string",
                                                                         "x-dynamic-source": "block_ids"
                                                                     },
-                                                                    commonSchemas.block_descriptor
+                                                                    CommonSchemas.blockDescriptor
                                                                 ]
                                                             },
                                                             weight: {
@@ -5740,7 +5740,7 @@ const versionedChanges: SchemaChange[] = [
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor,
+                                                CommonSchemas.blockDescriptor,
                                                 {
                                                     type: "array",
                                                     items: {
@@ -5754,7 +5754,7 @@ const versionedChanges: SchemaChange[] = [
                                                                         type: "string",
                                                                         "x-dynamic-source": "block_ids"
                                                                     },
-                                                                    commonSchemas.block_descriptor
+                                                                    CommonSchemas.blockDescriptor
                                                                 ]
                                                             },
                                                             weight: {
@@ -5773,7 +5773,7 @@ const versionedChanges: SchemaChange[] = [
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor,
+                                                CommonSchemas.blockDescriptor,
                                                 {
                                                     type: "array",
                                                     items: {
@@ -5787,7 +5787,7 @@ const versionedChanges: SchemaChange[] = [
                                                                         type: "string",
                                                                         "x-dynamic-source": "block_ids"
                                                                     },
-                                                                    commonSchemas.block_descriptor
+                                                                    CommonSchemas.blockDescriptor
                                                                 ]
                                                             },
                                                             weight: {
@@ -5806,7 +5806,7 @@ const versionedChanges: SchemaChange[] = [
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor,
+                                                CommonSchemas.blockDescriptor,
                                                 {
                                                     type: "array",
                                                     items: {
@@ -5820,7 +5820,7 @@ const versionedChanges: SchemaChange[] = [
                                                                         type: "string",
                                                                         "x-dynamic-source": "block_ids"
                                                                     },
-                                                                    commonSchemas.block_descriptor
+                                                                    CommonSchemas.blockDescriptor
                                                                 ]
                                                             },
                                                             weight: {
@@ -5839,7 +5839,7 @@ const versionedChanges: SchemaChange[] = [
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor,
+                                                CommonSchemas.blockDescriptor,
                                                 {
                                                     type: "array",
                                                     items: {
@@ -5853,7 +5853,7 @@ const versionedChanges: SchemaChange[] = [
                                                                         type: "string",
                                                                         "x-dynamic-source": "block_ids"
                                                                     },
-                                                                    commonSchemas.block_descriptor
+                                                                    CommonSchemas.blockDescriptor
                                                                 ]
                                                             },
                                                             weight: {
@@ -5872,7 +5872,7 @@ const versionedChanges: SchemaChange[] = [
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor,
+                                                CommonSchemas.blockDescriptor,
                                                 {
                                                     type: "array",
                                                     items: {
@@ -5886,7 +5886,7 @@ const versionedChanges: SchemaChange[] = [
                                                                         type: "string",
                                                                         "x-dynamic-source": "block_ids"
                                                                     },
-                                                                    commonSchemas.block_descriptor
+                                                                    CommonSchemas.blockDescriptor
                                                                 ]
                                                             },
                                                             weight: {
@@ -5905,7 +5905,7 @@ const versionedChanges: SchemaChange[] = [
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor,
+                                                CommonSchemas.blockDescriptor,
                                                 {
                                                     type: "array",
                                                     items: {
@@ -5919,7 +5919,7 @@ const versionedChanges: SchemaChange[] = [
                                                                         type: "string",
                                                                         "x-dynamic-source": "block_ids"
                                                                     },
-                                                                    commonSchemas.block_descriptor
+                                                                    CommonSchemas.blockDescriptor
                                                                 ]
                                                             },
                                                             weight: {
@@ -5938,7 +5938,7 @@ const versionedChanges: SchemaChange[] = [
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor,
+                                                CommonSchemas.blockDescriptor,
                                                 {
                                                     type: "array",
                                                     items: {
@@ -5952,7 +5952,7 @@ const versionedChanges: SchemaChange[] = [
                                                                         type: "string",
                                                                         "x-dynamic-source": "block_ids"
                                                                     },
-                                                                    commonSchemas.block_descriptor
+                                                                    CommonSchemas.blockDescriptor
                                                                 ]
                                                             },
                                                             weight: {
@@ -5975,7 +5975,7 @@ const versionedChanges: SchemaChange[] = [
                                                 type: "string",
                                                 "x-dynamic-source": "block_ids"
                                             },
-                                            commonSchemas.block_descriptor
+                                            CommonSchemas.blockDescriptor
                                         ]
                                     }
                                 },
@@ -5994,7 +5994,7 @@ const versionedChanges: SchemaChange[] = [
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor,
+                                                CommonSchemas.blockDescriptor,
                                                 {
                                                     type: "array",
                                                     items: {
@@ -6008,7 +6008,7 @@ const versionedChanges: SchemaChange[] = [
                                                                         type: "string",
                                                                         "x-dynamic-source": "block_ids"
                                                                     },
-                                                                    commonSchemas.block_descriptor
+                                                                    CommonSchemas.blockDescriptor
                                                                 ]
                                                             },
                                                             weight: {
@@ -6027,7 +6027,7 @@ const versionedChanges: SchemaChange[] = [
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor,
+                                                CommonSchemas.blockDescriptor,
                                                 {
                                                     type: "array",
                                                     items: {
@@ -6041,7 +6041,7 @@ const versionedChanges: SchemaChange[] = [
                                                                         type: "string",
                                                                         "x-dynamic-source": "block_ids"
                                                                     },
-                                                                    commonSchemas.block_descriptor
+                                                                    CommonSchemas.blockDescriptor
                                                                 ]
                                                             },
                                                             weight: {
@@ -6060,7 +6060,7 @@ const versionedChanges: SchemaChange[] = [
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor,
+                                                CommonSchemas.blockDescriptor,
                                                 {
                                                     type: "array",
                                                     items: {
@@ -6074,7 +6074,7 @@ const versionedChanges: SchemaChange[] = [
                                                                         type: "string",
                                                                         "x-dynamic-source": "block_ids"
                                                                     },
-                                                                    commonSchemas.block_descriptor
+                                                                    CommonSchemas.blockDescriptor
                                                                 ]
                                                             },
                                                             weight: {
@@ -6093,7 +6093,7 @@ const versionedChanges: SchemaChange[] = [
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor,
+                                                CommonSchemas.blockDescriptor,
                                                 {
                                                     type: "array",
                                                     items: {
@@ -6107,7 +6107,7 @@ const versionedChanges: SchemaChange[] = [
                                                                         type: "string",
                                                                         "x-dynamic-source": "block_ids"
                                                                     },
-                                                                    commonSchemas.block_descriptor
+                                                                    CommonSchemas.blockDescriptor
                                                                 ]
                                                             },
                                                             weight: {
@@ -6126,7 +6126,7 @@ const versionedChanges: SchemaChange[] = [
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor,
+                                                CommonSchemas.blockDescriptor,
                                                 {
                                                     type: "array",
                                                     items: {
@@ -6140,7 +6140,7 @@ const versionedChanges: SchemaChange[] = [
                                                                         type: "string",
                                                                         "x-dynamic-source": "block_ids"
                                                                     },
-                                                                    commonSchemas.block_descriptor
+                                                                    CommonSchemas.blockDescriptor
                                                                 ]
                                                             },
                                                             weight: {
@@ -6159,7 +6159,7 @@ const versionedChanges: SchemaChange[] = [
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor,
+                                                CommonSchemas.blockDescriptor,
                                                 {
                                                     type: "array",
                                                     items: {
@@ -6173,7 +6173,7 @@ const versionedChanges: SchemaChange[] = [
                                                                         type: "string",
                                                                         "x-dynamic-source": "block_ids"
                                                                     },
-                                                                    commonSchemas.block_descriptor
+                                                                    CommonSchemas.blockDescriptor
                                                                 ]
                                                             },
                                                             weight: {
@@ -6192,7 +6192,7 @@ const versionedChanges: SchemaChange[] = [
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor,
+                                                CommonSchemas.blockDescriptor,
                                                 {
                                                     type: "array",
                                                     items: {
@@ -6206,7 +6206,7 @@ const versionedChanges: SchemaChange[] = [
                                                                         type: "string",
                                                                         "x-dynamic-source": "block_ids"
                                                                     },
-                                                                    commonSchemas.block_descriptor
+                                                                    CommonSchemas.blockDescriptor
                                                                 ]
                                                             },
                                                             weight: {
@@ -6225,7 +6225,7 @@ const versionedChanges: SchemaChange[] = [
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor,
+                                                CommonSchemas.blockDescriptor,
                                                 {
                                                     type: "array",
                                                     items: {
@@ -6239,7 +6239,7 @@ const versionedChanges: SchemaChange[] = [
                                                                         type: "string",
                                                                         "x-dynamic-source": "block_ids"
                                                                     },
-                                                                    commonSchemas.block_descriptor
+                                                                    CommonSchemas.blockDescriptor
                                                                 ]
                                                             },
                                                             weight: {
@@ -6258,7 +6258,7 @@ const versionedChanges: SchemaChange[] = [
                                                     type: "string",
                                                     "x-dynamic-source": "block_ids"
                                                 },
-                                                commonSchemas.block_descriptor,
+                                                CommonSchemas.blockDescriptor,
                                                 {
                                                     type: "array",
                                                     items: {
@@ -6272,7 +6272,7 @@ const versionedChanges: SchemaChange[] = [
                                                                         type: "string",
                                                                         "x-dynamic-source": "block_ids"
                                                                     },
-                                                                    commonSchemas.block_descriptor
+                                                                    CommonSchemas.blockDescriptor
                                                                 ]
                                                             },
                                                             weight: {

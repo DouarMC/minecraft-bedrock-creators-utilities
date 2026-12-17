@@ -1,5 +1,6 @@
 import * as path from "path";
 import * as vscode from "vscode";
+import { ExtensionLogger } from "../logging/ExtensionLogger";
 import { MinecraftProject } from "../../core/minecraft/models/projects/MinecraftProject";
 import { PlatformUtils } from "../../utils/PlatformUtils";
 import { MinecraftProjectLoader } from "./MinecraftProjectLoader";
@@ -104,13 +105,13 @@ export class MinecraftProjectManager implements vscode.Disposable {
             }
 
             this.setCurrentProject(loadedProject);
-            console.log(`[MBCU] Projet Minecraft chargé : ${loadedProject.id}`);
+            ExtensionLogger.info(`Projet Minecraft chargé : ${loadedProject.id}`);
         } catch (error) {
             if (this.isDisposed || generation !== this.reloadGeneration) {
                 return;
             }
 
-            console.error("[MBCU] Échec du chargement du projet Minecraft :", error);
+            ExtensionLogger.error("Échec du chargement du projet Minecraft", error);
             this.clear();
         }
     }

@@ -1,4 +1,5 @@
 import * as vscode from "vscode";
+import { ExtensionLogger } from "../logging/ExtensionLogger";
 import { MinecraftProject } from "../../core/minecraft/models/projects/MinecraftProject";
 import { MinecraftGame } from "../../core/minecraft/models/games/MinecraftGame";
 import { MinecraftPreviewGame } from "../../core/minecraft/models/games/MinecraftPreviewGame";
@@ -138,7 +139,7 @@ export class MinecraftGameManager {
      */
     public async isInstalled(game: MinecraftGame): Promise<boolean> {
         if (! PlatformUtils.isWindows()) {
-            console.log("La vérification de l'installation de Minecraft n'est disponible que sur Windows.");
+            ExtensionLogger.info("La vérification de l'installation de Minecraft n'est disponible que sur Windows.");
             return false;
         }
 
@@ -147,7 +148,7 @@ export class MinecraftGameManager {
             await this.getDataFolder(game);
             return true;
         } catch (error) {
-            console.log(`Minecraft ${game.installFolderName} n'est pas installé ou un problème est survenu.`, error);
+            ExtensionLogger.warn(`Minecraft ${game.installFolderName} n'est pas installé ou un problème est survenu.`, error);
             return false;
         }
     }

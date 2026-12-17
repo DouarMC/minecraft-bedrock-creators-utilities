@@ -1,4 +1,4 @@
-import { commonSchemas } from "../../shared/commonSchemas";
+import { CommonSchemas } from "../../shared/CommonSchemas";
 import { MinecraftJsonSchema } from "../../../common/types/MinecraftJsonSchema";
 import { VersionedSchema, SchemaChange } from "../../../common/types/VersionedSchema";
 
@@ -112,7 +112,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                 },
                                                                 filters: {
                                                                     description: "Filtre qui doit être validé pour que l'échange soit disponible.",
-                                                                    ...commonSchemas.minecraft_filter
+                                                                    ...CommonSchemas.minecraftFilter
                                                                 }
                                                             }
                                                         },
@@ -189,7 +189,7 @@ const baseSchema: MinecraftJsonSchema = {
                                                                 },
                                                                 filters: {
                                                                     description: "Filtre qui doit être validé pour que l'échange soit disponible.",
-                                                                    ...commonSchemas.minecraft_filter
+                                                                    ...CommonSchemas.minecraftFilter
                                                                 }
                                                             }
                                                         },

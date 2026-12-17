@@ -1,4 +1,5 @@
 import * as vscode from "vscode";
+import { ExtensionLogger } from "../../services/logging/ExtensionLogger";
 import { Feature } from "../Feature";
 import { McStatsParser, McStatsTickData } from "../../core/minecraft/McStatsParser";
 import { VscodeUtils } from "../../utils/VscodeUtils";
@@ -48,7 +49,7 @@ export class McStatsVisualizerFeature extends Feature {
                     }
                 );
 
-                console.log(`Analyse terminée. ${allStats.length} points de données prêts.`);
+                ExtensionLogger.info(`Analyse McStats terminée : ${allStats.length} points de données prêts.`);
                 McStatsWebview.show(allStats);
             } catch (error) {
                 const detail = error instanceof Error ? error.message : String(error);

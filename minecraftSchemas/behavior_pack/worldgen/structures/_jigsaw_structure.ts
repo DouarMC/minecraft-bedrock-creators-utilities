@@ -1,4 +1,4 @@
-import { commonSchemas } from "../../../shared/commonSchemas";
+import { CommonSchemas } from "../../../shared/CommonSchemas";
 import { DynamicSource } from "../../../shared/DynamicSource";
 import { schemaPatterns } from "../../../shared/schemaPatterns";
 import { MinecraftJsonSchema } from "../../../../common/types/MinecraftJsonSchema";
@@ -38,12 +38,12 @@ const baseSchema: MinecraftJsonSchema = {
                     description: "Les biomes exprimés sous forme de filtres de conditions pour lesquels la structure Jigsaw peut être générée.",
                     oneOf: [
                         {
-                            ...commonSchemas.minecraft_filter
+                            ...CommonSchemas.minecraftFilter
                         },
                         {
                             type: "array",
                             items: {
-                                ...commonSchemas.minecraft_filter
+                                ...CommonSchemas.minecraftFilter
                             }
                         }
                     ]

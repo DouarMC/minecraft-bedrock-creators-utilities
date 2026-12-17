@@ -1,5 +1,6 @@
 import * as vscode from "vscode";
 import { Feature } from "./features/Feature";
+import { ExtensionLogger } from "./services/logging/ExtensionLogger";
 import { InitProjectFeature } from "./features/projectInit/InitProjectFeature";
 import { MinecraftProjectManager } from "./services/projects/MinecraftProjectManager";
 import { MinecraftGameManager } from "./services/minecraft/MinecraftGameManager";
@@ -24,7 +25,9 @@ export interface ExtensionApi {
 }
 
 export async function activate(context: vscode.ExtensionContext): Promise<ExtensionApi> {
-    console.log("[MBCU] Activating Minecraft Bedrock Code Utils extension...");
+    const logger = new ExtensionLogger();
+    context.subscriptions.push(logger);
+    ExtensionLogger.info("Activating Minecraft Bedrock Creators Utilities extension...");
 
     // Initialise le gestionnaire de projet Minecraft pour gérer le projet actuellement chargé dans l'extension
     const minecraftProjectManager = new MinecraftProjectManager();
@@ -69,7 +72,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<Extens
 
     for (const feature of features) {
         feature.register();
-        console.log(`[MBCU] Feature registered: ${feature.constructor.name}`);
+        ExtensionLogger.info(`Feature registered: ${feature.constructor.name}`);
     }
 
     return {
