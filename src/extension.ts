@@ -1,10 +1,12 @@
 import * as vscode from "vscode";
-
-import { VscodeUtils } from "./vscode-utils/VscodeUtils";
 import { Feature } from "./features/Feature";
 import { InitProjectFeature } from "./features/projectInit/InitProjectFeature";
 import { MinecraftProjectManager } from "./services/projects/MinecraftProjectManager";
 import { MinecraftGameManager } from "./services/minecraft/MinecraftGameManager";
+import { MinecraftFileResolverService } from "./services/minecraft/MinecraftFileResolverService";
+import { RemoteDataService } from "./services/network/RemoteDataService";
+import { MinecraftSchemaService } from "./services/schemas/MinecraftSchemaService";
+import { DynamicSourceResolver } from "./services/schemas/DynamicSourceResolver";
 import { DeployProjectFeature } from "./features/projectDeploy/DeployProjectFeature";
 import { ToggleAutoDeployFeature } from "./features/projectDeploy/ToggleAutoDeployFeature";
 import { ExploreMinecraftFoldersFeature } from "./features/exploreMinecraftFolders/ExploreMinecraftFoldersFeature";
@@ -12,31 +14,55 @@ import { ExportProjectFeature } from "./features/projectExport/ExportProjectFeat
 import { AddScriptApiFeature } from "./features/projectManage/AddScriptApiFeature";
 import { MinecraftSchemaFeature } from "./features/schema/MinecraftSchemaFeature";
 import { McStatsVisualizerFeature } from "./features/mcstats/McStatsVisualizerFeature";
-import { BrArchiveExtractorFeature } from "./features/mcstats/BrArchiveExtractorFeature";
+import { BrArchiveExtractorFeature } from "./features/brarchive/BrArchiveExtractorFeature";
 
-export async function activate(context: vscode.ExtensionContext) {
+export interface ExtensionApi {
+    readonly projectManager: MinecraftProjectManager;
+    readonly gameManager: MinecraftGameManager;
+    readonly fileResolver: MinecraftFileResolverService;
+    readonly remoteDataService: RemoteDataService;
+}
+
+export async function activate(context: vscode.ExtensionContext): Promise<ExtensionApi> {
     console.log("[MBCU] Activating Minecraft Bedrock Code Utils extension...");
 
-    // Initialise le contexte de l'extension pour qu'il soit accessible dans d'autres classes et fonctions
-    VscodeUtils.initializeContext(context);
-
     // Initialise le gestionnaire de projet Minecraft pour gérer le projet actuellement chargé dans l'extension
-    await MinecraftProjectManager.initialize(context.subscriptions);
+    const minecraftProjectManager = new MinecraftProjectManager();
+    context.subscriptions.push(minecraftProjectManager);
+    await minecraftProjectManager.initialize();
 
     // Initialise le gestionnaire de jeu Minecraft pour vérifier les installations de Minecraft Bedrock (Stable et Preview)
-    await MinecraftGameManager.initialize();
+    const minecraftGameManager = new MinecraftGameManager();
+    await minecraftGameManager.initialize();
+
+    // Initialise le résolveur de fichiers Minecraft (cache des packs et résolution des fichiers data-driven)
+    const minecraftFileResolver = new MinecraftFileResolverService(minecraftGameManager);
+    context.subscriptions.push(minecraftFileResolver);
+    minecraftFileResolver.initialize();
+
+    // Initialise le client réseau avec cache pour les schémas et catalogues distants
+    const remoteDataService = new RemoteDataService();
+
+    // Initialise les services de résolution de schémas et de suggestions dynamiques
+    const minecraftSchemaService = new MinecraftSchemaService(minecraftFileResolver, remoteDataService);
+    const dynamicSourceResolver = new DynamicSourceResolver(
+        minecraftProjectManager,
+        minecraftGameManager,
+        minecraftFileResolver,
+        remoteDataService
+    );
 
     /**
      * Enregistre toutes les fonctionnalités de l'extension. Chaque fonctionnalité est une instance de la classe abstraite Feature, qui doit implémenter la méthode register() pour s'enregistrer auprès de VSCode.
      */
     const features: Feature[] = [
-        new InitProjectFeature(context),
-        new DeployProjectFeature(context),
-        new ToggleAutoDeployFeature(context),
-        new ExploreMinecraftFoldersFeature(context),
-        new ExportProjectFeature(context),
-        new AddScriptApiFeature(context),
-        new MinecraftSchemaFeature(context),
+        new InitProjectFeature(context, remoteDataService),
+        new DeployProjectFeature(context, minecraftProjectManager, minecraftGameManager, minecraftFileResolver),
+        new ToggleAutoDeployFeature(context, minecraftProjectManager, minecraftGameManager, minecraftFileResolver),
+        new ExploreMinecraftFoldersFeature(context, minecraftGameManager),
+        new ExportProjectFeature(context, minecraftProjectManager, minecraftFileResolver),
+        new AddScriptApiFeature(context, minecraftProjectManager, minecraftFileResolver, remoteDataService),
+        new MinecraftSchemaFeature(context, minecraftSchemaService, dynamicSourceResolver),
         new McStatsVisualizerFeature(context),
         new BrArchiveExtractorFeature(context)
     ];
@@ -45,9 +71,15 @@ export async function activate(context: vscode.ExtensionContext) {
         feature.register();
         console.log(`[MBCU] Feature registered: ${feature.constructor.name}`);
     }
+
+    return {
+        projectManager: minecraftProjectManager,
+        gameManager: minecraftGameManager,
+        fileResolver: minecraftFileResolver,
+        remoteDataService
+    };
 }
 
 export function deactivate() {
-    MinecraftProjectManager.dispose();
-    VscodeUtils.clearContext();
+    // Les ressources sont libérées via context.subscriptions
 }

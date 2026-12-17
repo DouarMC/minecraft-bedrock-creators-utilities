@@ -41,29 +41,17 @@ jobs:
       - name: Build Schemas
         run: npm run build-schemas
 
-      # 4. Préparation du site final (Fusion des deux sources)
+      # 4. Préparation du site final (Fusion des schémas générés et des données statiques)
       - name: Prepare Final Artifact
         run: |
           # Créer un dossier temporaire pour le site web final
           mkdir _site
           
-          # A. Copier les Schémas générés vers la racine du site
-          # Le contenu de dist/minecraftSchemas ira à la racine
+          # A. Copier les schémas générés vers la racine du site
           cp -r dist/minecraftSchemas/* _site/
 
-          # B. Créer le dossier minecraftScriptApiModules dans le site
-          mkdir -p _site/minecraftScriptApiModules
-
-          # C. Copier le fichier stable.json (API Versions) vers la racine du site
-          # Le fichier sera accessible via /minecraftScriptApiModules/stable.json
-          cp dist/minecraftScriptApiModules/stable.json _site/minecraftScriptApiModules/stable.json
-
-          # D. Créer le dossier minecraftVanillaIdentifiers dans le site
-          mkdir -p _site/minecraftVanillaIdentifiers
-
-          # E. Copier le fichier stable.json (Vanilla Identifiers) vers la racine du site
-          # Le fichier sera accessible via /minecraftVanillaIdentifiers/stable.json
-          cp dist/minecraftVanillaIdentifiers/stable.json _site/minecraftVanillaIdentifiers/stable.json
+          # B. Copier toutes les données JSON statiques (scriptApiModules.json, vanillaIdentifiers.json, etc.)
+          cp -r data/* _site/
 
       # 5. Configuration et Upload
       - name: Setup Pages

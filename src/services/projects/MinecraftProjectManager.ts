@@ -1,132 +1,178 @@
+import * as path from "path";
 import * as vscode from "vscode";
 import { MinecraftProject } from "../../core/minecraft/models/projects/MinecraftProject";
+import { PlatformUtils } from "../../utils/PlatformUtils";
 import { MinecraftProjectLoader } from "./MinecraftProjectLoader";
 
 /**
- * Classe responsable de la gestion du projet Minecraft actuellement chargé dans l'extension.
+ * Gère le projet Minecraft actuellement chargé dans le workspace et notifie les changements.
  */
-export class MinecraftProjectManager {
-    /**
-     * Le projet Minecraft actuellement chargé, ou undefined s'il n'y en a pas.
-     * @verified
-     */
-    private static currentProject: MinecraftProject | undefined;
+export class MinecraftProjectManager implements vscode.Disposable {
+    private currentProject: MinecraftProject | undefined;
+    private readonly projectChangedEmitter = new vscode.EventEmitter<MinecraftProject | undefined>();
+    private readonly listeners: vscode.Disposable[] = [];
+    private reloadGeneration = 0;
+    private isDisposed = false;
 
     /**
-     * Le FileSystemWatcher pour surveiller les changements du fichier de configuration du projet Minecraft.
-     * @verified
+     * Événement déclenché lorsque le projet courant est chargé, rechargé ou fermé.
      */
-    private static configWatcher: vscode.FileSystemWatcher | undefined;
+    public readonly onDidChangeProject: vscode.Event<MinecraftProject | undefined> = this.projectChangedEmitter.event;
 
     /**
-     * Les écouteurs enregistrés pour le gestionnaire, qui seront nettoyés lors de la réinitialisation.
-     * @verified
+     * Initialise les écouteurs du workspace/configuration et charge le projet courant si présent.
      */
-    private static subscriptions: vscode.Disposable[] = [];
-
-    /**
-     * Initialise le MinecraftProjectManager en configurant les écouteurs nécessaires.
-     * @param extensionSubscriptions Les subscriptions de l'extension pour enregistrer les écouteurs.
-     * @verified
-     */
-    public static async initialize(extensionSubscriptions: vscode.Disposable[]): Promise<void> {
-        // Nettoie les écouteurs existants et le projet chargé avant de réinitialiser le gestionnaire.
-        this.dispose();
-
-        // Écoute les changements dans les dossiers de workspace pour recharger le projet Minecraft si nécessaire.
-        const workspaceFolderListener = vscode.workspace.onDidChangeWorkspaceFolders(() => {
-            this.reload();
-        });
-
-        // Charge le projet Minecraft au démarrage de l'extension
-        await this.reload();
-
-        // Crée un FileSystemWatcher pour surveiller les changements du fichier de configuration du projet Minecraft.
-        this.configWatcher = vscode.workspace.createFileSystemWatcher(`**/${MinecraftProjectLoader.CONFIG_FILE_NAME}`);
-
-        // Enregistre les écouteurs pour le gestionnaire et les ajoute aux subscriptions de l'extension.
-        this.subscriptions = [
-            workspaceFolderListener,
-            this.configWatcher,
-            this.configWatcher.onDidChange(() => this.reload()),
-            this.configWatcher.onDidCreate(() => this.reload()),
-            this.configWatcher.onDidDelete(() => this.clear())
-        ];
-        extensionSubscriptions.push(...this.subscriptions);
-    }
-
-    /**
-     * Libère les écouteurs du gestionnaire et efface le projet chargé.
-     * @verified
-     */
-    public static dispose(): void {
-        // Pour chaque écouteur enregistré, on appelle sa méthode dispose() pour libérer les ressources.
-        for (const subscription of this.subscriptions) {
-            subscription.dispose();
+    public async initialize(): Promise<void> {
+        if (this.isDisposed) {
+            throw new Error("Impossible d'initialiser un MinecraftProjectManager déjà libéré.");
         }
 
-        this.subscriptions = []; // Réinitialise la liste des écouteurs à un tableau vide.
-        this.configWatcher = undefined; // Réinitialise le FileSystemWatcher à undefined.
-        this.clear(); // Efface le projet actuellement chargé.
+        this.disposeListeners();
+
+        const workspaceFolderListener = vscode.workspace.onDidChangeWorkspaceFolders(() => {
+            void this.reload();
+        });
+
+        await this.reload();
+
+        const configWatcher = vscode.workspace.createFileSystemWatcher(`**/${MinecraftProjectLoader.CONFIG_FILE_NAME}`);
+        this.listeners.push(
+            workspaceFolderListener,
+            configWatcher,
+            configWatcher.onDidChange((uri) => {
+                if (this.isTrackedConfigUri(uri)) {
+                    void this.reload();
+                }
+            }),
+            configWatcher.onDidCreate((uri) => {
+                if (this.isTrackedConfigUri(uri)) {
+                    void this.reload();
+                }
+            }),
+            configWatcher.onDidDelete((uri) => {
+                if (this.isTrackedConfigUri(uri)) {
+                    void this.reload();
+                }
+            })
+        );
     }
 
     /**
-     * Recharge le projet Minecraft à partir du dossier de workspace ouvert.
-     * Efface le projet courant si aucun workspace ou fichier de configuration n'est présent.
-     * Journalise les erreurs rencontrées pendant le chargement du projet.
-     * @verified
+     * Libère les écouteurs, l'émetteur d'événements et efface le projet courant.
      */
-    public static async reload(): Promise<void> {
-        // Récuperation du premier dossier de workspace ouvert.
-        const folder = vscode.workspace.workspaceFolders?.[0]?.uri;
-        if (! folder) {
+    public dispose(): void {
+        if (this.isDisposed) {
+            return;
+        }
+
+        this.isDisposed = true;
+        this.reloadGeneration++;
+        this.disposeListeners();
+        this.clear();
+        this.projectChangedEmitter.dispose();
+    }
+
+    /**
+     * Recharge le projet Minecraft à partir des dossiers du workspace ouverts.
+     * Efface le projet courant si aucun dossier ne contient de configuration valide.
+     */
+    public async reload(): Promise<void> {
+        const generation = ++this.reloadGeneration;
+        const workspaceFolders = vscode.workspace.workspaceFolders;
+        if (!workspaceFolders || workspaceFolders.length === 0) {
             this.clear();
             return;
         }
 
         try {
-            // On tente de charger le projet Minecraft à partir du dossier de workspace.
-            const project = await MinecraftProjectLoader.loadIfPresent(folder);
-            // Si aucun projet n'est trouvé, on efface le projet courant.
-            if (! project) {
+            let loadedProject: MinecraftProject | undefined;
+            for (const folder of workspaceFolders) {
+                const candidate = await MinecraftProjectLoader.loadIfPresent(folder.uri);
+                if (candidate) {
+                    loadedProject = candidate;
+                    break;
+                }
+            }
+
+            if (this.isDisposed || generation !== this.reloadGeneration) {
+                return;
+            }
+
+            if (!loadedProject) {
                 this.clear();
                 return;
             }
 
-            // Si un projet est trouvé, on le définit comme le projet courant.
-            this.currentProject = project;
-            console.log(`[MBCU] Projet Minecraft chargé : ${project.id}`);
+            this.setCurrentProject(loadedProject);
+            console.log(`[MBCU] Projet Minecraft chargé : ${loadedProject.id}`);
         } catch (error) {
-            // Si une erreur survient lors du chargement du projet, on la journalise et on efface le projet courant.
+            if (this.isDisposed || generation !== this.reloadGeneration) {
+                return;
+            }
+
             console.error("[MBCU] Échec du chargement du projet Minecraft :", error);
             this.clear();
         }
     }
 
     /**
-     * Renvoie le projet actuellement chargé, ou undefined s'il n'y en a pas.
+     * Retourne le projet actuellement chargé, ou undefined s'il n'y en a pas.
+     */
+    public findProject(): MinecraftProject | undefined {
+        return this.currentProject;
+    }
+
+    /**
+     * Retourne le projet actuellement chargé, ou lève une erreur s'il n'y en a pas.
      * @throws {Error} Si aucun projet n'est actuellement chargé.
      */
-    public static getProject(): MinecraftProject {
-        if (! this.currentProject) {
+    public getProject(): MinecraftProject {
+        if (!this.currentProject) {
             throw new Error("Aucun projet Minecraft n'est actuellement chargé.");
         }
+
         return this.currentProject;
     }
 
     /**
      * Indique si un projet est actuellement chargé.
-     * @returns 
      */
-    public static hasProject(): boolean {
+    public hasProject(): boolean {
         return this.currentProject !== undefined;
     }
 
     /**
      * Efface le projet actuellement chargé.
-     * @verified
      */
-    public static clear(): void {
-        this.currentProject = undefined;
+    public clear(): void {
+        this.setCurrentProject(undefined);
+    }
+
+    private setCurrentProject(project: MinecraftProject | undefined): void {
+        const previousProject = this.currentProject;
+        this.currentProject = project;
+
+        if (previousProject !== project) {
+            this.projectChangedEmitter.fire(project);
+        }
+    }
+
+    private isTrackedConfigUri(uri: vscode.Uri): boolean {
+        const workspaceFolders = vscode.workspace.workspaceFolders ?? [];
+        const normalize = (fsPath: string) => {
+            const resolved = path.resolve(fsPath);
+            return PlatformUtils.isWindows() ? resolved.toLowerCase() : resolved;
+        };
+        const targetPath = normalize(uri.fsPath);
+
+        return workspaceFolders.some(folder =>
+            normalize(vscode.Uri.joinPath(folder.uri, MinecraftProjectLoader.CONFIG_FILE_NAME).fsPath) === targetPath
+        );
+    }
+
+    private disposeListeners(): void {
+        while (this.listeners.length > 0) {
+            this.listeners.pop()?.dispose();
+        }
     }
 }

@@ -1,9 +1,10 @@
 import * as vscode from "vscode";
-import { ExtensionConfig } from "../../core/ExtensionConfig";
 import { FolderPickItem, PromptItems } from "./PromptItems";
 import { MinecraftAddonPackType, MinecraftProduct } from "../../core/minecraft/models/MinecraftTypes";
-import { MinecraftProjectMetadata } from "../../types/projectConfig";
-import { AddonScriptApiModules } from "../../types/addonProjectSetup";
+import { MinecraftProjectMetadata } from "../../core/minecraft/models/projects/MinecraftProjectConfig";
+import { AddonScriptApiModules } from "../../core/minecraft/models/projects/AddonSetupTypes";
+import { RemoteDataService } from "../network/RemoteDataService";
+import { ScriptApiService } from "../projects/scaffolding/ScriptApiService";
 
 /**
  * Classe de service responsable de l'affichage des différentes boîtes de dialogue (prompts) pour interagir avec l'utilisateur et récupérer les informations nécessaires à la création et la configuration des projets Minecraft Bedrock. Cette classe utilise les éléments de sélection rapide (Quick Pick) définis dans la classe PromptItems pour afficher les différentes options à l'utilisateur.
@@ -106,101 +107,58 @@ export class PromptService {
 
     /**
      * Demande à l'utilisateur les modules de l'API Script à inclure et leurs versions.
-     * @param minecraftProduct Le produit Minecraft ciblé (Stable ou Preview) pour filtrer les versions des modules de l'API Script à proposer à l'utilisateur en fonction de la version de Minecraft ciblée par le projet.
-     * @throws {Error} Si aucun projet Minecraft n'est chargé, ou si la récupération des modules de l'API Script depuis le serveur échoue, ou si la création de la structure de l'API Script dans le projet échoue.
-     * @returns 
+     * @param minecraftProduct Le produit Minecraft ciblé (Stable ou Preview).
+     * @param remoteDataService Le service réseau utilisé pour charger le catalogue des modules.
      */
-    public static async askScriptApiModules(minecraftProduct: MinecraftProduct): Promise<AddonScriptApiModules | undefined> {
-        let minecraftScriptApiModules: Response;
-        try { // Tente de récupérer les modules de l'API Script depuis le repo github de mon projet
-            minecraftScriptApiModules = await fetch(ExtensionConfig.SCHEMA_BASE_URL + "minecraftScriptApiModules/stable.json");
-        } catch (error) {
-            if (error instanceof Error) {
-                throw new Error(`Erreur lors de la récupération des modules de l'API Script depuis le serveur : ${error.message}`);
-            }
+    public static async askScriptApiModules(
+        minecraftProduct: MinecraftProduct,
+        remoteDataService: RemoteDataService = new RemoteDataService()
+    ): Promise<AddonScriptApiModules | undefined> {
+        const modulesCatalog = await vscode.window.withProgress(
+            {
+                location: vscode.ProgressLocation.Notification,
+                title: "Chargement des modules de l'API Script..."
+            },
+            () => remoteDataService.fetchScriptApiModules()
+        );
+        const moduleNames = Object.keys(modulesCatalog);
 
-            throw error;
-        }
-
-        if (! minecraftScriptApiModules.ok) { // Si la réponse du serveur n'est pas OK (ex: 404, 500, etc.), on considère que la récupération a échoué et on affiche une erreur à l'utilisateur
-            throw new Error("Impossible de récupérer les modules de l'API Script depuis le serveur.");
-        }
-
-        const minecraftScriptApiModulesData = await minecraftScriptApiModules.json() as Record<string, any>; // On parse la réponse JSON
-        const moduleNames = Object.keys(minecraftScriptApiModulesData); // On récupère les noms des modules de l'API Script à partir de la réponse
-
-        if (moduleNames.length === 0) { // Si aucun module n'est trouvé dans la réponse, on affiche une erreur à l'utilisateur
+        if (moduleNames.length === 0) {
             throw new Error("Aucun module de l'API Script trouvé sur le serveur.");
         }
-        
-        // Affiche une boîte de dialogue pour sélectionner les modules de l'API Script à inclure
+
         const selectedModules = await vscode.window.showQuickPick(moduleNames, {
             title: "Modules de l'API Script",
             placeHolder: "Sélectionnez les modules à inclure",
-            canPickMany: true
+            canPickMany: true,
+            ignoreFocusOut: true
         });
 
-        if (!selectedModules || selectedModules.length === 0) { // Si l'utilisateur n'a sélectionné aucun module, on considère que l'opération a été annulée et on retourne undefined
+        if (!selectedModules || selectedModules.length === 0) {
             return;
         }
 
-        const selectedWithVersions: AddonScriptApiModules = {}; // On prépare un objet pour stocker les modules sélectionnés avec leurs versions correspondantes
-        for (const module of selectedModules) { // Pour chaque module sélectionné
-            const versions: string[] = []; // Tableau qui va contenir les versions disponibles pour le module sélectionné, à afficher dans la boîte de dialogue de sélection de version. On va ajouter les versions dans cet ordre : stables (de la plus récente à la plus ancienne), puis si le produit Minecraft ciblé est Stable on ajoute la Beta Stable, sinon on ajoute la Release Candidate Preview et la Beta Preview (de la plus récente à la plus ancienne)
-            const versionMap: Record<string, string> = {}; // Objet qui va faire le lien entre les versions affichées à l'utilisateur (clés) et les versions npm correspondantes (valeurs), nécessaire pour ensuite ajouter la bonne version npm dans le package.json du projet en fonction de la version sélectionnée par l'utilisateur
+        const selectedWithVersions: AddonScriptApiModules = {};
+        for (const moduleName of selectedModules) {
+            const { versions, versionMap } = ScriptApiService.resolveSelectableModuleVersions(
+                modulesCatalog[moduleName],
+                minecraftProduct
+            );
 
-            const moduleVersionInfos = minecraftScriptApiModulesData[module]; // On récupère les informations de version pour le module sélectionné à partir de la réponse du serveur
-            if (Array.isArray(moduleVersionInfos.stable_versions)) { // Si des versions stables sont disponibles pour le module sélectionné
-                // On fait une copie (.slice) pour ne pas modifier l'original, puis reverse
-                const stableVersions = moduleVersionInfos.stable_versions.slice().reverse();
-                versions.push(...stableVersions); // On ajoute les versions stables à la liste des versions à afficher
-                for (const v of stableVersions) { // On ajoute les versions stables dans le versionMap pour faire le lien entre la version affichée et la version npm correspondante
-                    versionMap[v] = v;
-                }
-            }
-
-            if (minecraftProduct === "stable") { // Si le projet cible la version Stable de Minecraft
-                // On ajoutee la Beta Stable (Si elle existe)
-                if (moduleVersionInfos.last_beta_version_stable) {
-                    for (const [v, npmV] of Object.entries(moduleVersionInfos.last_beta_version_stable)) {
-                        versions.unshift(v);
-                        versionMap[v] = npmV as string;
-                    }
-                }
-            } else { // Si le projet cible la version Preview de Minecraft
-                // On ajoute la Release Candidate Preview (Si elle existe)
-                if (moduleVersionInfos.last_release_candidate_version_preview) {
-                    for (const [v, npmV] of Object.entries(moduleVersionInfos.last_release_candidate_version_preview)) {
-                        versions.unshift(v);
-                        versionMap[v] = npmV as string;
-                    }
-                }
-
-                // // On ajoute la Beta Preview (Si elle existe)
-                if (moduleVersionInfos.last_beta_version_preview) {
-                    for (const [v, npmV] of Object.entries(moduleVersionInfos.last_beta_version_preview)) {
-                        versions.unshift(v);
-                        versionMap[v] = npmV as string;
-                    }
-                }
-            }
-
-            // Si aucune version n'est disponible pour le module sélectionné, on affiche un message d'avertissement et on passe au module suivant
             if (versions.length === 0) {
-                vscode.window.showWarningMessage(`Aucune version trouvée pour le module ${module}`);
+                vscode.window.showWarningMessage(`Aucune version trouvée pour le module ${moduleName}`);
                 continue;
             }
 
-            // Affiche une boîte de dialogue pour sélectionner la version du module sélectionné à inclure
             const version = await vscode.window.showQuickPick(versions, {
-                title: `Version du module ${module}`,
-                placeHolder: `Sélectionnez la version du module ${module}`,
+                title: `Version du module ${moduleName}`,
+                placeHolder: `Sélectionnez la version du module ${moduleName}`,
                 ignoreFocusOut: true
             });
 
-            if (version) { // Si l'utilisateur a sélectionné une version, on l'ajoute à la liste des modules sélectionnés avec la version correspondante
-                selectedWithVersions[module] = {
-                    version: version,
+            if (version) {
+                selectedWithVersions[moduleName] = {
+                    version,
                     npmVersion: versionMap[version]
                 };
             }

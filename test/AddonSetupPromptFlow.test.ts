@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { AddonSetupPrompts, collectAddonSetupOptions } from "../src/features/projectInit/AddonSetupPromptFlow";
+import { AddonSetupPromptFlow, AddonSetupPrompts } from "../src/features/projectInit/AddonSetupPromptFlow";
 
 function createPrompts(overrides: Partial<AddonSetupPrompts> = {}): AddonSetupPrompts {
     return {
@@ -11,10 +11,10 @@ function createPrompts(overrides: Partial<AddonSetupPrompts> = {}): AddonSetupPr
     };
 }
 
-describe("collectAddonSetupOptions", () => {
+describe("AddonSetupPromptFlow", () => {
     it("stops when no pack types are selected", async () => {
         let askedForBehaviorPackModules = false;
-        const result = await collectAddonSetupOptions("stable", createPrompts({
+        const result = await AddonSetupPromptFlow.collect("stable", createPrompts({
             askBehaviorPackModuleTypes: async () => {
                 askedForBehaviorPackModules = true;
                 return ["data"];
@@ -27,7 +27,7 @@ describe("collectAddonSetupOptions", () => {
 
     it("stops silently when pack type selection is cancelled", async () => {
         let askedForBehaviorPackModules = false;
-        const result = await collectAddonSetupOptions("stable", createPrompts({
+        const result = await AddonSetupPromptFlow.collect("stable", createPrompts({
             askAddonPackTypes: async () => undefined,
             askBehaviorPackModuleTypes: async () => {
                 askedForBehaviorPackModules = true;
@@ -41,7 +41,7 @@ describe("collectAddonSetupOptions", () => {
 
     it("stops when no behavior pack modules are selected", async () => {
         let askedForScriptApiModules = false;
-        const result = await collectAddonSetupOptions("stable", createPrompts({
+        const result = await AddonSetupPromptFlow.collect("stable", createPrompts({
             askAddonPackTypes: async () => ["behavior_pack"],
             askScriptApiModules: async () => {
                 askedForScriptApiModules = true;
@@ -55,7 +55,7 @@ describe("collectAddonSetupOptions", () => {
 
     it("stops silently when behavior pack module selection is cancelled", async () => {
         let askedForScriptApiModules = false;
-        const result = await collectAddonSetupOptions("stable", createPrompts({
+        const result = await AddonSetupPromptFlow.collect("stable", createPrompts({
             askAddonPackTypes: async () => ["behavior_pack"],
             askBehaviorPackModuleTypes: async () => undefined,
             askScriptApiModules: async () => {
@@ -70,7 +70,7 @@ describe("collectAddonSetupOptions", () => {
 
     it("does not ask for behavior modules when only a resource pack is selected", async () => {
         let askedForBehaviorPackModules = false;
-        const result = await collectAddonSetupOptions("stable", createPrompts({
+        const result = await AddonSetupPromptFlow.collect("stable", createPrompts({
             askAddonPackTypes: async () => ["resource_pack"],
             askBehaviorPackModuleTypes: async () => {
                 askedForBehaviorPackModules = true;
@@ -90,7 +90,7 @@ describe("collectAddonSetupOptions", () => {
     });
 
     it("allows creating a script project without optional API dependencies", async () => {
-        const result = await collectAddonSetupOptions("preview", createPrompts({
+        const result = await AddonSetupPromptFlow.collect("preview", createPrompts({
             askAddonPackTypes: async () => ["behavior_pack"],
             askBehaviorPackModuleTypes: async () => ["script"]
         }));

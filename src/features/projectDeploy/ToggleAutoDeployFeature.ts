@@ -1,137 +1,135 @@
 import * as vscode from "vscode";
 import { Feature } from "../Feature";
 import { MinecraftProjectManager } from "../../services/projects/MinecraftProjectManager";
-import { ProjectDeployer } from "../../services/projects/ProjectDeployer";
+import { MinecraftGameManager } from "../../services/minecraft/MinecraftGameManager";
+import { MinecraftFileResolverService } from "../../services/minecraft/MinecraftFileResolverService";
+import { ProjectDeployer } from "../../services/projects/output/ProjectDeployer";
 import { MinecraftProject } from "../../core/minecraft/models/projects/MinecraftProject";
 
 /**
- * Fonctionnalité pour basculer le déploiement automatique d'un projet Minecraft Bedrock lorsque des changements sont détectés dans le dossier "addon" du projet. Cette fonctionnalité utilise un watcher pour surveiller les changements de fichiers et déclencher le déploiement automatique en conséquence. L'état du déploiement automatique est affiché dans la barre de statut de VSCode, permettant aux utilisateurs de voir rapidement s'il est activé ou désactivé, et de cliquer pour basculer son état.
+ * Fonctionnalité pour basculer le déploiement automatique d'un projet Minecraft Bedrock lorsque des changements sont détectés dans le dossier "addon" du projet.
  */
 export class ToggleAutoDeployFeature extends Feature {
-    /**
-     * Identifiant de la commande pour basculer le déploiement automatique
-     */
     private static readonly TOGGLE_AUTO_DEPLOY_COMMAND_ID = "minecraft-bedrock-creators-utilities.toggleAutoDeploy";
+    private static readonly IGNORED_FILES = ["contents.json", "textures_list.json"];
 
-    /**
-     * État actuel du déploiement automatique ("on" ou "off")
-     */
     private toggleState: "on" | "off" = "off";
-
-    /**
-     * Élément de la barre de statut pour afficher l'état du déploiement automatique
-     */
-    private statusBarItem: vscode.StatusBarItem =  vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 100);
-
-    /**
-     * Watcher pour surveiller les changements dans le dossier "addon" du projet Minecraft
-     */
+    private statusBarItem: vscode.StatusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 100);
     private watcher: vscode.FileSystemWatcher | undefined;
-    
-    public register(): void {
-        // Vérifie si un projet Minecraft est chargé avant d'enregistrer la commande
-        let minecraftProject: MinecraftProject;
-        try {
-            minecraftProject = MinecraftProjectManager.getProject();
-            console.warn(`[MBCU] Projet Minecraft actuellement chargé : ${minecraftProject.id}`);
-        } catch (error) {
-            vscode.window.showErrorMessage("Aucun projet Minecraft Bedrock n'est chargé. La fonctionnalité de basculement du déploiement automatique ne sera pas enregistrée.");
-            return;
-        }
 
-        // Enregistre la commande pour basculer le déploiement automatique
+    private readonly projectManager: MinecraftProjectManager;
+    private readonly gameManager: MinecraftGameManager;
+    private readonly fileResolver: MinecraftFileResolverService;
+
+    public constructor(
+        extensionContext: vscode.ExtensionContext,
+        projectManager: MinecraftProjectManager,
+        gameManager: MinecraftGameManager,
+        fileResolver: MinecraftFileResolverService
+    ) {
+        super(extensionContext);
+        this.projectManager = projectManager;
+        this.gameManager = gameManager;
+        this.fileResolver = fileResolver;
+    }
+
+    public register(): void {
         const disposable = vscode.commands.registerCommand(ToggleAutoDeployFeature.TOGGLE_AUTO_DEPLOY_COMMAND_ID, async () => {
-            // Bascule l'état du déploiement automatique
+            if (!this.projectManager.hasProject()) {
+                vscode.window.showWarningMessage("Aucun projet Minecraft Bedrock n'est chargé. Impossible d'activer le déploiement automatique.");
+                return;
+            }
+
             this.toggleState = this.toggleState === "on" ? "off" : "on";
 
-            if (this.toggleState === "on") { // Si le déploiement automatique est activé, démarre le watcher
+            if (this.toggleState === "on") {
                 await this.startWatcherIfPossible();
-                vscode.window.showInformationMessage("🟢 Déploiement automatique activé.");
-            } else { // Si le déploiement automatique est désactivé, arrête le watcher
+                if (this.toggleState === "on") {
+                    vscode.window.showInformationMessage("🟢 Déploiement automatique activé.");
+                }
+            } else {
                 this.stopWatcher();
                 vscode.window.showInformationMessage("🔴 Déploiement automatique désactivé.");
             }
 
-            this.updateStatusBar(); // Met à jour l'affichage de la barre de statut pour refléter le nouvel état du déploiement automatique
+            this.updateStatusBar();
         });
 
-        this.extensionContext.subscriptions.push(disposable, this.statusBarItem); // Assure que la commande et l'élément de la barre de statut sont correctement nettoyés lorsque l'extension est désactivée
+        const projectChangeSubscription = this.projectManager.onDidChangeProject(async (project) => {
+            this.stopWatcher();
+            if (!project) {
+                this.toggleState = "off";
+            } else if (this.toggleState === "on") {
+                await this.startWatcherIfPossible();
+            }
+            this.updateStatusBar();
+        });
 
-        this.statusBarItem.command = ToggleAutoDeployFeature.TOGGLE_AUTO_DEPLOY_COMMAND_ID; // Associe la commande de basculement à l'élément de la barre de statut pour permettre aux utilisateurs de cliquer dessus pour activer/désactiver le déploiement automatique
-        this.updateStatusBar(); // Met à jour l'affichage de la barre de statut pour refléter l'état initial du déploiement automatique
-        this.statusBarItem.show(); // Affiche l'élément de la barre de statut pour que les utilisateurs puissent voir et interagir avec le contrôle du déploiement automatique dès que l'extension est activée
+        this.statusBarItem.command = ToggleAutoDeployFeature.TOGGLE_AUTO_DEPLOY_COMMAND_ID;
+        this.updateStatusBar();
+
+        this.extensionContext.subscriptions.push(
+            disposable,
+            projectChangeSubscription,
+            this.statusBarItem,
+            { dispose: () => this.stopWatcher() }
+        );
     }
 
-    /**
-     * Met à jour l'affichage de la barre de statut en fonction de l'état du déploiement automatique
-     */
     private updateStatusBar(): void {
+        if (!this.projectManager.hasProject()) {
+            this.statusBarItem.hide();
+            return;
+        }
+
         this.statusBarItem.text = this.toggleState === "on" ? "🟢 Auto-Deploy" : "🔴 Auto-Deploy";
         this.statusBarItem.tooltip = this.toggleState === "on"
             ? "Le déploiement automatique est activé. Cliquez pour le désactiver."
             : "Le déploiement automatique est désactivé. Cliquez pour l'activer.";
+        this.statusBarItem.show();
     }
 
-    /**
-     * Démarre le watcher si un projet est chargé
-     * @returns 
-     */
     private async startWatcherIfPossible(): Promise<void> {
-        // Vérifie à nouveau si un projet Minecraft est chargé avant de démarrer le watcher
-        let minecraftProject: MinecraftProject;
-        try {
-            minecraftProject = MinecraftProjectManager.getProject();
-        } catch (error) {
+        const minecraftProject = this.projectManager.findProject();
+        if (!minecraftProject) {
             vscode.window.showWarningMessage("Aucun projet chargé, impossible d'activer le déploiement automatique.");
             this.toggleState = "off";
             this.updateStatusBar();
             return;
         }
 
-        // Surveille tous les fichiers dans le dossier "addon" et ses sous-dossiers
-        let pattern = new vscode.RelativePattern(minecraftProject.folderPath, "addon/**/*");
-        /**
-         * Liste des fichiers à ignorer pour éviter les déploiements inutiles
-         */
-        let ignoredFiles: string[] = ["contents.json", "textures_list.json"];
+        this.stopWatcher();
 
-        // Configure le watcher pour surveiller les changements dans le dossier "addon" du projet Minecraft
+        const pattern = new vscode.RelativePattern(minecraftProject.folderPath, "addon/**/*");
         this.watcher = vscode.workspace.createFileSystemWatcher(pattern, false, false, false);
-        // Fonction de rappel pour gérer les changements détectés par le watcher
+
         const onChange = async (uri: vscode.Uri) => {
-            if (uri.fsPath.endsWith(".js")) { // Ignore les fichiers JavaScript
+            if (uri.fsPath.endsWith(".js")) {
                 return;
             }
-            if (ignoredFiles.some(name => uri.fsPath.endsWith(name))) { // Ignore les fichiers de configuration spécifiques
+            if (ToggleAutoDeployFeature.IGNORED_FILES.some(name => uri.fsPath.endsWith(name))) {
                 return;
             }
 
-            try { // Tente de déployer le projet lorsque des changements sont détectés
-                await ProjectDeployer.deployProject(minecraftProject);
-            } catch (error: any) {
-                const errorMessage = error instanceof Error ? error.message : String(error);
-                vscode.window.showErrorMessage(`Échec du déploiement automatique du projet "${minecraftProject.id}": ${errorMessage}`);
-            }
+            await this.deployProjectWithErrorHandling(minecraftProject, "du déploiement automatique");
         };
 
-        this.watcher.onDidCreate(onChange); // Déclenche le déploiement automatique lorsque de nouveaux fichiers sont créés
-        this.watcher.onDidChange(onChange); // Déclenche le déploiement automatique lorsque des fichiers existants sont modifiés
-        this.watcher.onDidDelete(onChange); // Déclenche le déploiement automatique lorsque des fichiers sont supprimés
+        this.watcher.onDidCreate(onChange);
+        this.watcher.onDidChange(onChange);
+        this.watcher.onDidDelete(onChange);
 
-        this.extensionContext.subscriptions.push(this.watcher); // Assure que le watcher est correctement nettoyé lorsque l'extension est désactivée
+        await this.deployProjectWithErrorHandling(minecraftProject, "du déploiement initial");
+    }
 
-        // Tentative de déploiement initial
+    private async deployProjectWithErrorHandling(minecraftProject: MinecraftProject, phaseLabel: string): Promise<void> {
         try {
-            await ProjectDeployer.deployProject(minecraftProject);
-        } catch (error: any) {
+            await ProjectDeployer.deployProject(minecraftProject, this.gameManager, this.fileResolver);
+        } catch (error) {
             const errorMessage = error instanceof Error ? error.message : String(error);
-            vscode.window.showErrorMessage(`Échec du déploiement initial du projet "${minecraftProject.id}": ${errorMessage}`);
+            vscode.window.showErrorMessage(`Échec ${phaseLabel} du projet "${minecraftProject.id}": ${errorMessage}`);
         }
     }
 
-    /**
-     * Arrête le watcher s'il est actif
-     */
     private stopWatcher(): void {
         if (this.watcher) {
             this.watcher.dispose();

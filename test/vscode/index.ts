@@ -3,27 +3,25 @@ import { chmod, mkdtemp, mkdir, readFile, rm, stat, symlink, writeFile } from 'n
 import { tmpdir } from 'node:os';
 import * as path from 'node:path';
 import * as vscode from 'vscode';
+import { ExtensionApi } from '../../src/extension';
 import { AddonMinecraftProject } from '../../src/core/minecraft/models/projects/AddonMinecraftProject';
 import { MinecraftProjectConfig } from '../../src/core/minecraft/models/projects/MinecraftProjectConfig';
 import { MinecraftStableGame } from '../../src/core/minecraft/models/games/MinecraftStableGame';
-import { DynamicSourceHandlers } from '../../src/core/jsonSchema/DynamicSourceHandlers';
-import { DynamicBehaviorPackSourceHandlers } from '../../src/core/jsonSchema/dynamicSourceHandlers/DynamicBehaviorPackSourceHandlers';
-import { DynamicResourcePackSourceHandlers } from '../../src/core/jsonSchema/dynamicSourceHandlers/DynamicResourcePackSourceHandlers';
-import { AddonProjectScaffolder } from '../../src/services/projects/AddonProjectScaffolder';
+import { DynamicSourceResolver } from '../../src/services/schemas/DynamicSourceResolver';
+import { AddonProjectScaffolder } from '../../src/services/projects/scaffolding/AddonProjectScaffolder';
 import { MinecraftProjectManager } from '../../src/services/projects/MinecraftProjectManager';
 import { MinecraftProjectLoader } from '../../src/services/projects/MinecraftProjectLoader';
-import { ProjectDeployer } from '../../src/services/projects/ProjectDeployer';
-import { ProjectExporter } from '../../src/services/projects/ProjectExporter';
-import { ProjectInitializationCleanup } from '../../src/services/projects/ProjectInitializationCleanup';
-import { ProjectOutputPreparer } from '../../src/services/projects/ProjectOutputPreparer';
+import { ProjectDeployer } from '../../src/services/projects/output/ProjectDeployer';
+import { ProjectExporter } from '../../src/services/projects/output/ProjectExporter';
+import { ProjectOutputPreparer } from '../../src/services/projects/output/ProjectOutputPreparer';
 import { MinecraftFileResolverService } from '../../src/services/minecraft/MinecraftFileResolverService';
-import { ScriptApiService } from '../../src/services/projects/ScriptApiService';
-import { SchemaFetcher } from '../../src/core/network/SchemaFetcher';
+import { ScriptApiService } from '../../src/services/projects/scaffolding/ScriptApiService';
+import { RemoteDataService } from '../../src/services/network/RemoteDataService';
 import { MinecraftGameManager } from '../../src/services/minecraft/MinecraftGameManager';
 import { PromptService } from '../../src/services/prompts/PromptService';
-import { AddonStructureOptions } from '../../src/types/addonProjectSetup';
-import { MinecraftProjectMetadata } from '../../src/types/projectConfig';
-import { VscodeUtils } from '../../src/vscode-utils/VscodeUtils';
+import { AddonStructureOptions } from '../../src/core/minecraft/models/projects/AddonSetupTypes';
+import { MinecraftProjectMetadata } from '../../src/core/minecraft/models/projects/MinecraftProjectConfig';
+import { VscodeUtils } from '../../src/utils/VscodeUtils';
 
 const metadata: MinecraftProjectMetadata = {
     type: 'addon',
@@ -33,11 +31,19 @@ const metadata: MinecraftProjectMetadata = {
     minecraftProduct: 'stable'
 };
 
+function getLoadedExtension(): vscode.Extension<ExtensionApi> {
+    const extension = vscode.extensions.all.find(
+        candidate => candidate.packageJSON.name === 'minecraft-bedrock-creators-utilities'
+    ) as vscode.Extension<ExtensionApi> | undefined;
+    assert.ok(extension, 'The extension under test must be loaded.');
+    return extension;
+}
+
 async function linkLocalTypeScript(projectPath: string): Promise<void> {
     const localTypeScriptPath = path.join(projectPath, 'node_modules', 'typescript');
     await mkdir(path.dirname(localTypeScriptPath), { recursive: true });
     await symlink(
-        path.join(VscodeUtils.getContext().extensionPath, 'node_modules', 'typescript'),
+        path.join(getLoadedExtension().extensionPath, 'node_modules', 'typescript'),
         localTypeScriptPath,
         process.platform === 'win32' ? 'junction' : 'dir'
     );
@@ -111,7 +117,7 @@ async function verifyProjectExportPropagatesFilesystemErrors(): Promise<void> {
             options: { deploy: { prompt_to_launch_minecraft: true } }
         });
         const project = new AddonMinecraftProject(projectPath, projectConfig);
-        ProjectOutputPreparer.prepareProjectForOutput = async () => {};
+        ProjectOutputPreparer.prepareProjectForOutput = async () => ({});
         VscodeUtils.isDirectory = async () => {
             throw new Error('injected filesystem failure');
         };
@@ -130,8 +136,6 @@ async function verifyProjectExportPropagatesFilesystemErrors(): Promise<void> {
 async function verifyProjectDeployment(): Promise<void> {
     const projectPath = await mkdtemp(path.join(tmpdir(), 'mbcu-vscode-deploy-project-'));
     const deployPath = await mkdtemp(path.join(tmpdir(), 'mbcu-vscode-deploy-target-'));
-    const originalGetStableGame = MinecraftGameManager.getStableGame;
-    const originalGetComMojangFolder = MinecraftGameManager.getComMojangFolder;
 
     try {
         const behaviorPackPath = path.join(projectPath, 'addon', 'behavior_pack');
@@ -145,17 +149,16 @@ async function verifyProjectDeployment(): Promise<void> {
             options: { deploy: { prompt_to_launch_minecraft: true } }
         });
         const project = new AddonMinecraftProject(projectPath, projectConfig);
-        MinecraftGameManager.getStableGame = () => new MinecraftStableGame();
-        MinecraftGameManager.getComMojangFolder = async () => vscode.Uri.file(deployPath);
+        const gameManager = new MinecraftGameManager();
+        gameManager.getGameForProject = () => new MinecraftStableGame();
+        gameManager.getComMojangFolder = async () => vscode.Uri.file(deployPath);
 
-        await ProjectDeployer.deployProject(project);
+        await ProjectDeployer.deployProject(project, gameManager);
 
         const deployedPackPath = path.join(deploymentFolder, metadata.id);
         assert.equal(await readFile(path.join(deployedPackPath, 'sample.txt'), 'utf8'), 'deployment content');
         assert.deepEqual(JSON.parse(await readFile(path.join(deployedPackPath, 'contents.json'), 'utf8')), {});
     } finally {
-        MinecraftGameManager.getStableGame = originalGetStableGame;
-        MinecraftGameManager.getComMojangFolder = originalGetComMojangFolder;
         await rm(projectPath, { recursive: true, force: true });
         await rm(deployPath, { recursive: true, force: true });
     }
@@ -164,8 +167,6 @@ async function verifyProjectDeployment(): Promise<void> {
 async function verifyResourcePackExportAndDeployment(): Promise<void> {
     const projectPath = await mkdtemp(path.join(tmpdir(), 'mbcu-vscode-resource-project-'));
     const deployPath = await mkdtemp(path.join(tmpdir(), 'mbcu-vscode-resource-target-'));
-    const originalGetStableGame = MinecraftGameManager.getStableGame;
-    const originalGetComMojangFolder = MinecraftGameManager.getComMojangFolder;
 
     try {
         const resourcePackPath = path.join(projectPath, 'addon', 'resource_pack');
@@ -190,10 +191,11 @@ async function verifyResourcePackExportAndDeployment(): Promise<void> {
 
         const deploymentFolder = path.join(deployPath, 'development_resource_packs');
         await mkdir(deploymentFolder, { recursive: true });
-        MinecraftGameManager.getStableGame = () => new MinecraftStableGame();
-        MinecraftGameManager.getComMojangFolder = async () => vscode.Uri.file(deployPath);
+        const gameManager = new MinecraftGameManager();
+        gameManager.getGameForProject = () => new MinecraftStableGame();
+        gameManager.getComMojangFolder = async () => vscode.Uri.file(deployPath);
 
-        await ProjectDeployer.deployProject(project);
+        await ProjectDeployer.deployProject(project, gameManager);
 
         const deployedPackPath = path.join(deploymentFolder, resourceMetadata.id);
         assert.equal(
@@ -205,8 +207,6 @@ async function verifyResourcePackExportAndDeployment(): Promise<void> {
             ['textures/blocks/sample.png']
         );
     } finally {
-        MinecraftGameManager.getStableGame = originalGetStableGame;
-        MinecraftGameManager.getComMojangFolder = originalGetComMojangFolder;
         await rm(projectPath, { recursive: true, force: true });
         await rm(deployPath, { recursive: true, force: true });
     }
@@ -223,7 +223,7 @@ async function verifyScriptCompilation(): Promise<void> {
         });
         const project = new AddonMinecraftProject(projectPath, projectConfig);
 
-        await ScriptApiService.createScriptApiStructure(vscode.Uri.file(projectPath));
+        await ScriptApiService.createScriptApiStructure(projectPath, getLoadedExtension().extensionPath);
         await withoutGlobalTypeScript(
             projectPath,
             () => ProjectOutputPreparer.prepareProjectForOutput(project)
@@ -249,7 +249,7 @@ async function verifyScriptCompilationFailure(): Promise<void> {
         });
         const project = new AddonMinecraftProject(projectPath, projectConfig);
 
-        await ScriptApiService.createScriptApiStructure(vscode.Uri.file(projectPath));
+        await ScriptApiService.createScriptApiStructure(projectPath, getLoadedExtension().extensionPath);
         await writeFile(path.join(projectPath, 'addon', 'scripts', 'main.ts'), 'const invalid: string = 42;', 'utf8');
 
         await withoutGlobalTypeScript(
@@ -279,10 +279,10 @@ async function verifyGlobalTypeScriptFallback(): Promise<void> {
             options: { deploy: { prompt_to_launch_minecraft: true } }
         });
         const project = new AddonMinecraftProject(projectPath, projectConfig);
-        await ScriptApiService.createScriptApiStructure(vscode.Uri.file(projectPath));
+        await ScriptApiService.createScriptApiStructure(projectPath, getLoadedExtension().extensionPath);
         await assert.rejects(stat(path.join(projectPath, 'node_modules', 'typescript', 'bin', 'tsc')));
 
-        const extensionPath = VscodeUtils.getContext().extensionPath;
+        const extensionPath = getLoadedExtension().extensionPath;
         const extensionTypeScriptPath = path.join(extensionPath, 'node_modules', 'typescript', 'bin', 'tsc');
         const fallbackCommandPath = path.join(globalBinPath, process.platform === 'win32' ? 'tsc.cmd' : 'tsc');
         if (process.platform === 'win32') {
@@ -337,7 +337,7 @@ async function verifyProjectInitializationCleanup(): Promise<void> {
         await writeFile(path.join(projectPath, 'node_modules', 'typescript', 'package.json'), '{}', 'utf8');
         await writeFile(path.join(projectPath, 'keep-me.txt'), 'unrelated content', 'utf8');
 
-        await ProjectInitializationCleanup.removeGeneratedEntries(vscode.Uri.file(projectPath));
+        await AddonProjectScaffolder.removeGeneratedEntries(projectPath);
 
         for (const entry of ['.vscode', '.mcbe_project.json', 'addon', 'package.json', 'package-lock.json', 'node_modules']) {
             await assert.rejects(stat(path.join(projectPath, entry)));
@@ -371,7 +371,7 @@ async function verifyInitCommandRollsBackOnFailure(): Promise<void> {
     const originalAskProjectMetadata = PromptService.askProjectMetadata;
     const originalAskAddonPackTypes = PromptService.askAddonPackTypes;
     const originalAskBehaviorPackModuleTypes = PromptService.askBehaviorPackModuleTypes;
-    const originalCreateScaffold = AddonProjectScaffolder.create;
+    const originalCreateScaffold = AddonProjectScaffolder.createAddonStructure;
     const errorMessages: string[] = [];
 
     try {
@@ -383,13 +383,10 @@ async function verifyInitCommandRollsBackOnFailure(): Promise<void> {
         PromptService.askProjectMetadata = async () => metadata;
         PromptService.askAddonPackTypes = async () => ['behavior_pack'];
         PromptService.askBehaviorPackModuleTypes = async () => ['data'];
-        AddonProjectScaffolder.create = async (folder) => {
-            const partialPackFolder = vscode.Uri.joinPath(folder, 'addon', 'behavior_pack');
-            await vscode.workspace.fs.createDirectory(partialPackFolder);
-            await vscode.workspace.fs.writeFile(
-                vscode.Uri.joinPath(partialPackFolder, 'partial.txt'),
-                Buffer.from('partial scaffolding')
-            );
+        AddonProjectScaffolder.createAddonStructure = async (folderPath) => {
+            const partialPackFolder = path.join(folderPath, 'addon', 'behavior_pack');
+            await mkdir(partialPackFolder, { recursive: true });
+            await writeFile(path.join(partialPackFolder, 'partial.txt'), 'partial scaffolding', 'utf8');
             throw new Error('injected scaffolding failure');
         };
 
@@ -403,15 +400,88 @@ async function verifyInitCommandRollsBackOnFailure(): Promise<void> {
         PromptService.askProjectMetadata = originalAskProjectMetadata;
         PromptService.askAddonPackTypes = originalAskAddonPackTypes;
         PromptService.askBehaviorPackModuleTypes = originalAskBehaviorPackModuleTypes;
-        AddonProjectScaffolder.create = originalCreateScaffold;
+        AddonProjectScaffolder.createAddonStructure = originalCreateScaffold;
         await rm(projectPath, { recursive: true, force: true });
     }
 }
 
-async function verifyJsonDiagnosticsActivation(): Promise<void> {
+async function verifyInitScriptApiPromptFlow(): Promise<void> {
+    const projectPath = await mkdtemp(path.join(tmpdir(), 'mbcu-vscode-init-script-prompt-'));
+    const projectFolder = vscode.Uri.file(projectPath);
+    const originalShowOpenDialog = vscode.window.showOpenDialog;
+    const originalShowInputBox = vscode.window.showInputBox;
+    const originalShowQuickPick = vscode.window.showQuickPick;
+    const originalCreateAddonStructure = AddonProjectScaffolder.createAddonStructure;
+    const originalExecuteCommand = vscode.commands.executeCommand;
+
+    const inputValues = ['my_script_addon', 'My Script Add-on', 'Tester'];
+    const quickPickTitles: string[] = [];
+    let receivedModuleNames: string[] = [];
+    let capturedScriptModules: Record<string, { version: string; npmVersion: string }> | undefined;
+
+    try {
+        vscode.window.showOpenDialog = async () => [projectFolder];
+        vscode.window.showInputBox = async () => inputValues.shift();
+        vscode.window.showQuickPick = (async (items: readonly any[] | Thenable<readonly any[]>, options?: vscode.QuickPickOptions) => {
+            const resolvedItems = await items;
+            const title = options?.title ?? '';
+            quickPickTitles.push(title);
+
+            if (title === 'Produit Minecraft') {
+                return resolvedItems.find(item => item.label === 'stable');
+            }
+            if (title === "Types de packs de l'addon") {
+                return resolvedItems.filter(item => item.label === 'behavior_pack');
+            }
+            if (title === 'Modules du pack de comportement') {
+                return resolvedItems.filter(item => item.label === 'data' || item.label === 'script');
+            }
+            if (title === "Modules de l'API Script") {
+                receivedModuleNames = [...resolvedItems];
+                return ['@minecraft/server'];
+            }
+            if (title === 'Version du module @minecraft/server') {
+                return resolvedItems[0];
+            }
+
+            return undefined;
+        }) as typeof vscode.window.showQuickPick;
+
+        AddonProjectScaffolder.createAddonStructure = async (_folder, _metadata, options) => {
+            capturedScriptModules = options.scriptApiModules;
+        };
+        vscode.commands.executeCommand = (async (command: string, ...args: any[]) => {
+            if (command === 'vscode.openFolder') {
+                return undefined;
+            }
+            return originalExecuteCommand(command, ...args);
+        }) as typeof vscode.commands.executeCommand;
+
+        await originalExecuteCommand('minecraft-bedrock-creators-utilities.initProject');
+
+        assert.deepEqual(quickPickTitles, [
+            'Produit Minecraft',
+            "Types de packs de l'addon",
+            'Modules du pack de comportement',
+            "Modules de l'API Script",
+            'Version du module @minecraft/server'
+        ]);
+        assert.ok(receivedModuleNames.includes('@minecraft/server'));
+        assert.ok(capturedScriptModules?.['@minecraft/server']?.version);
+    } finally {
+        vscode.window.showOpenDialog = originalShowOpenDialog;
+        vscode.window.showInputBox = originalShowInputBox;
+        vscode.window.showQuickPick = originalShowQuickPick;
+        AddonProjectScaffolder.createAddonStructure = originalCreateAddonStructure;
+        vscode.commands.executeCommand = originalExecuteCommand;
+        await rm(projectPath, { recursive: true, force: true });
+    }
+}
+
+async function verifyJsonDiagnosticsActivation(remoteDataService: RemoteDataService): Promise<void> {
     const projectPath = await mkdtemp(path.join(tmpdir(), 'mbcu-vscode-json-assistance-'));
     const workspaceIndex = vscode.workspace.workspaceFolders?.length ?? 0;
-    const originalFetchVersioned = SchemaFetcher.fetchVersioned;
+    const originalFetchVersionedSchema = remoteDataService.fetchVersionedSchema.bind(remoteDataService);
     let workspaceAdded = false;
 
     try {
@@ -425,7 +495,7 @@ async function verifyJsonDiagnosticsActivation(): Promise<void> {
         );
         await writeFile(entityPath, '{}', 'utf8');
 
-        SchemaFetcher.fetchVersioned = async () => ({
+        remoteDataService.fetchVersionedSchema = async () => ({
             baseSchema: { type: 'object', required: ['extensionLifecycleProbe'] },
             versionedChanges: []
         });
@@ -450,7 +520,7 @@ async function verifyJsonDiagnosticsActivation(): Promise<void> {
 
         assert.equal(hasExpectedDiagnostic, true, 'Opening a Minecraft JSON document should trigger schema diagnostics.');
     } finally {
-        SchemaFetcher.fetchVersioned = originalFetchVersioned;
+        remoteDataService.fetchVersionedSchema = originalFetchVersionedSchema;
         if (workspaceAdded) {
             vscode.workspace.updateWorkspaceFolders(workspaceIndex, 1);
         }
@@ -460,6 +530,7 @@ async function verifyJsonDiagnosticsActivation(): Promise<void> {
 
 async function verifyManifestCacheInvalidation(): Promise<void> {
     const projectPath = await mkdtemp(path.join(tmpdir(), 'mbcu-vscode-manifest-cache-'));
+    const fileResolver = new MinecraftFileResolverService(new MinecraftGameManager());
 
     try {
         const manifestPath = path.join(projectPath, 'manifest.json');
@@ -469,25 +540,29 @@ async function verifyManifestCacheInvalidation(): Promise<void> {
         await writeFile(texturePath, '{}', 'utf8');
 
         const textureUri = vscode.Uri.file(texturePath);
-        let resolvedFileType = await MinecraftFileResolverService.resolveFileType(textureUri);
+        let resolvedFileType = await fileResolver.resolveFileType(textureUri);
         assert.equal(resolvedFileType, undefined);
 
         await writeFile(manifestPath, JSON.stringify({ modules: [{ type: 'resources' }] }), 'utf8');
-        MinecraftFileResolverService.invalidatePackCache(vscode.Uri.file(manifestPath));
-        resolvedFileType = await MinecraftFileResolverService.resolveFileType(textureUri);
+        fileResolver.invalidatePackCache(vscode.Uri.file(manifestPath));
+        resolvedFileType = await fileResolver.resolveFileType(textureUri);
 
         assert.equal(resolvedFileType?.id, 'resource_pack/textures/terrain_texture.json');
     } finally {
+        fileResolver.dispose();
         await rm(projectPath, { recursive: true, force: true });
     }
 }
 
-async function verifyAddScriptApiCancellation(): Promise<void> {
+async function verifyAddScriptApiCancellation(
+    projectManager: MinecraftProjectManager,
+    fileResolver: MinecraftFileResolverService
+): Promise<void> {
     const projectPath = await mkdtemp(path.join(tmpdir(), 'mbcu-vscode-add-script-api-cancel-'));
     const behaviorPackPath = path.join(projectPath, 'addon', 'behavior_pack');
     const manifestPath = path.join(behaviorPackPath, 'manifest.json');
-    const originalGetProject = MinecraftProjectManager.getProject;
-    const originalGetDataDrivenFiles = MinecraftFileResolverService.getDataDrivenFiles;
+    const originalGetProject = projectManager.getProject.bind(projectManager);
+    const originalGetDataDrivenFiles = fileResolver.getDataDrivenFiles.bind(fileResolver);
     const originalAskScriptApiModules = PromptService.askScriptApiModules;
     const originalCreateScriptApiStructure = ScriptApiService.createScriptApiStructure;
     let structureCreated = false;
@@ -504,8 +579,8 @@ async function verifyAddScriptApiCancellation(): Promise<void> {
             options: { deploy: { prompt_to_launch_minecraft: true } }
         });
         const project = new AddonMinecraftProject(projectPath, projectConfig);
-        MinecraftProjectManager.getProject = () => project;
-        MinecraftFileResolverService.getDataDrivenFiles = async () => [vscode.Uri.file(manifestPath)];
+        projectManager.getProject = () => project;
+        fileResolver.getDataDrivenFiles = async () => [vscode.Uri.file(manifestPath)];
         PromptService.askScriptApiModules = async () => undefined;
         ScriptApiService.createScriptApiStructure = async () => {
             structureCreated = true;
@@ -516,8 +591,8 @@ async function verifyAddScriptApiCancellation(): Promise<void> {
         assert.equal(structureCreated, false);
         assert.deepEqual(JSON.parse(await readFile(manifestPath, 'utf8')), manifest);
     } finally {
-        MinecraftProjectManager.getProject = originalGetProject;
-        MinecraftFileResolverService.getDataDrivenFiles = originalGetDataDrivenFiles;
+        projectManager.getProject = originalGetProject;
+        fileResolver.getDataDrivenFiles = originalGetDataDrivenFiles;
         PromptService.askScriptApiModules = originalAskScriptApiModules;
         ScriptApiService.createScriptApiStructure = originalCreateScriptApiStructure;
         await rm(projectPath, { recursive: true, force: true });
@@ -528,41 +603,54 @@ async function verifyExtensionLifecycle(): Promise<void> {
     const commands = await vscode.commands.getCommands(true);
     assert.ok(commands.includes('minecraft-bedrock-creators-utilities.initProject'));
     assert.ok(commands.includes('minecraft-bedrock-creators-utilities.exportProject'));
+    assert.ok(commands.includes('minecraft-bedrock-creators-utilities.toggleAutoDeploy'));
     assert.ok(!commands.includes('minecraft-bedrock-creators-utilities.openMolangEditor'));
 
-    const subscriptions: vscode.Disposable[] = [];
-    await MinecraftProjectManager.initialize(subscriptions);
-    assert.equal(subscriptions.length, 5);
-    assert.deepEqual(
-        await DynamicSourceHandlers.getDynamicExampleSourceValues('project_texture_file_paths'),
-        []
-    );
+    const projectManager = new MinecraftProjectManager();
+    const gameManager = new MinecraftGameManager();
+    const fileResolver = new MinecraftFileResolverService(gameManager);
+    const remoteDataService = new RemoteDataService();
+    const dynamicSourceResolver = new DynamicSourceResolver(projectManager, gameManager, fileResolver, remoteDataService);
+    const projectChangeEvents: Array<string | undefined> = [];
+    const changeSubscription = projectManager.onDidChangeProject((project) => {
+        projectChangeEvents.push(project?.id);
+    });
 
-    const originalVoxelShapeHandler = DynamicBehaviorPackSourceHandlers.getVoxelShapeIds;
-    const originalWaterSettingsHandler = DynamicResourcePackSourceHandlers.getWaterSettingsIds;
-    DynamicBehaviorPackSourceHandlers.getVoxelShapeIds = async () => ['voxel_shape'];
-    DynamicResourcePackSourceHandlers.getWaterSettingsIds = async () => ['water_settings'];
     try {
+        await projectManager.initialize();
+        assert.equal(projectManager.hasProject(), false);
+        assert.equal(projectManager.findProject(), undefined);
+        assert.deepEqual(projectChangeEvents, []);
         assert.deepEqual(
-            await DynamicSourceHandlers.getDynamicExampleSourceValues('voxel_shape_ids'),
-            ['voxel_shape']
+            await dynamicSourceResolver.getDynamicExampleSourceValues('project_texture_file_paths'),
+            []
         );
-    } finally {
-        DynamicBehaviorPackSourceHandlers.getVoxelShapeIds = originalVoxelShapeHandler;
-        DynamicResourcePackSourceHandlers.getWaterSettingsIds = originalWaterSettingsHandler;
-    }
 
-    MinecraftProjectManager.dispose();
-    assert.equal(MinecraftProjectManager.hasProject(), false);
-    MinecraftProjectManager.dispose();
+        const originalVoxelShapeHandler = dynamicSourceResolver.behaviorPack.getVoxelShapeIds.bind(dynamicSourceResolver.behaviorPack);
+        const originalWaterSettingsHandler = dynamicSourceResolver.resourcePack.getWaterSettingsIds.bind(dynamicSourceResolver.resourcePack);
+        dynamicSourceResolver.behaviorPack.getVoxelShapeIds = async () => ['voxel_shape'];
+        dynamicSourceResolver.resourcePack.getWaterSettingsIds = async () => ['water_settings'];
+        try {
+            assert.deepEqual(
+                await dynamicSourceResolver.getDynamicExampleSourceValues('voxel_shape_ids'),
+                ['voxel_shape']
+            );
+        } finally {
+            dynamicSourceResolver.behaviorPack.getVoxelShapeIds = originalVoxelShapeHandler;
+            dynamicSourceResolver.resourcePack.getWaterSettingsIds = originalWaterSettingsHandler;
+        }
+    } finally {
+        changeSubscription.dispose();
+        fileResolver.dispose();
+        projectManager.dispose();
+        assert.equal(projectManager.hasProject(), false);
+        projectManager.dispose();
+    }
 }
 
 export async function run(): Promise<void> {
-    const extension = vscode.extensions.all.find(
-        candidate => candidate.packageJSON.name === 'minecraft-bedrock-creators-utilities'
-    );
-    assert.ok(extension, 'The extension under test must be loaded.');
-    await extension.activate();
+    const extension = getLoadedExtension();
+    const api = await extension.activate();
     assert.equal(extension.isActive, true);
 
     const projectPath = await mkdtemp(path.join(tmpdir(), 'mbcu-vscode-addon-'));
@@ -573,7 +661,7 @@ export async function run(): Promise<void> {
             packTypes: ['behavior_pack', 'resource_pack'],
             behaviorPackModuleTypes: ['data']
         };
-        await AddonProjectScaffolder.create(projectFolder, metadata, options);
+        await AddonProjectScaffolder.createAddonStructure(projectPath, metadata, options, extension.extensionPath);
 
         const addonFolder = vscode.Uri.joinPath(projectFolder, 'addon');
         const behaviorPackFolder = vscode.Uri.joinPath(addonFolder, 'behavior_pack');
@@ -582,7 +670,7 @@ export async function run(): Promise<void> {
         const resourceManifest = await readJson(vscode.Uri.joinPath(resourcePackFolder, 'manifest.json'));
         const packageJson = await readJson(vscode.Uri.joinPath(projectFolder, 'package.json'));
         const sourceIcon = await vscode.workspace.fs.readFile(vscode.Uri.joinPath(
-            VscodeUtils.getContext().extensionUri,
+            extension.extensionUri,
             'assets',
             'icons',
             'default_pack_icon.png'
@@ -620,9 +708,10 @@ export async function run(): Promise<void> {
     await verifyProjectInitializationCleanup();
     await verifyProjectLoaderMissingConfigBehavior();
     await verifyInitCommandRollsBackOnFailure();
-    await verifyJsonDiagnosticsActivation();
+    await verifyInitScriptApiPromptFlow();
+    await verifyJsonDiagnosticsActivation(api.remoteDataService);
     await verifyManifestCacheInvalidation();
-    await verifyAddScriptApiCancellation();
+    await verifyAddScriptApiCancellation(api.projectManager, api.fileResolver);
     await verifyExtensionLifecycle();
     console.log('VS Code Add-on scaffolding, export, deployment, and Script API integration tests passed.');
 }

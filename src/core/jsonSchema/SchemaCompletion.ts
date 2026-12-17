@@ -3,10 +3,15 @@ import * as JsonParser from "jsonc-parser";
 import { MinecraftJsonSchema, MinecraftJsonSchemaType } from "../../../common/types/MinecraftJsonSchema";
 import { SchemaUtils } from "./SchemaUtils";
 import { CompletionsCollector } from "./CompletionsCollector";
-import { DynamicSourceHandlers } from "./DynamicSourceHandlers";
+import { DynamicExampleSourceProvider } from "./DynamicExampleSourceProvider";
 
 export class SchemaCompletion {
-    public static async doCompletion(document: vscode.TextDocument, position: vscode.Position, schema: MinecraftJsonSchema): Promise<vscode.CompletionList | null> {
+    public static async doCompletion(
+        document: vscode.TextDocument,
+        position: vscode.Position,
+        schema: MinecraftJsonSchema,
+        dynamicSourceProvider?: DynamicExampleSourceProvider
+    ): Promise<vscode.CompletionList | null> {
         const result: vscode.CompletionList = new vscode.CompletionList();
         result.items = [];
         result.isIncomplete = false;
@@ -99,16 +104,25 @@ export class SchemaCompletion {
                 separatorAfter = SchemaUtils.evaluateSeparatorAfter(document, document.offsetAt(overwriteRange.end));
             }
 
-            await this.getPropertyCompletions(schema, node, addValue, separatorAfter, collector, root, document);
+            await this.getPropertyCompletions(schema, node, addValue, separatorAfter, collector, root, document, dynamicSourceProvider);
         }
 
         const types: { [type: string]: boolean } = {};
-        await this.getValueCompletions(schema, node, offset, document, collector, types, root);
+        await this.getValueCompletions(schema, node, offset, document, collector, types, root, dynamicSourceProvider);
 
         return result;
     }
 
-    public static async getPropertyCompletions(schema: MinecraftJsonSchema, node: JsonParser.Node, addValue: boolean, separatorAfter: string, collector: CompletionsCollector, rootNode: JsonParser.Node | undefined, document: vscode.TextDocument): Promise<void> {
+    public static async getPropertyCompletions(
+        schema: MinecraftJsonSchema,
+        node: JsonParser.Node,
+        addValue: boolean,
+        separatorAfter: string,
+        collector: CompletionsCollector,
+        rootNode: JsonParser.Node | undefined,
+        document: vscode.TextDocument,
+        dynamicSourceProvider?: DynamicExampleSourceProvider
+    ): Promise<void> {
         const matchingSchemas = SchemaUtils.getMatchingSchemas(schema, document, rootNode, node.offset);
 
         for (const s of matchingSchemas) {
@@ -168,8 +182,8 @@ export class SchemaCompletion {
                         propertyNameCompletionItem(schemaPropertyNames.const, undefined, undefined, undefined);
                     }
 
-                    if (schemaPropertyNames["x-dynamic-examples-source"] !== undefined) {
-                        const dynamicExamples: string[] = await DynamicSourceHandlers.getDynamicExampleSourceValues(schemaPropertyNames["x-dynamic-examples-source"]);
+                    if (schemaPropertyNames["x-dynamic-examples-source"] !== undefined && dynamicSourceProvider) {
+                        const dynamicExamples: string[] = await dynamicSourceProvider.getDynamicExampleSourceValues(schemaPropertyNames["x-dynamic-examples-source"]);
                         for (const example of dynamicExamples) {
                             propertyNameCompletionItem(example, undefined, undefined, undefined);
                         }
@@ -305,7 +319,16 @@ export class SchemaCompletion {
         }
     }
 
-    public static async getValueCompletions(schema: MinecraftJsonSchema, node: JsonParser.Node | undefined, offset: number, document: vscode.TextDocument, collector: CompletionsCollector, types: { [type: string]: boolean }, rootNode: JsonParser.Node | undefined): Promise<void> {
+    public static async getValueCompletions(
+        schema: MinecraftJsonSchema,
+        node: JsonParser.Node | undefined,
+        offset: number,
+        document: vscode.TextDocument,
+        collector: CompletionsCollector,
+        types: { [type: string]: boolean },
+        rootNode: JsonParser.Node | undefined,
+        dynamicSourceProvider?: DynamicExampleSourceProvider
+    ): Promise<void> {
         let offsetForSeparator = offset;
         let parentKey: string | undefined = undefined;
         let valueNode: JsonParser.Node | undefined = undefined;
@@ -317,7 +340,7 @@ export class SchemaCompletion {
         }
 
         if (! node) {
-            await this.addSchemaValueCompletions(schema, '', collector, types, document);
+            await this.addSchemaValueCompletions(schema, '', collector, types, document, dynamicSourceProvider);
             return;
         }
 
@@ -341,10 +364,10 @@ export class SchemaCompletion {
                         if (Array.isArray(s.schema.items)) {
                             const index = SchemaUtils.findItemAtOffset(node, document, offset);
                             if (index < s.schema.items.length) {
-                                await this.addSchemaValueCompletions(s.schema.items[index], separatorAfter, c, types, document);
+                                await this.addSchemaValueCompletions(s.schema.items[index], separatorAfter, c, types, document, dynamicSourceProvider);
                             }
                         } else {
-                            await this.addSchemaValueCompletions(s.schema.items, separatorAfter, c, types, document);
+                            await this.addSchemaValueCompletions(s.schema.items, separatorAfter, c, types, document, dynamicSourceProvider);
                         }
                     }
                     if (parentKey !== undefined) {
@@ -353,12 +376,12 @@ export class SchemaCompletion {
                             const propertySchema = s.schema.properties[parentKey];
                             if (propertySchema) {
                                 propertyMatched = true;
-                                await this.addSchemaValueCompletions(propertySchema, separatorAfter, collector, types, document);
+                                await this.addSchemaValueCompletions(propertySchema, separatorAfter, collector, types, document, dynamicSourceProvider);
                             }
                         }
                         if (s.schema.additionalProperties && !propertyMatched) {
                             const propertySchema = s.schema.additionalProperties;
-                            await this.addSchemaValueCompletions(propertySchema, separatorAfter, collector, types, document);
+                            await this.addSchemaValueCompletions(propertySchema, separatorAfter, collector, types, document, dynamicSourceProvider);
                         }
                     }
                 }
@@ -385,15 +408,16 @@ export class SchemaCompletion {
         separatorAfter: string,
         collector: CompletionsCollector,
         types: { [type: string]: boolean },
-        document: vscode.TextDocument
+        document: vscode.TextDocument,
+        dynamicSourceProvider?: DynamicExampleSourceProvider
     ): Promise<void> {
         if (typeof schema === "object") {
             this.addEnumValueCompletions(schema, separatorAfter, collector);
-            await this.addDefaultValueCompletions(schema, separatorAfter, collector, document);
+            await this.addDefaultValueCompletions(schema, separatorAfter, collector, document, 0, dynamicSourceProvider);
             SchemaUtils.collectTypes(schema, types);
             if (Array.isArray(schema.oneOf)) {
                 for (const subschema of schema.oneOf) {
-                    await this.addSchemaValueCompletions(subschema, separatorAfter, collector, types, document);
+                    await this.addSchemaValueCompletions(subschema, separatorAfter, collector, types, document, dynamicSourceProvider);
                 }
             }
         }
@@ -443,7 +467,8 @@ export class SchemaCompletion {
         separatorAfter: string,
         collector: CompletionsCollector,
         document?: vscode.TextDocument,
-        arrayDepth = 0
+        arrayDepth = 0,
+        dynamicSourceProvider?: DynamicExampleSourceProvider
     ): Promise<void> {
         let hasProposals = false;
         if (schema.default !== undefined) {
@@ -480,8 +505,8 @@ export class SchemaCompletion {
             }
         }
 
-        if (schema["x-dynamic-examples-source"] !== undefined && document) {
-            const dynamicExamples: string[] = await DynamicSourceHandlers.getDynamicExampleSourceValues(schema["x-dynamic-examples-source"]);
+        if (schema["x-dynamic-examples-source"] !== undefined && document && dynamicSourceProvider) {
+            const dynamicExamples: string[] = await dynamicSourceProvider.getDynamicExampleSourceValues(schema["x-dynamic-examples-source"]);
             for (const example of dynamicExamples) {
                 let type = schema.type;
                 let value = example as any;
@@ -499,7 +524,7 @@ export class SchemaCompletion {
         }
 
         if (!hasProposals && typeof schema.items === "object" && !Array.isArray(schema.items) && arrayDepth < 5) {
-            await this.addDefaultValueCompletions(schema.items, separatorAfter, collector, document, arrayDepth + 1);
+            await this.addDefaultValueCompletions(schema.items, separatorAfter, collector, document, arrayDepth + 1, dynamicSourceProvider);
         }
     }
 

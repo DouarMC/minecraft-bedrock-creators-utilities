@@ -24,7 +24,7 @@
                 "category": "Minecraft Bedrock Utilities"
             },
             {
-                "command": "minecraft-bedrock-creators-utilities.toggleWatchDeploy",
+                "command": "minecraft-bedrock-creators-utilities.toggleAutoDeploy",
                 "title": "Activer/Désactiver le déploiement automatique du projet Minecraft Bedrock",
                 "category": "Minecraft Bedrock Utilities"
             },

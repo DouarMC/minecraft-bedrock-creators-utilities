@@ -1,6 +1,6 @@
 //fouillé
 import { MinecraftPackType } from "./MinecraftTypes";
-import { Manifest } from "./fileStructures/Manifest";
+import { Manifest } from "./Manifest";
 
 /**
  * Représente un pack Minecraft Bedrock (Behavior Pack, Resource Pack, Skin Pack ou World Template).

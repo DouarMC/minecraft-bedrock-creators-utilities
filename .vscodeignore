@@ -1,6 +1,7 @@
 .github/**
 .vscode/**
 common/**
+data/**
 dist/**
 minecraftSchemas/**
 scripts/**

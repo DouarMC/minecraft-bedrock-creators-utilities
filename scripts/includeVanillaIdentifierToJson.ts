@@ -185,7 +185,8 @@ async function includeVanillaIdentifierToJson() {
         ]
     };
 
-    const outputPath = path.join(__dirname, "..", "dist", "minecraftVanillaIdentifiers", "stable.json");
+    const outputPath = path.join(__dirname, "..", "data", "vanillaIdentifiers.json");
+    fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 
     fs.writeFileSync(outputPath, JSON.stringify(vanillaMinecraftIdentifiers, null, 4), 'utf-8');
 }

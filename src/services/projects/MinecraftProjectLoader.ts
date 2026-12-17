@@ -1,5 +1,5 @@
 import * as vscode from "vscode";
-import { VscodeUtils } from "../../vscode-utils/VscodeUtils";
+import { VscodeUtils } from "../../utils/VscodeUtils";
 import { MinecraftProjectConfig } from "../../core/minecraft/models/projects/MinecraftProjectConfig";
 import { MinecraftProject } from "../../core/minecraft/models/projects/MinecraftProject";
 import { AddonMinecraftProject } from "../../core/minecraft/models/projects/AddonMinecraftProject";
@@ -13,7 +13,7 @@ export class MinecraftProjectLoader {
      * Le nom du fichier de configuration d'un projet Minecraft, qui doit être présent à la racine du dossier du projet pour qu'il soit reconnu comme un projet Minecraft valide.
      * @verified
      */
-    public static readonly CONFIG_FILE_NAME = ".mcbe_project.json";
+    public static readonly CONFIG_FILE_NAME = MinecraftProjectConfig.CONFIG_FILE_NAME;
 
     /**
      * Charge un projet Minecraft à partir d'un dossier donné, en lisant et validant le fichier de configuration du projet. Le type de projet chargé dépend du champ "metadata.type" dans la configuration.

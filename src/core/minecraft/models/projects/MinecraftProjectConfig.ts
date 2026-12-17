@@ -1,9 +1,34 @@
-import { MinecraftProjectMetadata, MinecraftProjectOptions } from "../../../../types/projectConfig";
+import { MinecraftProduct, MinecraftProjectType } from "../MinecraftTypes";
+
+/**
+ * Métadonnées d'un projet Minecraft Bedrock (type, ID, nom d'affichage, auteur, produit ciblé).
+ */
+export interface MinecraftProjectMetadata {
+    type: MinecraftProjectType;
+    id: string;
+    displayName: string;
+    author: string;
+    minecraftProduct: MinecraftProduct;
+}
+
+/**
+ * Options spécifiques à un projet Minecraft Bedrock (déploiement, etc.).
+ */
+export interface MinecraftProjectOptions {
+    deploy: {
+        prompt_to_launch_minecraft: boolean;
+    };
+}
 
 /**
  * Représente la configuration d'un projet Minecraft Bedrock, avec les métadonnées et les options spécifiques au projet.
  */
 export class MinecraftProjectConfig {
+    /**
+     * Nom du fichier de configuration d'un projet Minecraft Bedrock à la racine du dossier projet.
+     */
+    public static readonly CONFIG_FILE_NAME = ".mcbe_project.json";
+
     /**
      * Les métadonnées du projet, incluant le type de projet, l'ID, le nom d'affichage, l'auteur et le produit Minecraft ciblé.
      * @verified

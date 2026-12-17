@@ -4,7 +4,7 @@ import * as JsonParser from 'jsonc-parser';
 import { ValidationContext } from './ValidationContext';
 import { NoOpSchemaCollector } from './collectors/NoOpSchemaCollector';
 import { ValidationResult } from './ValidationResult';
-import { SchemaUtils } from './SchemaUtils';
+import { SchemaValidator } from './SchemaValidator';
 
 export class SchemaDiagnostics {
     public static doValidation(document: vscode.TextDocument, schema: MinecraftJsonSchema, severity: vscode.DiagnosticSeverity = vscode.DiagnosticSeverity.Warning): vscode.Diagnostic[] | undefined {
@@ -20,7 +20,7 @@ export class SchemaDiagnostics {
         };
 
         const validationResult = new ValidationResult();
-        SchemaUtils.validate(root, schema, validationResult, validationContext);
+        SchemaValidator.validate(root, schema, validationResult, validationContext);
 
         return this.toDiagnostics(validationResult, severity);
     }

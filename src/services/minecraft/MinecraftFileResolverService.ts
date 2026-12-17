@@ -1,132 +1,110 @@
+import * as path from 'path';
 import * as vscode from 'vscode';
-import { MinecraftFileType } from '../../core/minecraft/fileTypes/MinecraftFileType';
-import { VscodeUtils } from '../../vscode-utils/VscodeUtils';
-import { minecraftFileRegistry } from '../../core/minecraft/fileTypes/minecraftFileRegistry';
+import * as JsonParser from 'jsonc-parser';
 import { minimatch } from 'minimatch';
-import { MinecraftPack } from '../../core/minecraft/models/MinecraftPack';
-import * as JsonParser from "jsonc-parser";
+import { MinecraftFileType } from '../../core/minecraft/fileTypes/MinecraftFileType';
+import { minecraftFileRegistry } from '../../core/minecraft/fileTypes/minecraftFileRegistry';
 import { MinecraftFileId } from '../../core/minecraft/fileTypes/MinecraftFileId';
+import { MinecraftPack } from '../../core/minecraft/models/MinecraftPack';
 import { MinecraftGame } from '../../core/minecraft/models/games/MinecraftGame';
 import { AddonMinecraftProject } from '../../core/minecraft/models/projects/AddonMinecraftProject';
 import { MinecraftProject } from '../../core/minecraft/models/projects/MinecraftProject';
-import { MinecraftGameManager } from './MinecraftGameManager';
 import { BrArchiveUtils } from '../../core/minecraft/BrArchiveUtils';
+import { VscodeUtils } from '../../utils/VscodeUtils';
+import { MinecraftGameManager } from './MinecraftGameManager';
 
 /**
- * Classe Service qui permet de trouver le type de fichier Minecraft associé à un fichier donné, ainsi que de récupérer les fichiers data-driven associés à un type de fichier.
+ * Résout les types de fichiers Minecraft à partir d'un URI et recherche les fichiers data-driven
+ * associés à un projet utilisateur ou à une installation vanilla de Minecraft Bedrock.
  */
-export class MinecraftFileResolverService {
-    /**
-     * Petit cache pour ne pas relire le fichier manifest 100 fois par seconde
-    */
-    private static packCache: Map<string, MinecraftPack> = new Map();
+export class MinecraftFileResolverService implements vscode.Disposable {
+    private static readonly MINIMATCH_OPTIONS = { dot: true, nocase: true };
+
+    private readonly gameManager: MinecraftGameManager;
+    private readonly packCache = new Map<string, MinecraftPack>();
+    private readonly listeners: vscode.Disposable[] = [];
+    private isDisposed = false;
+
+    public constructor(gameManager: MinecraftGameManager) {
+        this.gameManager = gameManager;
+    }
 
     /**
-     * Obtenir toutes les classes de type de fichier Minecraft crées dans `minecraftFileRegistry.ts`.
-     * @returns 
+     * Démarre la surveillance des fichiers `manifest.json` pour invalider automatiquement le cache des packs.
      */
-    public static getAllFileTypes(): MinecraftFileType[] {
+    public initialize(): void {
+        if (this.isDisposed) {
+            throw new Error("Impossible d'initialiser un MinecraftFileResolverService déjà libéré.");
+        }
+
+        this.disposeListeners();
+
+        const watcher = vscode.workspace.createFileSystemWatcher('**/manifest.json');
+        const invalidate = (uri: vscode.Uri) => this.invalidatePackCache(uri);
+
+        this.listeners.push(
+            watcher,
+            watcher.onDidChange(invalidate),
+            watcher.onDidCreate(invalidate),
+            watcher.onDidDelete(invalidate)
+        );
+    }
+
+    /**
+     * Libère les watchers enregistrés et vide le cache des packs.
+     */
+    public dispose(): void {
+        if (this.isDisposed) {
+            return;
+        }
+
+        this.isDisposed = true;
+        this.disposeListeners();
+        this.clearPackCache();
+    }
+
+    /**
+     * Retourne tous les types de fichiers Minecraft déclarés dans `minecraftFileRegistry`.
+     */
+    public getAllFileTypes(): MinecraftFileType[] {
         return Object.values(minecraftFileRegistry);
     }
 
-    public static invalidatePackCache(manifestUri: vscode.Uri): void {
+    /**
+     * Invalide l'entrée de cache associée à un `manifest.json` donné.
+     */
+    public invalidatePackCache(manifestUri: vscode.Uri): void {
         this.packCache.delete(manifestUri.toString());
     }
 
     /**
-     * Trouve le pack Minecraft associé à un fichier donné en remontant l'arborescence des dossiers.
-     * @param fileUri 
-     * @returns 
+     * Vide entièrement le cache des packs.
      */
-    private static async resolvePack(fileUri: vscode.Uri): Promise<MinecraftPack | undefined> {
-        // On commence par le dossier parent du fichier
-        let currentFolder = vscode.Uri.joinPath(fileUri, '..');
-
-        // Protection : On s'arrête si on arrive à la racine du système ou du workspace
-        const workspaceFolder = vscode.workspace.getWorkspaceFolder(fileUri);
-        const rootPath = workspaceFolder ? workspaceFolder.uri.fsPath : undefined;
-
-        // Boucle : "Tant qu'on n'est pas tout en haut..."
-        while (true) {
-            // On construit le chemin vers un potentiel "manifest.json" ici
-            const manifestUri = vscode.Uri.joinPath(currentFolder, "manifest.json");
-            const cacheKey = manifestUri.toString();
-
-            // Si on l'a déjà analysé, on retourne le résultat du cache
-            if (MinecraftFileResolverService.packCache.has(cacheKey)) {
-                return MinecraftFileResolverService.packCache.get(cacheKey);
-            }
-
-            try {
-                // On essaie de lire le fichier (ça throw une erreur s'il n'existe pas)
-                const contentUint8 = await vscode.workspace.fs.readFile(manifestUri);
-                const contentString = new TextDecoder().decode(contentUint8);
-                const manifestJson = JsonParser.parse(contentString);
-
-                // On utilise ta classe pour identifier le type !
-                const packType = MinecraftPack.determinePackType(manifestJson);
-                if (packType) {
-                    // On a trouvé un manifest valide.
-                    const pack = new MinecraftPack(currentFolder.fsPath, manifestJson, packType);
-                    MinecraftFileResolverService.packCache.set(cacheKey, pack);
-                    return pack;
-                }
-            } catch (error) {
-                // Pas de manifest ici, ou fichier invalide. On ignore et on continue.
-            }
-
-            // Condition de sortie : Si on est arrivé à la racine du workspace, on arrête
-            if (rootPath && currentFolder.fsPath === rootPath) {
-                break;
-            }
-
-            // Sécurité système (ne pas remonter plus haut que la racine du disque)
-            const parent = vscode.Uri.joinPath(currentFolder, '..');
-            if (parent.fsPath === currentFolder.fsPath) {
-                break;
-            }
-            // Remonter d'un niveau dans l'arborescence
-            currentFolder = parent;
-        }
-
-        return undefined;
+    public clearPackCache(): void {
+        this.packCache.clear();
     }
 
     /**
-     * Détermine le type de fichier Minecraft en fonction de son URI et des patterns définis.
-     * @param fileUri L'URI du fichier à analyser.
+     * Détermine le type de fichier Minecraft correspondant à un URI donné.
      */
-    public static async resolveFileType(fileUri: vscode.Uri): Promise<MinecraftFileType | undefined> {
-        if (! await VscodeUtils.isFile(fileUri)) {
+    public async resolveFileType(fileUri: vscode.Uri): Promise<MinecraftFileType | undefined> {
+        if (!await VscodeUtils.isFile(fileUri)) {
             console.log("L'URI fourni ne correspond pas à un fichier.", fileUri.fsPath);
             return undefined;
         }
 
-        // Identifier le Pack (BP, RP, Skin ?)
         const pack = await this.resolvePack(fileUri);
-        if (! pack) {
+        if (!pack) {
             console.log("Ce fichier ne fait partie d'aucun pack Minecraft connu (pas de manifest).");
             return undefined;
         }
 
-        const candidateTypes = this.getAllFileTypes().filter(
-            type => type.packType === pack.packType
-        );
-
-        const relativePath = vscode.workspace.asRelativePath(fileUri, false).replace(/\\/g, "/");
+        const candidateTypes = this.getAllFileTypes().filter(type => type.packType === pack.packType);
+        const relativePath = path.relative(pack.rootUri, fileUri.fsPath).replace(/\\/g, '/');
 
         for (const fileType of candidateTypes) {
-            for (const pattern of fileType.patterns) {
-                if (minimatch(relativePath, pattern, {dot: true, nocase: true})) {
-                    if (fileType.excludePatterns) {
-                        const isExcluded = fileType.excludePatterns.some(excludePattern =>
-                            minimatch(relativePath, excludePattern, {dot: true, nocase: true})   
-                        );
-                        if (isExcluded) continue;
-                    }
-
-                    return fileType;
-                }
+            if (this.matchesPatterns(relativePath, fileType.patterns, fileType.excludePatterns)) {
+                return fileType;
             }
         }
 
@@ -135,202 +113,174 @@ export class MinecraftFileResolverService {
     }
 
     /**
-     * Récupère tous les fichiers data-driven d'un type donné associés à un projet ou au jeu lui-même.
-     * @param minecraftFileId 
-     * @param target
+     * Récupère tous les fichiers data-driven d'un type donné associés à un projet ou au jeu vanilla.
      */
-    public static async getDataDrivenFiles(minecraftFileId: MinecraftFileId, target: MinecraftGame | MinecraftProject) : Promise<vscode.Uri[]> {
-        const dataDrivenFiles: vscode.Uri[] = []; // Les fichiers data-driven trouvés à retourner
-
-        // Identifier le type de fichier data-driven pour savoir où chercher
-        const dataDrivenFileType = minecraftFileRegistry[minecraftFileId];
-        if (! dataDrivenFileType) {
-            return dataDrivenFiles;
+    public async getDataDrivenFiles(
+        minecraftFileId: MinecraftFileId,
+        target: MinecraftGame | MinecraftProject
+    ): Promise<vscode.Uri[]> {
+        const fileType = minecraftFileRegistry[minecraftFileId];
+        if (!fileType) {
+            return [];
         }
 
-        let researchFolders: vscode.Uri[] = []; // Les dossiers racines à partir desquels on va lancer la recherche
-        switch (dataDrivenFileType.packType) {
-            case "behavior_pack":
-                if (target instanceof MinecraftGame) { // Si la cible est le jeu lui-même, on cherche dans les dossiers vanilla
-                    researchFolders = await MinecraftGameManager.getVanillaBehaviorPackFolders(target);
-                    if (dataDrivenFileType.searchInDefinitionsFolder === true) {
-                        researchFolders.push(await MinecraftGameManager.getDefinitionsFolder(target));
-                    }
-                } else {
-                    if (target instanceof AddonMinecraftProject === false) {
-                        console.warn("Le projet fourni n'est pas un AddonMinecraftProject. Impossible de récupérer les fichiers data-driven.");
-                        return dataDrivenFiles;
-                    }
-
-                    const bpPath = target.getBehaviorPackPath();
-                    const bpUri = VscodeUtils.getUriFromPath(bpPath);
-                    try {
-                        if (await VscodeUtils.isDirectory(bpUri)) {
-                            researchFolders = [bpUri];
-                        }
-                    } catch (error) {
-                        if (error instanceof Error) {
-                            throw new Error(`Erreur lors de l'accès au dossier de Behavior Pack du projet : ${error.message}`);
-                        }
-
-                        throw error;
-                    }
-                }
-                break;
-            case "resource_pack":
-                if (target instanceof MinecraftGame) {
-                    researchFolders = await MinecraftGameManager.getVanillaResourcePackFolders(target);
-                    if (dataDrivenFileType.searchInDefinitionsFolder === true) {
-                        researchFolders.push(await MinecraftGameManager.getDefinitionsFolder(target));
-                    }
-                } else {
-                    if (target instanceof AddonMinecraftProject === false) {
-                        console.warn("Le projet fourni n'est pas un AddonMinecraftProject. Impossible de récupérer les fichiers data-driven.");
-                        return dataDrivenFiles;
-                    }
-
-                    const rpPath = target.getResourcePackPath();
-                    const rpUri = VscodeUtils.getUriFromPath(rpPath);
-                    try {
-                        if (await VscodeUtils.isDirectory(rpUri)) {
-                            researchFolders = [rpUri];
-                        }
-                    } catch (error) {
-                        if (error instanceof Error) {
-                            throw new Error(`Erreur lors de l'accès au dossier de Resource Pack du projet : ${error.message}`);
-                        }
-                    }
-                }
-                break;
-            case "skin_pack":
-                /* TODO
-                if (target instanceof SkinPackMinecraftProject) {
-                }
-                */
-                break;
-            case "world_template":
-                /* TODO
-                if (target instanceof WorldTemplateMinecraftProject) {
-                }
-                */
-                break;
+        const searchFolders = await this.resolveSearchFolders(fileType, target);
+        if (searchFolders.length === 0) {
+            return [];
         }
 
-        // 2. Lancer la recherche pour chaque dossier racine trouvé
-        // On utilise Promise.all pour paralléliser la recherche (performance)
-        const searchPromises = researchFolders.map(async (folder) => {
-            const folderSpecificFiles: vscode.Uri[] = [];
+        const results = await Promise.all(
+            searchFolders.map(folder => this.findFilesInFolder(folder, fileType))
+        );
 
-            // On vérifie si ce dossier est indexé par le workspace VS Code
-            const workspaceFolder = vscode.workspace.getWorkspaceFolder(folder);
-            const isIndexed = !!workspaceFolder;
-
-            for (const pattern of dataDrivenFileType.patterns) {
-                if (isIndexed) {
-                    // CAS 1 : PROJET UTILISATEUR (Rapide & Indexé)
-                    // On utilise l'API puissante de VS Code.
-                    // RelativePattern gère tout seul le fait de chercher DANS folderUri.
-                    const relativePattern = new vscode.RelativePattern(folder, pattern);
-
-                    // On peut passer les exclusions directement à findFiles pour optimiser
-                    const exclude = dataDrivenFileType.excludePatterns ? `{${dataDrivenFileType.excludePatterns.join(',')}}` : null;
-
-                    const foundFiles = await vscode.workspace.findFiles(relativePattern, exclude);
-                    folderSpecificFiles.push(...foundFiles);
-                } else {
-                    // CAS 2 : VANILLA / EXTERNE (Non indexé)
-                    // findFiles ne marche pas ici. On utilise un scanneur manuel.
-                    const found = await this.findFilesManual(folder, pattern, dataDrivenFileType.excludePatterns);
-                    folderSpecificFiles.push(...found);
-                }
-            }
-
-            return folderSpecificFiles;
-        });
-
-        // 3. Attendre toutes les recherches et aplatir le tableau
-        const results = await Promise.all(searchPromises);
-        for (const fileList of results) {
-            dataDrivenFiles.push(...fileList);
-        }
-
-        return dataDrivenFiles;
+        return results.flat();
     }
 
     /**
-     * Scanne récursivement un dossier externe (Vanilla) pour trouver les fichiers correspondants.
-     * Supporte les fichiers classiques ET les entrées virtuelles dans les fichiers .brarchive.
-    */
-    private static async findFilesManual(root: vscode.Uri, pattern: string, excludes?: string[]): Promise<vscode.Uri[]> {
+     * Remonte l'arborescence à partir d'un fichier jusqu'à trouver le `manifest.json` de son pack.
+     */
+    private async resolvePack(fileUri: vscode.Uri): Promise<MinecraftPack | undefined> {
+        let currentFolder = vscode.Uri.joinPath(fileUri, '..');
+        const workspaceFolder = vscode.workspace.getWorkspaceFolder(fileUri);
+        const rootPath = workspaceFolder ? workspaceFolder.uri.fsPath : undefined;
+
+        while (true) {
+            const manifestUri = vscode.Uri.joinPath(currentFolder, 'manifest.json');
+            const cacheKey = manifestUri.toString();
+
+            const cachedPack = this.packCache.get(cacheKey);
+            if (cachedPack) {
+                return cachedPack;
+            }
+
+            try {
+                const contentString = await VscodeUtils.readTextFile(manifestUri);
+                const manifestJson = JsonParser.parse(contentString);
+                const packType = MinecraftPack.determinePackType(manifestJson);
+                if (packType) {
+                    const pack = new MinecraftPack(currentFolder.fsPath, manifestJson, packType);
+                    this.packCache.set(cacheKey, pack);
+                    return pack;
+                }
+            } catch {
+                // Pas de manifest ici ou fichier invalide : on continue de remonter.
+            }
+
+            if (rootPath && currentFolder.fsPath === rootPath) {
+                break;
+            }
+
+            const parent = vscode.Uri.joinPath(currentFolder, '..');
+            if (parent.fsPath === currentFolder.fsPath) {
+                break;
+            }
+
+            currentFolder = parent;
+        }
+
+        return undefined;
+    }
+
+    /**
+     * Détermine les dossiers racines à explorer selon le type de pack et la cible (jeu vanilla ou projet).
+     */
+    private async resolveSearchFolders(
+        fileType: MinecraftFileType,
+        target: MinecraftGame | MinecraftProject
+    ): Promise<vscode.Uri[]> {
+        if (fileType.packType !== 'behavior_pack' && fileType.packType !== 'resource_pack') {
+            return [];
+        }
+
+        if (target instanceof MinecraftGame) {
+            const vanillaFolders = fileType.packType === 'behavior_pack'
+                ? await this.gameManager.getVanillaBehaviorPackFolders(target)
+                : await this.gameManager.getVanillaResourcePackFolders(target);
+
+            if (fileType.searchInDefinitionsFolder) {
+                vanillaFolders.push(await this.gameManager.getDefinitionsFolder(target));
+            }
+
+            return vanillaFolders;
+        }
+
+        if (!(target instanceof AddonMinecraftProject)) {
+            console.warn("Le projet fourni n'est pas un AddonMinecraftProject. Impossible de récupérer les fichiers data-driven.");
+            return [];
+        }
+
+        const isBehaviorPack = fileType.packType === 'behavior_pack';
+        const packPath = isBehaviorPack ? target.getBehaviorPackPath() : target.getResourcePackPath();
+        const packLabel = isBehaviorPack ? 'Behavior Pack' : 'Resource Pack';
+        const packUri = vscode.Uri.file(packPath);
+
+        try {
+            return await VscodeUtils.isDirectory(packUri) ? [packUri] : [];
+        } catch (error) {
+            if (error instanceof Error) {
+                throw new Error(
+                    `Erreur lors de l'accès au dossier de ${packLabel} du projet : ${error.message}`,
+                    { cause: error }
+                );
+            }
+
+            throw error;
+        }
+    }
+
+    private async findFilesInFolder(folder: vscode.Uri, fileType: MinecraftFileType): Promise<vscode.Uri[]> {
+        const foundFiles: vscode.Uri[] = [];
+        const isIndexed = vscode.workspace.getWorkspaceFolder(folder) !== undefined;
+        const excludeGlob = fileType.excludePatterns ? `{${fileType.excludePatterns.join(',')}}` : null;
+
+        for (const pattern of fileType.patterns) {
+            if (isIndexed) {
+                const relativePattern = new vscode.RelativePattern(folder, pattern);
+                const matches = await vscode.workspace.findFiles(relativePattern, excludeGlob);
+                foundFiles.push(...matches);
+            } else {
+                const matches = await this.findFilesManual(folder, pattern, fileType.excludePatterns);
+                foundFiles.push(...matches);
+            }
+        }
+
+        return foundFiles;
+    }
+
+    /**
+     * Scanne récursivement un dossier externe (Vanilla) pour trouver les fichiers classiques et les entrées `.brarchive`.
+     */
+    private async findFilesManual(root: vscode.Uri, pattern: string, excludes?: string[]): Promise<vscode.Uri[]> {
         const results: vscode.Uri[] = [];
-
-        // Extrait les mots-clés fixes du pattern (ex: "**/biomes/*.json" -> ["biomes"])
-        // Permet d'éviter d'ouvrir "entities.brarchive" quand on cherche des biomes !
         const patternKeywords = pattern
-            .split("/")
-            .filter(segment => segment && !segment.includes("*") && !segment.includes("?") && !segment.includes("."));
+            .split('/')
+            .filter(segment => segment && !segment.includes('*') && !segment.includes('?') && !segment.includes('.'));
 
-        const walk = async (currentUri: vscode.Uri) => {
+        const walk = async (currentUri: vscode.Uri): Promise<void> => {
             try {
                 const entries = await vscode.workspace.fs.readDirectory(currentUri);
 
                 for (const [name, type] of entries) {
-                    const fileUri = vscode.Uri.joinPath(currentUri, name);
-
-                    // Calculer le chemin relatif (ex: "entities/cow.json" ou "__brarchive/biomes.brarchive")
-                    const relativePath = fileUri.fsPath.replace(root.fsPath, '').replace(/^[\\\/]/, '').replace(/\\/g, '/');
+                    const entryUri = vscode.Uri.joinPath(currentUri, name);
+                    const relativePath = path.relative(root.fsPath, entryUri.fsPath).replace(/\\/g, '/');
 
                     if (type === vscode.FileType.Directory) {
-                        if (excludes && excludes.some(ex => minimatch(relativePath + '/', ex))) {
+                        if (excludes && excludes.some(ex => minimatch(`${relativePath}/`, ex, MinecraftFileResolverService.MINIMATCH_OPTIONS))) {
                             continue;
                         }
-                        await walk(fileUri);
+                        await walk(entryUri);
                     } else if (type === vscode.FileType.File) {
-                        // CAS A : C'est une archive .brarchive Vanilla
-                        if (name.endsWith(".brarchive")) {
-                            // Déterminer le dossier virtuel que remplace cette archive
-                            // Ex: "__brarchive/biomes.brarchive" -> "biomes"
-                            // Ex: "biomes.brarchive" -> "biomes"
-                            // Ex: "__brarchive/aim_assist/presets.brarchive" -> "aim_assist/presets"
-                            let virtualFolder = relativePath
-                                .replace(/^__brarchive\//, "")
-                                .slice(0, -".brarchive".length);
-
-                            if (virtualFolder === "__root__") {
-                                virtualFolder = "";
-                            }
-
-                            // Optimisation : On n'ouvre l'index du .brarchive que si son nom est compatible avec le pattern cherché
-                            const isRelevantArchive = patternKeywords.length === 0 || patternKeywords.some(kw =>
-                                virtualFolder.toLowerCase().includes(kw.toLowerCase()) || kw.toLowerCase().includes(virtualFolder.toLowerCase())
+                        if (name.endsWith('.brarchive')) {
+                            const archiveMatches = await this.collectBrArchiveEntries(
+                                entryUri,
+                                relativePath,
+                                pattern,
+                                patternKeywords,
+                                excludes
                             );
-
-                            if (!isRelevantArchive && virtualFolder !== "") {
-                                continue;
-                            }
-
-                            // Lire uniquement l'index binaire de l'archive
-                            const archiveEntries = await BrArchiveUtils.readIndex(fileUri.fsPath);
-
-                            for (const entry of archiveEntries) {
-                                const virtualRelativePath = virtualFolder
-                                    ? `${virtualFolder}/${entry.name}`
-                                    : entry.name;
-
-                                if (minimatch(virtualRelativePath, pattern, { dot: true, nocase: true })) {
-                                    if (!excludes || !excludes.some(ex => minimatch(virtualRelativePath, ex))) {
-                                        results.push(BrArchiveUtils.createEntryUri(fileUri, entry, virtualRelativePath));
-                                    }
-                                }
-                            }
-                            continue;
-                        }
-
-                        // CAS B : Fichier normal (.json, .png, etc.)
-                        if (minimatch(relativePath, pattern, { dot: true, nocase: true })) {
-                            if (!excludes || !excludes.some(ex => minimatch(relativePath, ex))) {
-                                results.push(fileUri);
-                            }
+                            results.push(...archiveMatches);
+                        } else if (this.matchesPatterns(relativePath, [pattern], excludes)) {
+                            results.push(entryUri);
                         }
                     }
                 }
@@ -341,5 +291,66 @@ export class MinecraftFileResolverService {
 
         await walk(root);
         return results;
+    }
+
+    private async collectBrArchiveEntries(
+        archiveUri: vscode.Uri,
+        relativeArchivePath: string,
+        pattern: string,
+        patternKeywords: string[],
+        excludes?: string[]
+    ): Promise<vscode.Uri[]> {
+        let virtualFolder = relativeArchivePath
+            .replace(/^__brarchive\//, '')
+            .slice(0, -'.brarchive'.length);
+
+        if (virtualFolder === '__root__') {
+            virtualFolder = '';
+        }
+
+        const lowerVirtualFolder = virtualFolder.toLowerCase();
+        const isRelevantArchive = patternKeywords.length === 0 || patternKeywords.some((keyword) => {
+            const lowerKeyword = keyword.toLowerCase();
+            return lowerVirtualFolder.includes(lowerKeyword) || lowerKeyword.includes(lowerVirtualFolder);
+        });
+
+        if (!isRelevantArchive && virtualFolder !== '') {
+            return [];
+        }
+
+        const archiveEntries = await BrArchiveUtils.readIndex(archiveUri.fsPath);
+        const matchedUris: vscode.Uri[] = [];
+
+        for (const entry of archiveEntries) {
+            const virtualRelativePath = virtualFolder ? `${virtualFolder}/${entry.name}` : entry.name;
+            if (this.matchesPatterns(virtualRelativePath, [pattern], excludes)) {
+                matchedUris.push(BrArchiveUtils.createEntryUri(archiveUri, entry, virtualRelativePath));
+            }
+        }
+
+        return matchedUris;
+    }
+
+    private matchesPatterns(relativePath: string, patterns: string[], excludePatterns?: string[]): boolean {
+        const matchesInclude = patterns.some(pattern =>
+            minimatch(relativePath, pattern, MinecraftFileResolverService.MINIMATCH_OPTIONS)
+        );
+        if (!matchesInclude) {
+            return false;
+        }
+
+        if (!excludePatterns) {
+            return true;
+        }
+
+        return !excludePatterns.some(excludePattern =>
+            minimatch(relativePath, excludePattern, MinecraftFileResolverService.MINIMATCH_OPTIONS)
+        );
+    }
+
+    private disposeListeners(): void {
+        while (this.listeners.length > 0) {
+            this.listeners.pop()?.dispose();
+        }
     }
 }

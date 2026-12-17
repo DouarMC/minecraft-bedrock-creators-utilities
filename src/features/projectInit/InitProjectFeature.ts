@@ -1,10 +1,9 @@
 import * as vscode from "vscode";
-import { VscodeUtils } from "../../vscode-utils/VscodeUtils";
+import { VscodeUtils } from "../../utils/VscodeUtils";
 import { PromptService } from "../../services/prompts/PromptService";
-import { MinecraftProjectSetupService } from "../../services/projects/MinecraftProjectSetupService";
-import { AddonProjectScaffolder } from "../../services/projects/AddonProjectScaffolder";
-import { ProjectInitializationCleanup } from "../../services/projects/ProjectInitializationCleanup";
-import { AddonSetupPromptResult, collectAddonSetupOptions } from "./AddonSetupPromptFlow";
+import { RemoteDataService } from "../../services/network/RemoteDataService";
+import { AddonProjectScaffolder } from "../../services/projects/scaffolding/AddonProjectScaffolder";
+import { AddonSetupPromptFlow, AddonSetupPromptResult } from "./AddonSetupPromptFlow";
 import { Feature } from "../Feature";
 
 /**
@@ -15,6 +14,13 @@ export class InitProjectFeature extends Feature {
      * Identifiant de la commande pour initialiser un projet Minecraft Bedrock.
      */
     private static readonly INIT_PROJECT_COMMAND_ID = "minecraft-bedrock-creators-utilities.initProject";
+
+    private readonly remoteDataService: RemoteDataService;
+
+    public constructor(extensionContext: vscode.ExtensionContext, remoteDataService: RemoteDataService) {
+        super(extensionContext);
+        this.remoteDataService = remoteDataService;
+    }
 
     public register(): void {
         this.registerInitProjectCommand();
@@ -61,10 +67,10 @@ export class InitProjectFeature extends Feature {
             // Collecter les options de configuration de l'add-on en fonction du type de projet sélectionné
             let setupResult: AddonSetupPromptResult;
             try {
-                setupResult = await collectAddonSetupOptions(projectMetadata.minecraftProduct, {
+                setupResult = await AddonSetupPromptFlow.collect(projectMetadata.minecraftProduct, {
                     askAddonPackTypes: () => PromptService.askAddonPackTypes(),
                     askBehaviorPackModuleTypes: () => PromptService.askBehaviorPackModuleTypes(),
-                    askScriptApiModules: (minecraftProduct) => PromptService.askScriptApiModules(minecraftProduct)
+                    askScriptApiModules: (minecraftProduct) => PromptService.askScriptApiModules(minecraftProduct, this.remoteDataService)
                 });
             } catch (error) {
                 const errorMessage = error instanceof Error ? error.message : String(error);
@@ -88,15 +94,20 @@ export class InitProjectFeature extends Feature {
 
             try {
                 // Créer les fichiers de configuration du projet et le fichier Minecraft Project
-                await MinecraftProjectSetupService.createVSCodeSettings(projectFolder);
-                await MinecraftProjectSetupService.createMinecraftProjectFile(projectFolder, projectMetadata);
+                await AddonProjectScaffolder.createVSCodeSettings(projectFolder.fsPath, this.extensionContext.extensionPath);
+                await AddonProjectScaffolder.createMinecraftProjectFile(projectFolder.fsPath, projectMetadata);
                 // Créer la structure de l'add-on en fonction des options sélectionnées par l'utilisateur
-                await AddonProjectScaffolder.create(projectFolder, projectMetadata, setupResult.options);
+                await AddonProjectScaffolder.createAddonStructure(
+                    projectFolder.fsPath,
+                    projectMetadata,
+                    setupResult.options,
+                    this.extensionContext.extensionPath
+                );
             } catch (error) {
                 const errorMessage = error instanceof Error ? error.message : String(error);
                 try {
                     // Si une erreur se produit lors de l'initialisation du projet, on tente de nettoyer le dossier du projet en supprimant les entrées générées
-                    await ProjectInitializationCleanup.removeGeneratedEntries(projectFolder);
+                    await AddonProjectScaffolder.removeGeneratedEntries(projectFolder.fsPath);
                 } catch (cleanupError) {
                     const cleanupErrorMessage = cleanupError instanceof Error ? cleanupError.message : String(cleanupError);
                     vscode.window.showErrorMessage(

@@ -8,7 +8,7 @@
 			"type": "extensionHost", // Lance VS Code dans un "hôte d'extension" isolé
 			"request": "launch", // Type de démarrage (ici: lancement normal)
 			"args": [
-				"--extensionDevelopmentPath=${workspaceFolder}" // Charge ton extension depuis ce projet. dit à VS Code de lancer une nouvelle fenêtre VS Code (un environnement de test) en chargeant ton extension à partir de ton dossier courant.
+				"--extensionDevelopmentPath=${workspaceFolder}", // Charge ton extension depuis ce projet. dit à VS Code de lancer une nouvelle fenêtre VS Code (un environnement de test) en chargeant ton extension à partir de ton dossier courant.
 			],
 			"outFiles": [
 				"${workspaceFolder}/out/**/*.js" // Indique où trouver les fichiers compilés (TypeScript → JS)
