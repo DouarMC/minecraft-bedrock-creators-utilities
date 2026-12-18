@@ -4,6 +4,7 @@ import { MinecraftAddonPackType, MinecraftProduct } from "../../core/minecraft/m
 import { MinecraftProjectMetadata } from "../../core/minecraft/models/projects/MinecraftProjectConfig";
 import { AddonScriptApiModules } from "../../core/minecraft/models/projects/AddonSetupTypes";
 import { RemoteDataService } from "../network/RemoteDataService";
+import { InstalledScriptApiModule } from "../projects/scaffolding/AddonManifestService";
 import { ScriptApiService } from "../projects/scaffolding/ScriptApiService";
 
 /**
@@ -165,6 +166,84 @@ export class PromptService {
         }
 
         return selectedWithVersions;
+    }
+
+    /**
+     * Propose à l'utilisateur de mettre à jour un ou plusieurs modules de l'API Script déjà installés.
+     */
+    public static async askScriptApiModuleUpdates(
+        installedModules: InstalledScriptApiModule[],
+        minecraftProduct: MinecraftProduct,
+        remoteDataService: RemoteDataService = new RemoteDataService()
+    ): Promise<AddonScriptApiModules | undefined> {
+        const modulesCatalog = await vscode.window.withProgress(
+            {
+                location: vscode.ProgressLocation.Notification,
+                title: "Chargement des versions de l'API Script..."
+            },
+            () => remoteDataService.fetchScriptApiModules()
+        );
+
+        const pickItems: vscode.QuickPickItem[] = installedModules.map(mod => ({
+            label: mod.moduleName,
+            description: `actuelle : ${mod.version}`,
+            picked: true
+        }));
+
+        const selectedItems = await vscode.window.showQuickPick(pickItems, {
+            title: "Mettre à jour les modules de l'API Script",
+            placeHolder: "Sélectionnez les modules à mettre à jour",
+            canPickMany: true,
+            ignoreFocusOut: true
+        });
+
+        if (!selectedItems || selectedItems.length === 0) {
+            return undefined;
+        }
+
+        const installedByName = new Map(installedModules.map(mod => [mod.moduleName, mod.version]));
+        const updatedModules: AddonScriptApiModules = {};
+
+        for (const item of selectedItems) {
+            const moduleName = item.label;
+            const catalogEntry = modulesCatalog[moduleName];
+            if (!catalogEntry) {
+                vscode.window.showWarningMessage(`Le module ${moduleName} n'a pas été trouvé dans le catalogue distant.`);
+                continue;
+            }
+
+            const { versions, versionMap } = ScriptApiService.resolveSelectableModuleVersions(
+                catalogEntry,
+                minecraftProduct
+            );
+            if (versions.length === 0) {
+                vscode.window.showWarningMessage(`Aucune version trouvée pour le module ${moduleName}.`);
+                continue;
+            }
+
+            const currentVersion = installedByName.get(moduleName);
+            const versionItems: vscode.QuickPickItem[] = versions.map(version => ({
+                label: version,
+                description: version === currentVersion ? "(actuelle)" : undefined
+            }));
+
+            const pickedVersion = await vscode.window.showQuickPick(versionItems, {
+                title: `Nouvelle version pour ${moduleName}`,
+                placeHolder: currentVersion
+                    ? `Version actuelle : ${currentVersion} — sélectionnez la nouvelle version`
+                    : `Sélectionnez la version du module ${moduleName}`,
+                ignoreFocusOut: true
+            });
+
+            if (pickedVersion) {
+                updatedModules[moduleName] = {
+                    version: pickedVersion.label,
+                    npmVersion: versionMap[pickedVersion.label]
+                };
+            }
+        }
+
+        return Object.keys(updatedModules).length > 0 ? updatedModules : undefined;
     }
 
     /**

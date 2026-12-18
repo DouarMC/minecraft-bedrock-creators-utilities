@@ -98,12 +98,19 @@ export class AddScriptApiFeature extends Feature {
         }
 
         try {
-            await ScriptApiService.applyScriptApiToProject(
-                minecraftProject.folderPath,
-                manifestUri.fsPath,
-                manifestInfo.manifest,
-                selectedModules,
-                this.extensionContext.extensionPath
+            await vscode.window.withProgress(
+                {
+                    location: vscode.ProgressLocation.Notification,
+                    title: "Ajout de l'API Script et installation des dépendances npm...",
+                    cancellable: false
+                },
+                () => ScriptApiService.applyScriptApiToProject(
+                    minecraftProject.folderPath,
+                    manifestUri.fsPath,
+                    manifestInfo.manifest,
+                    selectedModules,
+                    this.extensionContext.extensionPath
+                )
             );
             vscode.window.showInformationMessage("L'API de script a été ajoutée avec succès au projet.");
         } catch (error) {

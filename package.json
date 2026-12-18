@@ -80,6 +80,12 @@
                 "icon": "$(code)"
             },
             {
+                "command": "minecraft-bedrock-creators-utilities.updateScriptApi",
+                "title": "Mettre à jour les modules de l'API de script du projet courant",
+                "category": "Minecraft Bedrock Utilities",
+                "icon": "$(cloud-download)"
+            },
+            {
                 "command": "minecraft-bedrock-creators-utilities.visualizeMcStats",
                 "title": "Visualiser un fichier McStats",
                 "category": "Minecraft Bedrock Utilities",
@@ -108,6 +114,10 @@
                 },
                 {
                     "command": "minecraft-bedrock-creators-utilities.addScriptApi",
+                    "when": "mbcu.hasProject"
+                },
+                {
+                    "command": "minecraft-bedrock-creators-utilities.updateScriptApi",
                     "when": "mbcu.hasProject"
                 }
             ],

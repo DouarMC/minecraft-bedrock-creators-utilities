@@ -4,7 +4,7 @@
             "1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0", "1.6.0", "1.7.0", "1.8.0", "1.9.0", "1.10.0", "1.11.0", "1.12.0", "1.13.0", "1.14.0", "1.15.0", "1.16.0", "1.17.0", "1.18.0", "1.19.0", "2.0.0", "2.1.0", "2.2.0", "2.3.0", "2.4.0", "2.5.0", "2.6.0", "2.7.0", "2.8.0", "2.9.0", "2.10.0", "2.11.0", "2.12.0"
         ],
         "last_beta_version_stable": {
-            "2.13.0-beta": "2.12.0-beta.1.27.0-stable"
+            "2.13.0-beta": "2.12.0-beta.1.26.71-stable"
         },
         "last_release_candidate_version_preview": {
             "2.13.0": "2.12.0-rc.1.27.0-preview.22"
@@ -18,7 +18,7 @@
             "1.0.0", "1.1.0", "1.2.0", "1.3.0", "2.0.0", "2.1.0", "2.2.0", "2.3.0", "2.4.0"
         ],
         "last_beta_version_stable": {
-            "2.5.0-beta": "2.5.0-beta.1.27.0-stable"
+            "2.5.0-beta": "2.5.0-beta.1.26.71-stable"
         },
         "last_release_candidate_version_preview": {
             "2.5.0": "2.5.0-rc.1.27.0-preview.22"
@@ -30,7 +30,7 @@
     "@minecraft/server-admin": {
         "stable_versions": [],
         "last_beta_version_stable": {
-            "1.0.0-beta": "1.0.0-beta.1.27.0-stable"
+            "1.0.0-beta": "1.0.0-beta.1.26.71-stable"
         },
         "last_release_candidate_version_preview": null,
         "last_beta_version_preview": {
@@ -40,7 +40,7 @@
     "@minecraft/server-net": {
         "stable_versions": [],
         "last_beta_version_stable": {
-            "1.0.0-beta": "1.0.0-beta.1.27.0-stable"
+            "1.0.0-beta": "1.0.0-beta.1.26.71-stable"
         },
         "last_release_candidate_version_preview": null,
         "last_beta_version_preview": {
@@ -50,7 +50,7 @@
     "@minecraft/server-gametest": {
         "stable_versions": [],
         "last_beta_version_stable": {
-            "1.0.0-beta": "1.0.0-beta.1.27.0-stable"
+            "1.0.0-beta": "1.0.0-beta.1.26.71-stable"
         },
         "last_release_candidate_version_preview": null,
         "last_beta_version_preview": {
@@ -60,7 +60,7 @@
     "@minecraft/server-editor": {
         "stable_versions": [],
         "last_beta_version_stable": {
-            "0.1.0-beta": "0.1.0-beta.1.27.0-stable"
+            "0.1.0-beta": "0.1.0-beta.1.26.71-stable"
         },
         "last_release_candidate_version_preview": null,
         "last_beta_version_preview": {
@@ -70,7 +70,7 @@
     "@minecraft/diagnostics": {
         "stable_versions": [],
         "last_beta_version_stable": {
-            "1.0.0-beta": "1.0.0-beta.1.27.0-stable"
+            "1.0.0-beta": "1.0.0-beta.1.26.71-stable"
         },
         "last_release_candidate_version_preview": null,
         "last_beta_version_preview": {
@@ -80,7 +80,7 @@
     "@minecraft/debug-utilities": {
         "stable_versions": [],
         "last_beta_version_stable": {
-            "1.0.0-beta": "1.0.0-beta.1.27.0-stable"
+            "1.0.0-beta": "1.0.0-beta.1.26.71-stable"
         },
         "last_release_candidate_version_preview": null,
         "last_beta_version_preview": {
@@ -90,7 +90,7 @@
     "@minecraft/server-graphics": {
         "stable_versions": ["1.0.0"],
         "last_beta_version_stable": {
-            "1.1.0-beta": "1.1.0-beta.1.27.0-stable"
+            "1.1.0-beta": "1.1.0-beta.1.26.71-stable"
         },
         "last_release_candidate_version_preview": null,
         "last_beta_version_preview": {

@@ -54,12 +54,19 @@ export class MinecraftSidebarFeature extends Feature {
             projectTreeProvider.refresh();
         });
 
+        const manifestWatcher = vscode.workspace.createFileSystemWatcher("**/addon/behavior_pack/manifest.json");
+        const refreshOnManifestChange = () => projectTreeProvider.refresh();
+
         this.extensionContext.subscriptions.push(
             projectTreeProvider,
             projectTreeView,
             toolsTreeView,
             projectSubscription,
-            autoDeploySubscription
+            autoDeploySubscription,
+            manifestWatcher,
+            manifestWatcher.onDidCreate(refreshOnManifestChange),
+            manifestWatcher.onDidChange(refreshOnManifestChange),
+            manifestWatcher.onDidDelete(refreshOnManifestChange)
         );
     }
 

@@ -6,7 +6,7 @@ import * as JsonParser from 'jsonc-parser';
 import { MinecraftProduct } from '../../../core/minecraft/models/MinecraftTypes';
 import { ScriptApiBehaviorPackManifest } from '../../../core/minecraft/models/Manifest';
 import { AddonScriptApiModules } from '../../../core/minecraft/models/projects/AddonSetupTypes';
-import { AddonManifestService } from './AddonManifestService';
+import { AddonManifestService, AddonPackageJson, InstalledScriptApiModule } from './AddonManifestService';
 
 const execAsync = promisify(exec);
 
@@ -98,6 +98,19 @@ export class ScriptApiService {
     }
 
     /**
+     * Retourne les modules Script API actuellement installés dans le manifeste du Behavior Pack,
+     * ou un tableau vide si le manifeste est absent ou invalide.
+     */
+    public static async getInstalledScriptApiModules(manifestPath: string): Promise<InstalledScriptApiModule[]> {
+        try {
+            const { manifest } = await this.loadBehaviorPackManifestForScriptApi(manifestPath);
+            return AddonManifestService.extractInstalledScriptApiModules(manifest);
+        } catch {
+            return [];
+        }
+    }
+
+    /**
      * Valide `package.json`, crée la structure Script API, met à jour les fichiers et installe les dépendances npm.
      */
     public static async applyScriptApiToProject(
@@ -108,7 +121,39 @@ export class ScriptApiService {
         extensionPath: string
     ): Promise<void> {
         const packageJsonPath = path.join(projectFolderPath, 'package.json');
+        const packageJsonContent = await this.readAndValidatePackageJson(packageJsonPath);
 
+        await this.createScriptApiStructure(projectFolderPath, extensionPath);
+        AddonManifestService.addScriptApiModules(manifestJson, packageJsonContent, selectedModules);
+
+        await fs.writeFile(packageJsonPath, JSON.stringify(packageJsonContent, null, 4), 'utf8');
+        await this.installNpmDependencies(projectFolderPath);
+        await fs.writeFile(manifestPath, JSON.stringify(manifestJson, null, 4), 'utf8');
+    }
+
+    /**
+     * Met à jour les versions des modules Script API dans `manifest.json` et `package.json`,
+     * puis relance `npm install`.
+     */
+    public static async updateScriptApiModulesInProject(
+        projectFolderPath: string,
+        manifestPath: string,
+        manifestJson: ScriptApiBehaviorPackManifest,
+        updatedModules: AddonScriptApiModules
+    ): Promise<void> {
+        const packageJsonPath = path.join(projectFolderPath, 'package.json');
+        const packageJsonContent = await this.readAndValidatePackageJson(packageJsonPath);
+
+        AddonManifestService.updateScriptApiModules(manifestJson, packageJsonContent, updatedModules);
+
+        await fs.writeFile(packageJsonPath, JSON.stringify(packageJsonContent, null, 4), 'utf8');
+        await this.installNpmDependencies(projectFolderPath);
+        await fs.writeFile(manifestPath, JSON.stringify(manifestJson, null, 4), 'utf8');
+    }
+
+    private static async readAndValidatePackageJson(
+        packageJsonPath: string
+    ): Promise<Record<string, unknown> & Pick<AddonPackageJson, 'dependencies'>> {
         let packageJsonContent: unknown;
         try {
             const rawPackageJson = await fs.readFile(packageJsonPath, 'utf8');
@@ -126,12 +171,7 @@ export class ScriptApiService {
             throw new Error('La propriété dependencies de package.json doit être un objet de versions textuelles.');
         }
 
-        await this.createScriptApiStructure(projectFolderPath, extensionPath);
-        AddonManifestService.addScriptApiModules(manifestJson, packageJsonContent, selectedModules);
-
-        await fs.writeFile(packageJsonPath, JSON.stringify(packageJsonContent, null, 4), 'utf8');
-        await this.installNpmDependencies(projectFolderPath);
-        await fs.writeFile(manifestPath, JSON.stringify(manifestJson, null, 4), 'utf8');
+        return packageJsonContent;
     }
 
     /**

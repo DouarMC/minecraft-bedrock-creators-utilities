@@ -93,15 +93,32 @@ export class InitProjectFeature extends Feature {
             }
 
             try {
-                // Créer les fichiers de configuration du projet et le fichier Minecraft Project
-                await AddonProjectScaffolder.createVSCodeSettings(projectFolder.fsPath, this.extensionContext.extensionPath);
-                await AddonProjectScaffolder.createMinecraftProjectFile(projectFolder.fsPath, projectMetadata);
-                // Créer la structure de l'add-on en fonction des options sélectionnées par l'utilisateur
-                await AddonProjectScaffolder.createAddonStructure(
-                    projectFolder.fsPath,
-                    projectMetadata,
-                    setupResult.options,
-                    this.extensionContext.extensionPath
+                const includesScript = setupResult.options.behaviorPackModuleTypes.includes("script");
+                await vscode.window.withProgress(
+                    {
+                        location: vscode.ProgressLocation.Notification,
+                        title: includesScript
+                            ? "Initialisation du projet et installation des dépendances npm..."
+                            : "Initialisation du projet Minecraft Bedrock...",
+                        cancellable: false
+                    },
+                    async (progress) => {
+                        progress.report({ message: "Création de la configuration du projet..." });
+                        await AddonProjectScaffolder.createVSCodeSettings(projectFolder.fsPath, this.extensionContext.extensionPath);
+                        await AddonProjectScaffolder.createMinecraftProjectFile(projectFolder.fsPath, projectMetadata);
+
+                        progress.report({
+                            message: includesScript
+                                ? "Création des packs et installation des modules npm..."
+                                : "Création de la structure de l'add-on..."
+                        });
+                        await AddonProjectScaffolder.createAddonStructure(
+                            projectFolder.fsPath,
+                            projectMetadata,
+                            setupResult.options,
+                            this.extensionContext.extensionPath
+                        );
+                    }
                 );
             } catch (error) {
                 const errorMessage = error instanceof Error ? error.message : String(error);

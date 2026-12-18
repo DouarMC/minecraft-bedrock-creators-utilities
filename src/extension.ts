@@ -13,6 +13,7 @@ import { ToggleAutoDeployFeature } from "./features/projectDeploy/ToggleAutoDepl
 import { ExploreMinecraftFoldersFeature } from "./features/exploreMinecraftFolders/ExploreMinecraftFoldersFeature";
 import { ExportProjectFeature } from "./features/projectExport/ExportProjectFeature";
 import { AddScriptApiFeature } from "./features/projectManage/AddScriptApiFeature";
+import { UpdateScriptApiFeature } from "./features/projectManage/UpdateScriptApiFeature";
 import { MinecraftSchemaFeature } from "./features/schema/MinecraftSchemaFeature";
 import { McStatsVisualizerFeature } from "./features/mcstats/McStatsVisualizerFeature";
 import { BrArchiveExtractorFeature } from "./features/brarchive/BrArchiveExtractorFeature";
@@ -73,6 +74,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<Extens
         new ExploreMinecraftFoldersFeature(context, minecraftGameManager),
         new ExportProjectFeature(context, minecraftProjectManager, minecraftFileResolver),
         new AddScriptApiFeature(context, minecraftProjectManager, minecraftFileResolver, remoteDataService),
+        new UpdateScriptApiFeature(context, minecraftProjectManager, minecraftFileResolver, remoteDataService),
         new MinecraftSchemaFeature(context, minecraftSchemaService, dynamicSourceResolver),
         new McStatsVisualizerFeature(context),
         new BrArchiveExtractorFeature(context),

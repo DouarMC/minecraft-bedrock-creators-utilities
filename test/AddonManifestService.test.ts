@@ -124,4 +124,41 @@ describe("AddonManifestService", () => {
         assert.equal(AddonManifestService.isPackageJsonWithDependencies({ dependencies: { "@minecraft/server": "" } }), false);
         assert.equal(AddonManifestService.isPackageJsonWithDependencies({ dependencies: [] }), false);
     });
+
+    it("extracts installed Script API modules while ignoring pack UUID dependencies", () => {
+        const installed = AddonManifestService.extractInstalledScriptApiModules({
+            dependencies: [
+                { uuid: "resource-pack-id", version: [1, 0, 0] },
+                { module_name: "@minecraft/server", version: "2.11.0" },
+                { module_name: "@minecraft/server-ui", version: "2.4.0" }
+            ]
+        });
+
+        assert.deepEqual(installed, [
+            { moduleName: "@minecraft/server", version: "2.11.0" },
+            { moduleName: "@minecraft/server-ui", version: "2.4.0" }
+        ]);
+    });
+
+    it("updates existing Script API module versions in place and syncs package.json", () => {
+        const manifest = {
+            dependencies: [
+                { uuid: "resource-pack-id", version: [1, 0, 0] as [number, number, number] },
+                { module_name: "@minecraft/server", version: "2.11.0" }
+            ]
+        };
+        const packageJson = { dependencies: { "@minecraft/server": "2.11.0" } };
+
+        AddonManifestService.updateScriptApiModules(manifest, packageJson, {
+            "@minecraft/server": { version: "2.13.0-beta", npmVersion: "2.12.0-beta.1.27.0-stable" }
+        });
+
+        assert.deepEqual(manifest.dependencies, [
+            { uuid: "resource-pack-id", version: [1, 0, 0] },
+            { module_name: "@minecraft/server", version: "2.13.0-beta" }
+        ]);
+        assert.deepEqual(packageJson.dependencies, {
+            "@minecraft/server": "2.12.0-beta.1.27.0-stable"
+        });
+    });
 });

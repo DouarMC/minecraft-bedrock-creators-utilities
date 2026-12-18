@@ -3,6 +3,8 @@ import * as vscode from "vscode";
 import { AddonMinecraftProject } from "../../core/minecraft/models/projects/AddonMinecraftProject";
 import { MinecraftProjectConfig } from "../../core/minecraft/models/projects/MinecraftProjectConfig";
 import { MinecraftProjectManager } from "../../services/projects/MinecraftProjectManager";
+import { InstalledScriptApiModule } from "../../services/projects/scaffolding/AddonManifestService";
+import { ScriptApiService } from "../../services/projects/scaffolding/ScriptApiService";
 import { VscodeUtils } from "../../utils/VscodeUtils";
 import { SidebarItem } from "./SidebarItem";
 
@@ -45,7 +47,10 @@ export class ProjectTreeProvider implements vscode.TreeDataProvider<SidebarItem>
 
         const configUri = vscode.Uri.file(path.join(project.folderPath, MinecraftProjectConfig.CONFIG_FILE_NAME));
         const autoDeployOn = this.isAutoDeployEnabled();
-        const packsDescription = await this.describeAddonPacks(project);
+        const [packsDescription, installedScriptModules] = await Promise.all([
+            this.describeAddonPacks(project),
+            this.getInstalledScriptModules(project)
+        ]);
 
         const infoItems: SidebarItem[] = [
             new SidebarItem({
@@ -78,6 +83,27 @@ export class ProjectTreeProvider implements vscode.TreeDataProvider<SidebarItem>
             })
         ];
 
+        if (installedScriptModules.length > 0) {
+            infoItems.push(
+                new SidebarItem({
+                    label: "API Script",
+                    description: `${installedScriptModules.length} module${installedScriptModules.length > 1 ? "s" : ""}`,
+                    tooltip: "Modules de l'API Script détectés dans manifest.json",
+                    iconId: "code",
+                    children: installedScriptModules.map(mod => new SidebarItem({
+                        label: mod.moduleName,
+                        description: mod.version,
+                        tooltip: `${mod.moduleName} (${mod.version}) — cliquer pour mettre à jour`,
+                        iconId: "library",
+                        command: {
+                            command: "minecraft-bedrock-creators-utilities.updateScriptApi",
+                            title: "Mettre à jour l'API Script"
+                        }
+                    }))
+                })
+            );
+        }
+
         const actionItems: SidebarItem[] = [
             new SidebarItem({
                 label: "Déployer le projet",
@@ -97,15 +123,25 @@ export class ProjectTreeProvider implements vscode.TreeDataProvider<SidebarItem>
                     title: "Exporter le projet"
                 }
             }),
-            new SidebarItem({
-                label: "Ajouter l'API Script",
-                tooltip: "Configurer et ajouter des modules @minecraft/* au projet",
-                iconId: "code",
-                command: {
-                    command: "minecraft-bedrock-creators-utilities.addScriptApi",
-                    title: "Ajouter l'API Script"
-                }
-            })
+            installedScriptModules.length > 0
+                ? new SidebarItem({
+                    label: "Mettre à jour l'API Script",
+                    tooltip: "Mettre à jour les versions des modules @minecraft/* dans manifest.json et package.json",
+                    iconId: "cloud-download",
+                    command: {
+                        command: "minecraft-bedrock-creators-utilities.updateScriptApi",
+                        title: "Mettre à jour l'API Script"
+                    }
+                })
+                : new SidebarItem({
+                    label: "Ajouter l'API Script",
+                    tooltip: "Configurer et ajouter des modules @minecraft/* au projet",
+                    iconId: "code",
+                    command: {
+                        command: "minecraft-bedrock-creators-utilities.addScriptApi",
+                        title: "Ajouter l'API Script"
+                    }
+                })
         ];
 
         return [
@@ -144,5 +180,16 @@ export class ProjectTreeProvider implements vscode.TreeDataProvider<SidebarItem>
             labels.push("RP");
         }
         return labels.length > 0 ? labels.join(" + ") : "Aucun pack détecté";
+    }
+
+    private async getInstalledScriptModules(
+        project: ReturnType<MinecraftProjectManager["findProject"]>
+    ): Promise<InstalledScriptApiModule[]> {
+        if (!(project instanceof AddonMinecraftProject)) {
+            return [];
+        }
+
+        const manifestPath = path.join(project.getBehaviorPackPath(), "manifest.json");
+        return ScriptApiService.getInstalledScriptApiModules(manifestPath);
     }
 }

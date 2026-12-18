@@ -24,6 +24,11 @@ export interface AddonPackageJson {
     scripts?: Record<string, string>;
 }
 
+export interface InstalledScriptApiModule {
+    moduleName: string;
+    version: string;
+}
+
 /**
  * Construit, met à jour et valide les manifestes de packs d'add-on et le fichier `package.json` associé.
  */
@@ -164,6 +169,59 @@ export class AddonManifestService {
             if (packageJson.dependencies[moduleName] !== moduleInfo.npmVersion) {
                 packageJson.dependencies[moduleName] = moduleInfo.npmVersion;
             }
+        }
+
+        behaviorManifest.dependencies = dependencies;
+    }
+
+    /**
+     * Extrait la liste des modules de l'API Script déclarés dans les dépendances d'un manifeste.
+     */
+    public static extractInstalledScriptApiModules(
+        behaviorManifest: ScriptApiBehaviorPackManifest
+    ): InstalledScriptApiModule[] {
+        const dependencies = behaviorManifest.dependencies ?? [];
+        const installed: InstalledScriptApiModule[] = [];
+
+        for (const dep of dependencies) {
+            if ('module_name' in dep && typeof dep.module_name === 'string' && typeof dep.version === 'string') {
+                installed.push({
+                    moduleName: dep.module_name,
+                    version: dep.version
+                });
+            }
+        }
+
+        return installed;
+    }
+
+    /**
+     * Met à jour les versions des modules de l'API Script existants dans le manifeste du Behavior Pack
+     * ainsi que dans les dépendances de `package.json` (et ajoute ceux qui n'y figureraient pas encore).
+     */
+    public static updateScriptApiModules(
+        behaviorManifest: ScriptApiBehaviorPackManifest,
+        packageJson: Pick<AddonPackageJson, 'dependencies'>,
+        modules: AddonScriptApiModules
+    ): void {
+        const dependencies: Array<AddonPackManifestDependency | ScriptApiManifestDependency> =
+            behaviorManifest.dependencies ?? [];
+        packageJson.dependencies ??= {};
+
+        for (const [moduleName, moduleInfo] of Object.entries(modules)) {
+            const existing = dependencies.find(
+                (dep): dep is ScriptApiManifestDependency => 'module_name' in dep && dep.module_name === moduleName
+            );
+            if (existing) {
+                existing.version = moduleInfo.version;
+            } else {
+                dependencies.push({
+                    module_name: moduleName,
+                    version: moduleInfo.version
+                });
+            }
+
+            packageJson.dependencies[moduleName] = moduleInfo.npmVersion;
         }
 
         behaviorManifest.dependencies = dependencies;
