@@ -210,21 +210,23 @@ export class ScriptApiService {
     public static async installNpmDependencies(projectFolderPath: string): Promise<void> {
         try {
             await execAsync('npm -v');
+        } catch (error) {
+            throw new Error(
+                'Node.js (et npm) est requis pour installer les dépendances. Installez-le depuis https://nodejs.org/',
+                { cause: error }
+            );
+        }
+
+        try {
             const { stderr } = await execAsync('npm install --legacy-peer-deps', { cwd: projectFolderPath });
             if (stderr) {
                 console.error(stderr);
             }
         } catch (error) {
             if (error instanceof Error) {
-                const isNpmNotFound = error.message.includes('npm') || ('code' in error && error.code === 'ENOENT');
-                if (isNpmNotFound) {
-                    throw new Error(
-                        'Node.js (et npm) est requis pour installer les dépendances. Installez-le depuis https://nodejs.org/',
-                        { cause: error }
-                    );
-                }
-
-                throw new Error(`Erreur lors de l'installation des dépendances npm : ${error.message}`, { cause: error });
+                const stderr = 'stderr' in error && typeof error.stderr === 'string' ? error.stderr.trim() : '';
+                const detail = stderr || error.message;
+                throw new Error(`Erreur lors de l'installation des dépendances npm : ${detail}`, { cause: error });
             }
 
             throw error;
