@@ -150,7 +150,7 @@ describe("AddonManifestService", () => {
         const packageJson = { dependencies: { "@minecraft/server": "2.11.0" } };
 
         AddonManifestService.updateScriptApiModules(manifest, packageJson, {
-            "@minecraft/server": { version: "2.13.0-beta", npmVersion: "2.12.0-beta.1.27.0-stable" }
+            "@minecraft/server": { version: "2.13.0-beta", npmVersion: "2.13.0-beta.1.26.71-stable" }
         });
 
         assert.deepEqual(manifest.dependencies, [
@@ -158,7 +158,7 @@ describe("AddonManifestService", () => {
             { module_name: "@minecraft/server", version: "2.13.0-beta" }
         ]);
         assert.deepEqual(packageJson.dependencies, {
-            "@minecraft/server": "2.12.0-beta.1.27.0-stable"
+            "@minecraft/server": "2.13.0-beta.1.26.71-stable"
         });
     });
 });
